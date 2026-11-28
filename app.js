@@ -18,6 +18,7 @@ const LINK_CODE = (new URLSearchParams(location.search).get("c") || "").trim().t
 // Returning client: their appointments (loaded once) and the one they want to cancel.
 let returning = null;
 let cancelling = null;
+let refreshHomeLater = false; // after a request is sent, Home reloads to show it
 
 // Answers live here until the page is closed or refreshed.
 const answers = {};
@@ -54,6 +55,9 @@ function showScreen(id) {
   if (id === "screen-breed") fillBreedList();
   if (id === "screen-estimate") showEstimate();
   if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
+  const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed"];
+  if ((id === "screen-request" || id === "screen-feed") && !returning) id = "screen-returning"; // clients only
+  if (id === "screen-request") prepareRequest();
   if (id === "screen-returning") loadReturning();
   if (id === "screen-cancel") showCancel();
   if (id === "screen-vet") {
@@ -66,6 +70,14 @@ function showScreen(id) {
   });
   markChosenAnswers();
   window.scrollTo(0, 0);
+
+  // Bottom buttons (Home, +, Learn): only for a returning client, on those 3 screens.
+  const showTabs = Boolean(returning) && APP_SCREENS.indexOf(id) !== -1;
+  document.getElementById("tabbar").hidden = !showTabs;
+  document.body.classList.toggle("has-tabs", showTabs);
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.classList.toggle("active", tab.dataset.tab === id);
+  });
 
   // Move focus to the screen's heading (helps screen readers).
   const heading = document.querySelector("#" + id + " h1, #" + id + " h2");
@@ -94,6 +106,12 @@ document.addEventListener("click", function (event) {
     answers[key + "Warn"] = button.hasAttribute("data-warn");
     answers[key + "Free"] = button.hasAttribute("data-free");
     answers[key + "Price"] = button.dataset.price || "";
+  }
+
+  // Bottom buttons: switch between Home, + and Learn.
+  if (button.dataset.tab) {
+    goTo(button.dataset.tab);
+    return;
   }
 
   // Back button: go back one screen, or to the welcome screen.
@@ -209,8 +227,9 @@ document.addEventListener("change", function (event) {
     });
   }
   // "Other" service: show its text box only when ticked, and require it then.
-  if (input.id === "service-other") {
-    const otherText = document.getElementById("service-other-text");
+  const otherId = input.id === "service-other" ? "service-other-text" : input.dataset.otherText;
+  if (otherId) {
+    const otherText = document.getElementById(otherId);
     otherText.hidden = !input.checked;
     otherText.required = input.checked;
   }
@@ -476,7 +495,15 @@ function niceDate(date) {
 // Loads the client's appointments once, then shows them.
 async function loadReturning() {
   if (!LINK_CODE) return showReturningPart("ret-lost");
-  if (returning) return showReturningPart("ret-found");
+  if (returning && !refreshHomeLater) return showReturningPart("ret-found");
+  if (returning && refreshHomeLater) {
+    // Quietly fetch again so their newest request shows under Notifications.
+    refreshHomeLater = false;
+    showReturningPart("ret-found");
+    const fresh = await getFromSheet({ code: LINK_CODE });
+    if (fresh.ok) { returning = fresh; showAppointments(); }
+    return;
+  }
 
   showReturningPart("ret-loading");
   const result = await getFromSheet({ code: LINK_CODE });
@@ -484,6 +511,7 @@ async function loadReturning() {
     returning = result;
     showAppointments();
     showReturningPart("ret-found");
+    showScreen(currentScreenId()); // now that we know who it is, show the bottom buttons
   } else if (result.error === "notfound") {
     showReturningPart("ret-lost");
   } else {
@@ -513,6 +541,37 @@ function showAppointments() {
     list.appendChild(item);
   });
   document.getElementById("ret-none").hidden = returning.appointments.length > 0;
+  showNotifications();
+}
+
+// Notifications: their requests, newest first, with the Status and Message you set in your sheet.
+function showNotifications() {
+  const notes = returning.notifications || [];
+  const list = document.getElementById("notes-list");
+  list.innerHTML = "";
+  notes.forEach(function (note) {
+    const item = document.createElement("li");
+    const head = document.createElement("p");
+    head.className = "price";
+    head.textContent = note.label + " · " + niceDate(note.date);
+    const status = document.createElement("span");
+    status.className = "badge badge-" + note.status.toLowerCase();
+    status.textContent = note.status;
+    const detail = document.createElement("p");
+    // "2026-12-08 1:00 PM | Service" → "Tuesday, December 8, 2026 · 1:00 PM · Service"
+    detail.textContent = note.detail
+      .replace(/^(\d{4}-\d{2}-\d{2})/, function (d) { return niceDate(d); })
+      .split(" | ").join(" · ");
+    item.append(head, status, detail);
+    if (note.message) {
+      const message = document.createElement("p");
+      message.className = "note-message";
+      message.textContent = note.message;
+      item.appendChild(message);
+    }
+    list.appendChild(item);
+  });
+  document.getElementById("ret-notes").hidden = notes.length === 0;
 }
 
 // Cancel screen: shows which appointment, and starts with the toggle off.
@@ -544,6 +603,7 @@ document.getElementById("cancel-form").addEventListener("submit", async function
   if (worked) {
     showStatus(statusIds, "cancel-success");
     sendButton.hidden = true; // already sent: stops a second copy
+    refreshHomeLater = true;
   } else {
     showStatus(statusIds, "cancel-error");
   }
@@ -572,6 +632,55 @@ document.getElementById("lost-form").addEventListener("submit", async function (
     showStatus(statusIds, "lost-success");
   } else {
     showStatus(statusIds, "lost-error");
+  }
+  sendButton.disabled = false;
+});
+
+// "+" tab: fills in the pet's name if we know it, and resets after a request was sent.
+function prepareRequest() {
+  const form = document.getElementById("request-form");
+  if (form.dataset.sent === "yes") {
+    form.reset();
+    form.dataset.sent = "";
+    form.querySelector('button[type="submit"]').hidden = false;
+    document.getElementById("req-other-text").hidden = true;
+    document.getElementById("req-other-text").required = false;
+    showStatus(["request-sending", "request-success", "request-error"], "");
+    checkRequiredGroups(form);
+  }
+  const pet = document.getElementById("req-pet");
+  if (!pet.value && returning.pet) pet.value = returning.pet;
+}
+
+// Sends the appointment request. Your sheet looks the client up by their code.
+document.getElementById("request-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const sendButton = form.querySelector('button[type="submit"]');
+  const statusIds = ["request-sending", "request-success", "request-error"];
+  const value = function (id) { return document.getElementById(id).value.trim(); };
+  sendButton.disabled = true;
+  showStatus(statusIds, "request-sending");
+
+  const worked = await sendToSheet({
+    type: "appointment",
+    code: LINK_CODE,
+    pet: value("req-pet"),
+    service: ticked(form, "reqService").join(", ") +
+      (value("req-other-text") ? " (Other: " + value("req-other-text") + ")" : ""),
+    bookingWorks: "1st: " + picked(form, "reqDay1") + " " + picked(form, "reqTime1") +
+      " | 2nd: " + picked(form, "reqDay2") + " " + picked(form, "reqTime2"),
+    bookingNot: join(ticked(form, "reqDaysNot")) + " / " + join(ticked(form, "reqTimesNot")),
+    notes: value("req-notes"),
+  });
+
+  if (worked) {
+    showStatus(statusIds, "request-success");
+    sendButton.hidden = true; // already sent: stops a second copy
+    form.dataset.sent = "yes";
+    refreshHomeLater = true;
+  } else {
+    showStatus(statusIds, "request-error");
   }
   sendButton.disabled = false;
 });

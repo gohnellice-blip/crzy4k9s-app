@@ -7,6 +7,12 @@
   <!-- Testing only: asks search engines not to list this page. Remove when the site officially launches. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="style.css">
+  <!-- "Add to Home Screen": app name, colours and the paw icon -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#d60613">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Crzy4k9s">
 </head>
 <body>
 
@@ -18,8 +24,8 @@
     <form id="gate-form" class="form">
       <label for="gate-password" class="visually-hidden">Password</label>
       <input id="gate-password" type="password" autocomplete="current-password" required>
-      <button type="submit" class="pill">[PLACEHOLDER: ENTER]</button>
-      <p id="gate-error" class="status" hidden>[PLACEHOLDER: That password isn't right. Please try again.]</p>
+      <button type="submit" class="pill">ENTER</button>
+      <p id="gate-error" class="status" hidden>We're working to get this live for you! Check back soon</p>
     </form>
   </div>
 
@@ -33,15 +39,14 @@
         <button type="button" class="pill" data-go="screen-pet-type">NEW CLIENT</button>
         <button type="button" class="pill" data-go="screen-returning">EXISTING/RETURNING CLIENT</button>
         <button type="button" class="pill" data-go="screen-callback">REQUEST CALL</button>
-        <button type="button" class="pill" data-go="screen-feed">LEARN WITH US</button>
       </div>
     </section>
 
-    <!-- SCREEN: Feed (blog / education). Posts live in posts.js. Tap a title to open it. -->
+    <!-- SCREEN: Learn (blog / education), for returning clients only (bottom tab "Learn").
+         Posts live in posts.js. Tap a title to open it. -->
     <section id="screen-feed" class="screen" hidden>
       <h2 tabindex="-1">Learn with us</h2>
       <div id="feed-list" class="feed"></div>
-      <button type="button" class="back" data-back>Back</button>
     </section>
 
     <!-- ============ NEW CLIENT QUESTIONS ============ -->
@@ -398,7 +403,7 @@
       <!-- After sending: start the pet questions again for another pet. Their contact
            details and preferences stay filled in; each pet becomes its own row. -->
       <div class="button-stack">
-        <button type="button" id="add-pet" class="pill" hidden>[PLACEHOLDER: ADD ANOTHER PET]</button>
+        <button type="button" id="add-pet" class="pill" hidden>ADD ANOTHER PET</button>
       </div>
       <button type="button" class="back" data-back>Back</button>
     </section>
@@ -422,6 +427,12 @@
         <p id="ret-pet" class="eyebrow"></p>
         <ul id="ret-list" class="appt-list"></ul>
         <p id="ret-none" hidden>You have no upcoming appointments with us right now.</p>
+
+        <!-- Updates on their appointment and cancel requests (you set Status and Message in your sheet) -->
+        <div id="ret-notes" hidden>
+          <h3 class="section-title">Notifications</h3>
+          <ul id="notes-list" class="appt-list"></ul>
+        </div>
         <div class="button-stack">
           <button type="button" class="pill" data-go="screen-callback">REQUEST CALL</button>
         </div>
@@ -482,6 +493,54 @@
       <button type="button" class="back" data-back>Back</button>
     </section>
 
+    <!-- Returning client "+" tab: request a new appointment. Sent like other requests,
+         with the client looked up by their personal code. -->
+    <section id="screen-request" class="screen" hidden>
+      <h2 tabindex="-1">[PLACEHOLDER: Request an appointment]</h2>
+      <form id="request-form" class="form">
+        <label for="req-pet">Pet's name</label>
+        <input id="req-pet" name="pet" type="text" required>
+
+        <fieldset class="pref-card">
+          <legend>Service type</legend>
+          <div class="chips" data-name="reqService" data-required>
+            <label class="chip"><input type="checkbox" name="reqService" value="Full service"><span>Full service</span></label>
+            <label class="chip"><input type="checkbox" name="reqService" value="Monthly maintenance"><span>Monthly maintenance</span></label>
+            <label class="chip"><input type="checkbox" name="reqService" value="A la carte"><span>A la carte</span></label>
+            <label class="chip"><input type="checkbox" name="reqService" value="Other" data-other-text="req-other-text"><span>Other</span></label>
+          </div>
+          <input id="req-other-text" name="reqOther" type="text" aria-label="Other" hidden>
+        </fieldset>
+
+        <fieldset class="pref-card">
+          <legend>First choice</legend>
+          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay1" data-opposite="reqDaysNot"></div>
+          <div class="chips divider" data-chips="times" data-type="radio" data-name="reqTime1" data-opposite="reqTimesNot"></div>
+        </fieldset>
+        <fieldset class="pref-card">
+          <legend>Second choice</legend>
+          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay2" data-opposite="reqDaysNot"></div>
+          <div class="chips divider" data-chips="times" data-type="radio" data-name="reqTime2" data-opposite="reqTimesNot"></div>
+        </fieldset>
+        <fieldset class="pref-card optional">
+          <legend>Days that don't work</legend>
+          <div class="chips" data-chips="days" data-name="reqDaysNot" data-opposite="reqDay1 reqDay2"></div>
+        </fieldset>
+        <fieldset class="pref-card optional">
+          <legend>Times that don't work</legend>
+          <div class="chips" data-chips="times" data-name="reqTimesNot" data-opposite="reqTime1 reqTime2"></div>
+        </fieldset>
+
+        <label for="req-notes">Anything else you'd like us to know? (optional)</label>
+        <textarea id="req-notes" name="notes" rows="3"></textarea>
+
+        <button type="submit" class="pill">SEND REQUEST</button>
+        <p id="request-sending" class="status" hidden>Sending…</p>
+        <p id="request-success" class="status" hidden>Thank you submitting your request! Please allow us some time to review these details and check back for confirmation!</p>
+        <p id="request-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
+      </form>
+    </section>
+
     <!-- Request a call back -->
     <section id="screen-callback" class="screen" hidden>
       <h2 tabindex="-1">Request a call back</h2>
@@ -525,6 +584,13 @@
     </section>
 
   </main>
+
+  <!-- Returning clients: app-style buttons along the bottom (Home, +, Learn) -->
+  <nav id="tabbar" class="tabbar" hidden>
+    <button type="button" class="tab" data-tab="screen-returning">Home</button>
+    <button type="button" class="tab tab-plus" data-tab="screen-request" aria-label="Request an appointment">+</button>
+    <button type="button" class="tab" data-tab="screen-feed">Learn</button>
+  </nav>
 
   <!-- Company information, shown on every screen -->
   <footer class="site-footer" id="site-footer" hidden>

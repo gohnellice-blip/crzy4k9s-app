@@ -470,7 +470,8 @@ legend {
   margin: 0;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: #fff4d6;
+  background: var(--red);
+  color: var(--white);
   font-weight: 700;
   text-align: center;
 }
@@ -548,4 +549,98 @@ legend {
 
 .gate-title:focus {
   outline: none;
+}
+
+/* Returning clients: app-style buttons along the bottom */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+  background: var(--white);
+  border-top: 3px solid var(--red);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tab {
+  flex: 1;
+  max-width: 140px;
+  padding: 0.6rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--black);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.tab-plus {
+  flex: 0 0 auto;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.tab-plus.active {
+  background: var(--black);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.tab:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* Room at the bottom so the buttons never cover anything */
+body.has-tabs {
+  padding-bottom: 5rem;
+}
+
+/* Notifications on Home */
+.section-title {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--red);
+  font-size: 1.15rem;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--white);
+  background: #777777; /* Pending */
+}
+
+.badge-approved {
+  background: var(--black);
+}
+
+.badge-denied {
+  background: var(--red);
+}
+
+.note-message {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--red);
+  background: var(--grey);
+  font-weight: 600;
 }

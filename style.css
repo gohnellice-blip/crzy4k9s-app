@@ -644,3 +644,386 @@ body.has-tabs {
   background: var(--grey);
   font-weight: 600;
 }
+
+/* =====================================================================
+   BRAND THEME — Crzy4k9s & Cats 2
+   Taken from the logo: dalmatian white with black spots, logo red,
+   true black, and the rounded Fredoka lettering. One bold idea:
+   the red paw circle from the logo returns as the date badge and
+   the section marker. Everything else stays quiet.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --spots: radial-gradient(ellipse 13px 10px at 18% 28%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 8px 11px at 66% 18%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 15px 11px at 52% 72%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 6px 7px at 88% 58%, #000 92%, transparent 100%),
+    radial-gradient(ellipse 9px 7px at 10% 84%, #000 92%, transparent 100%);
+  --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23d60613'/%3E%3Cellipse cx='8' cy='8.5' rx='1.6' ry='2.2'/%3E%3Cellipse cx='12' cy='7' rx='1.6' ry='2.2'/%3E%3Cellipse cx='16' cy='8.5' rx='1.6' ry='2.2'/%3E%3Cellipse cx='5.6' cy='12' rx='1.4' ry='1.9'/%3E%3Cellipse cx='18.4' cy='12' rx='1.4' ry='1.9'/%3E%3Cpath d='M12 11c-3 0-5.5 3.4-5.5 5.3 0 1.7 1.6 2 3 1.6 1-.3 1.6-.4 2.5-.4s1.5.1 2.5.4c1.4.4 3 .1 3-1.6C17.5 14.4 15 11 12 11z'/%3E%3C/svg%3E");
+}
+
+/* Rounded logo lettering for headings, buttons and choices */
+h1, h2, h3, legend,
+.pill, .skip, .tab, .chip span,
+.welcome-title, .gate-title, .eyebrow,
+.post-title, .day-name, .day-badge, .appt-time {
+  font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Logo bar at the top of inner screens */
+.brand-bar {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border-bottom: 4px solid var(--red);
+}
+
+.brand-bar img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  object-position: center 64%;
+}
+
+/* Big buttons: red with a black "sticker" edge, like the logo artwork */
+.pill {
+  border: 2px solid var(--black);
+  box-shadow: 0 4px 0 var(--black);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+.pill:hover {
+  border-color: var(--black);
+}
+
+.pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--black);
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--black);
+  border-color: var(--black);
+  box-shadow: 0 4px 0 var(--red);
+}
+
+.skip {
+  border-color: var(--black);
+  box-shadow: 0 3px 0 var(--black);
+  font-weight: 600;
+}
+
+/* Centre every button group (REQUEST CALL included) */
+.button-stack {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Section titles get the red paw from the logo */
+.section-title,
+.post-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-title::before,
+.post-body h3::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: var(--paw) center / contain no-repeat;
+}
+
+/* ---------- Home: one card per day, tap to open ---------- */
+.appt-list li.day-item {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: none;
+}
+
+.day-card {
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 4px 0 var(--black);
+  overflow: hidden;
+}
+
+.day-card summary {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.day-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.day-card summary:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+
+/* The date sits in the red paw circle */
+.day-badge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  line-height: 1;
+}
+
+.day-badge b {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.day-badge small {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.day-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.day-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.day-times {
+  color: #444444;
+  font-size: 0.95rem;
+}
+
+.chevron {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-right: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.day-card[open] .chevron {
+  transform: rotate(225deg);
+}
+
+.day-body {
+  padding: 0 1rem 1rem;
+  background: var(--grey);
+  border-top: 2px dashed var(--black);
+}
+
+.appt {
+  margin-top: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 2px solid var(--black);
+}
+
+.appt p {
+  margin: 0 0 0.35rem;
+}
+
+.appt-time {
+  color: var(--red);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.appt-pet {
+  font-weight: 700;
+}
+
+.appt .skip {
+  margin-top: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron, .pill { transition: none; }
+}
+
+/* ---------- Learn: posts ---------- */
+.post {
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--black);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.post summary {
+  padding: 0;
+  list-style: none;
+}
+
+.post summary::-webkit-details-marker {
+  display: none;
+}
+
+.post summary:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+
+/* Spotted banner with the paw (a photo replaces it later) */
+.post-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  background: var(--spots), var(--white);
+  background-size: 120px 86px;
+  border-bottom: 3px solid var(--red);
+}
+
+.post-paw {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 3px var(--black);
+}
+
+.post-banner.has-photo {
+  height: 190px;
+}
+
+.post-banner.has-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.post-title {
+  color: var(--black);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post-date {
+  color: #555555;
+  font-size: 0.9rem;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.post[open] summary {
+  border-bottom: 2px dashed var(--black);
+}
+
+.post-body {
+  padding: 0.4rem 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.post-body p,
+.post-body h3 {
+  margin: 0.9rem 1.1rem;
+  max-width: 62ch;
+}
+
+.post-body h3 {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.post-lead {
+  color: var(--red);
+  font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Bottom buttons: rounded lettering, paw-circle + */
+.tab {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tab-plus {
+  border: 2px solid var(--black);
+  box-shadow: 0 3px 0 var(--black);
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+/* Notification cards: same style as the day cards */
+#notes-list li {
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--black);
+}

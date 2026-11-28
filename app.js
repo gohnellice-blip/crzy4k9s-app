@@ -71,6 +71,9 @@ function showScreen(id) {
   markChosenAnswers();
   window.scrollTo(0, 0);
 
+  // Logo bar at the top of every screen except the welcome screen.
+  document.getElementById("brand-bar").hidden = id === "screen-welcome";
+
   // Bottom buttons (Home, +, Learn): only for a returning client, on those 3 screens.
   const showTabs = Boolean(returning) && APP_SCREENS.indexOf(id) !== -1;
   document.getElementById("tabbar").hidden = !showTabs;
@@ -519,26 +522,83 @@ async function loadReturning() {
   }
 }
 
-// Builds the list: date, time, service and a CANCEL REQUEST button for each.
+// Builds the appointment cards: one card per day (2 pets on the same day share a card).
+// Tapping a card opens it to show each appointment, with its own CANCEL REQUEST button.
 function showAppointments() {
   document.getElementById("ret-pet").textContent = returning.pet || "";
   const list = document.getElementById("ret-list");
   list.innerHTML = "";
+
+  const byDay = {};
   returning.appointments.forEach(function (appt) {
-    const item = document.createElement("li");
-    const when = document.createElement("p");
-    when.className = "price";
-    when.textContent = niceDate(appt.date) + " · " + appt.time;
-    const what = document.createElement("p");
-    what.textContent = appt.pet ? appt.pet + " · " + appt.service : appt.service;
-    const cancel = document.createElement("button");
-    cancel.type = "button";
-    cancel.className = "skip";
-    cancel.textContent = "CANCEL REQUEST";
-    cancel.dataset.ticket = appt.ticket;
-    cancel.dataset.go = "screen-cancel";
-    item.append(when, what, cancel);
-    list.appendChild(item);
+    (byDay[appt.date] = byDay[appt.date] || []).push(appt);
+  });
+
+  Object.keys(byDay).sort().forEach(function (date) {
+    const appts = byDay[date];
+    const d = date.split("-").map(Number);
+    const day = new Date(d[0], d[1] - 1, d[2]);
+
+    const card = document.createElement("details");
+    card.className = "day-card";
+    const summary = document.createElement("summary");
+
+    const badge = document.createElement("span");
+    badge.className = "day-badge";
+    const num = document.createElement("b");
+    num.textContent = d[2];
+    const month = document.createElement("small");
+    month.textContent = day.toLocaleDateString("en-CA", { month: "short" }).replace(".", "");
+    badge.append(num, month);
+
+    const text = document.createElement("span");
+    text.className = "day-text";
+    const name = document.createElement("span");
+    name.className = "day-name";
+    name.textContent = day.toLocaleDateString("en-CA", { weekday: "long" });
+    const times = document.createElement("span");
+    times.className = "day-times";
+    times.textContent = appts.map(function (a) { return a.time + (a.pet ? " " + a.pet : ""); }).join(", ");
+    text.append(name, times);
+
+    const chevron = document.createElement("span");
+    chevron.className = "chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    summary.append(badge, text, chevron);
+    card.appendChild(summary);
+
+    const body = document.createElement("div");
+    body.className = "day-body";
+    appts.forEach(function (appt) {
+      const item = document.createElement("div");
+      item.className = "appt";
+      const when = document.createElement("p");
+      when.className = "appt-time";
+      when.textContent = appt.time;
+      item.appendChild(when);
+      if (appt.pet) {
+        const pet = document.createElement("p");
+        pet.className = "appt-pet";
+        pet.textContent = appt.pet;
+        item.appendChild(pet);
+      }
+      const what = document.createElement("p");
+      what.textContent = appt.service;
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "skip";
+      cancel.textContent = "CANCEL REQUEST";
+      cancel.dataset.ticket = appt.ticket;
+      cancel.dataset.go = "screen-cancel";
+      item.append(what, cancel);
+      body.appendChild(item);
+    });
+    card.appendChild(body);
+
+    const li = document.createElement("li");
+    li.className = "day-item";
+    li.appendChild(card);
+    list.appendChild(li);
   });
   document.getElementById("ret-none").hidden = returning.appointments.length > 0;
   showNotifications();
@@ -687,7 +747,7 @@ document.getElementById("request-form").addEventListener("submit", async functio
 
 /* ---------------- Feed (blog / education) ---------------- */
 
-// Builds the feed from posts.js, newest first. Each title opens its post.
+// Builds the feed from posts.js, newest first. Each post opens when tapped.
 function buildFeed() {
   const feed = document.getElementById("feed-list");
   POSTS.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
@@ -695,17 +755,51 @@ function buildFeed() {
       const item = document.createElement("details");
       item.className = "post";
       const summary = document.createElement("summary");
-      const date = document.createElement("span");
-      date.className = "post-date";
-      date.textContent = niceDate(post.date);
+
+      // Photo if there is one; otherwise the spotted banner with the paw.
+      const banner = document.createElement("div");
+      banner.className = "post-banner" + (post.image ? " has-photo" : "");
+      if (post.image) {
+        const img = document.createElement("img");
+        img.src = post.image;
+        img.alt = "";
+        banner.appendChild(img);
+      } else {
+        const paw = document.createElement("img");
+        paw.src = "images/icon-192.png";
+        paw.alt = "";
+        paw.className = "post-paw";
+        banner.appendChild(paw);
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "post-meta";
       const title = document.createElement("span");
       title.className = "post-title";
       title.textContent = post.title;
-      summary.append(date, title);
+      const date = document.createElement("span");
+      date.className = "post-date";
+      date.textContent = niceDate(post.date);
+      meta.append(title, date);
+      if (post.tags && post.tags.length) {
+        const tags = document.createElement("span");
+        tags.className = "post-tags";
+        post.tags.forEach(function (t) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = t;
+          tags.appendChild(tag);
+        });
+        meta.appendChild(tags);
+      }
+      summary.append(banner, meta);
       item.appendChild(summary);
 
-      post.body.forEach(function (block) {
+      const body = document.createElement("div");
+      body.className = "post-body";
+      post.body.forEach(function (block, n) {
         const el = document.createElement(block.h ? "h3" : "p");
+        if (n === 0 && block.p) el.className = "post-lead";
         const text = block.h || block.p;
         const at = block.linkText ? text.lastIndexOf(block.linkText) : -1;
         if (at === -1) {
@@ -718,8 +812,9 @@ function buildFeed() {
           link.textContent = block.linkText;
           el.append(text.slice(0, at), link, text.slice(at + block.linkText.length));
         }
-        item.appendChild(el);
+        body.appendChild(el);
       });
+      item.appendChild(body);
       feed.appendChild(item);
     });
 }

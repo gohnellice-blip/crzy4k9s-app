@@ -29,6 +29,11 @@
     </form>
   </div>
 
+  <!-- Brand bar: the logo across the top of every screen except the welcome screen -->
+  <header id="brand-bar" class="brand-bar" hidden>
+    <img src="images/logo-web.webp" alt="Crzy4k9s &amp; Cats 2 Dog &amp; Cat Grooming">
+  </header>
+
   <main id="site" hidden>
 
     <!-- SCREEN: Welcome (landing page) -->
@@ -416,7 +421,7 @@
     <section id="screen-returning" class="screen" hidden>
 
       <!-- Temporary notice while this feature is being finished. Delete this line when it's live. -->
-      <p class="notice">We're working on the feature.</p>
+      <p class="notice">We're working on these features!</p>
 
       <!-- While the appointments load -->
       <p id="ret-loading" class="status" hidden>Loading your appointments…</p>
@@ -496,7 +501,7 @@
     <!-- Returning client "+" tab: request a new appointment. Sent like other requests,
          with the client looked up by their personal code. -->
     <section id="screen-request" class="screen" hidden>
-      <h2 tabindex="-1">[PLACEHOLDER: Request an appointment]</h2>
+      <h2 tabindex="-1">Request an appointment</h2>
       <form id="request-form" class="form">
         <label for="req-pet">Pet's name</label>
         <input id="req-pet" name="pet" type="text" required>
@@ -536,7 +541,7 @@
 
         <button type="submit" class="pill">SEND REQUEST</button>
         <p id="request-sending" class="status" hidden>Sending…</p>
-        <p id="request-success" class="status" hidden>Thank you submitting your request! Please allow us some time to review these details and check back for confirmation!</p>
+        <p id="request-success" class="status" hidden>Thank you for submitting your request! Please allow us some time to review these details and check back for confirmation!</p>
         <p id="request-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
       </form>
     </section>

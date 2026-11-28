@@ -701,7 +701,7 @@ h2 {
 /* Logo bar at the top of inner screens */
 .brand-bar {
   width: 100%;
-  max-width: 640px;
+  max-width: 480px;
   margin: 0 auto;
   border-bottom: 4px solid var(--red);
 }
@@ -709,9 +709,7 @@ h2 {
 .brand-bar img {
   display: block;
   width: 100%;
-  height: 92px;
-  object-fit: cover;
-  object-position: center 64%;
+  height: auto; /* the whole logo, never cropped */
 }
 
 /* Big buttons: red with a black "sticker" edge, like the logo artwork */

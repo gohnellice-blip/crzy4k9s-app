@@ -1108,3 +1108,117 @@ h2 {
   font-size: 1.35rem;
   text-align: left;
 }
+
+/* Pet names stand out in each day card */
+.day-times {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.day-line b {
+  color: var(--black);
+  font-size: 1.02rem;
+}
+
+.tag-light {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: inset 0 0 0 2px var(--black);
+}
+
+/* Month colours: each month looks different at a glance.
+   December keeps the logo red; the rest follow the seasons. */
+.day-badge.month-1  { background: #1d5fa6; } /* January: winter blue */
+.day-badge.month-2  { background: #b0245e; } /* February: rose */
+.day-badge.month-3  { background: #2e7d32; } /* March: spring green */
+.day-badge.month-4  { background: #00796b; } /* April: teal */
+.day-badge.month-5  { background: #6a3fa0; } /* May: lilac */
+.day-badge.month-6  { background: #b34d00; } /* June: summer orange */
+.day-badge.month-7  { background: #0b7285; } /* July: lake blue */
+.day-badge.month-8  { background: #8d5b00; } /* August: golden */
+.day-badge.month-9  { background: #7a6200; } /* September: harvest */
+.day-badge.month-10 { background: #bf360c; } /* October: pumpkin */
+.day-badge.month-11 { background: #4a4a8a; } /* November: slate */
+.day-badge.month-12 { background: var(--red); } /* December: logo red */
+
+/* Footer "Staff" link: small and quiet */
+.staff-link {
+  padding: 0.2rem 0.5rem;
+  border: none;
+  background: none;
+  color: #666666;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Employee portal ---------- */
+.staff {
+  width: 100%;
+  max-width: 560px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--black);
+  background: var(--white);
+}
+
+.stat b {
+  font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.stat span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Anything waiting gets the red paw colour */
+.stat-hot {
+  background: var(--red);
+  color: var(--white);
+}
+
+.checklist-card {
+  margin-bottom: 1rem;
+}
+
+.check-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin: 0 0 0.7rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.check-item input {
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  accent-color: var(--red);
+}
+
+.check-item input:checked + span {
+  color: #777777;
+  text-decoration: line-through;
+}
+
+.staff .hint {
+  margin: 0.9rem 0 0.4rem;
+}

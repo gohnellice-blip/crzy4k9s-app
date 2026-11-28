@@ -555,6 +555,35 @@
       </form>
     </section>
 
+    <!-- EMPLOYEE PORTAL (staff password only). Not linked from any client screen
+         except the small "Staff" link in the footer. -->
+    <section id="screen-staff" class="screen" hidden>
+      <h2 tabindex="-1">Employee portal</h2>
+
+      <!-- Asked once per browser session -->
+      <form id="staff-login" class="form" hidden>
+        <label for="staff-password">Staff password</label>
+        <input id="staff-password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="pill">ENTER</button>
+        <p id="staff-login-error" class="status" hidden>That password isn't the staff password.</p>
+      </form>
+
+      <div id="staff-dashboard" class="staff" hidden>
+        <h3 class="section-title">Pending requests</h3>
+        <p id="staff-loading" class="status">Loading…</p>
+        <div id="staff-counts" class="stat-grid" hidden></div>
+        <p class="hint">Counts every row in your Requests tab without a tick in "Done".</p>
+
+        <h3 class="section-title">Maintenance checklist</h3>
+        <p class="hint">Ticks are remembered on this device. Clear them when you start a new week.</p>
+        <div id="checklist"></div>
+        <div class="button-stack">
+          <button type="button" id="checklist-clear" class="skip">Clear all ticks</button>
+        </div>
+      </div>
+      <button type="button" class="back" data-back>Back</button>
+    </section>
+
     <!-- Request a call back -->
     <section id="screen-callback" class="screen" hidden>
       <h2 tabindex="-1">Request a call back</h2>
@@ -610,6 +639,7 @@
   <footer class="site-footer" id="site-footer" hidden>
     <p>45 Grist Mill Rd, East Gwillimbury, ON Unit #11</p>
     <p><a href="tel:+19059602142">(905)-960-2142</a></p>
+    <p><button type="button" class="staff-link" data-go="screen-staff">Staff</button></p>
   </footer>
 
   <!-- lists.js and posts.js must load before app.js -->

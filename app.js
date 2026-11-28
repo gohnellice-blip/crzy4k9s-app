@@ -59,6 +59,7 @@ function showScreen(id) {
   const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed"];
   if ((id === "screen-request" || id === "screen-feed") && !returning) id = "screen-returning"; // clients only
   if (id === "screen-request") prepareRequest();
+  if (id === "screen-staff") showStaff();
   if (id === "screen-returning") loadReturning();
   if (id === "screen-cancel") showCancel();
   if (id === "screen-vet") {
@@ -535,8 +536,14 @@ function showAppointments() {
   const pets = returning.pets || [];
   const current = pets[selectedPet];
   const visible = returning.appointments.filter(function (appt) {
-    return !current || !appt.pet || appt.pet.toLowerCase() === current.name.toLowerCase();
+    const names = (appt.pets && appt.pets.length ? appt.pets : (appt.pet ? [appt.pet] : []))
+      .map(function (n) { return n.toLowerCase(); });
+    return !current || !names.length || names.indexOf(current.name.toLowerCase()) !== -1;
   });
+
+  // Personal heading: "Rex's upcoming appointments" (plain heading if no pet is known).
+  document.getElementById("appts-title").textContent = current
+    ? current.name + "'s upcoming appointments" : "Upcoming appointments";
 
   const byDay = {};
   visible.forEach(function (appt) {
@@ -553,7 +560,7 @@ function showAppointments() {
     const summary = document.createElement("summary");
 
     const badge = document.createElement("span");
-    badge.className = "day-badge";
+    badge.className = "day-badge month-" + d[1]; // each month has its own colour
     const num = document.createElement("b");
     num.textContent = d[2];
     const month = document.createElement("small");
@@ -567,7 +574,18 @@ function showAppointments() {
     name.textContent = day.toLocaleDateString("en-CA", { weekday: "long" });
     const times = document.createElement("span");
     times.className = "day-times";
-    times.textContent = appts.map(function (a) { return a.time + (a.pet ? " " + a.pet : ""); }).join(", ");
+    // Pet names first and bold, then the time: "Rex & Luna 1:00 PM"
+    appts.forEach(function (a) {
+      const line = document.createElement("span");
+      line.className = "day-line";
+      if (a.pet) {
+        const who = document.createElement("b");
+        who.textContent = a.pet + " ";
+        line.appendChild(who);
+      }
+      line.append(a.time);
+      times.appendChild(line);
+    });
     text.append(name, times);
 
     const chevron = document.createElement("span");
@@ -641,10 +659,11 @@ function showPetPortfolio() {
   document.getElementById("pet-name").textContent = pet.name;
   const tags = document.getElementById("pet-tags");
   tags.innerHTML = "";
-  [pet.breed, pet.type].filter(String).forEach(function (t, i) {
+  [[pet.breed, "tag"], [pet.type, "tag tag-dark"], [pet.gender, "tag tag-light"]].forEach(function (t) {
+    if (!t[0]) return;
     const tag = document.createElement("span");
-    tag.className = "tag" + (i === 1 ? " tag-dark" : "");
-    tag.textContent = t;
+    tag.className = t[1];
+    tag.textContent = t[0];
     tags.appendChild(tag);
   });
 }
@@ -875,6 +894,10 @@ function buildFeed() {
 const PREVIEW_PASSWORD_HASH = "dee441cc3dfb28f6e297c036ef0b2f8ea72ef85c159441b563f18d0297b8ae7f"; // TEMPORARY test password
 const PREVIEW_KEY = "crzy4k9s-preview";
 
+// Staff password fingerprint (the blanket employee login). It also opens the lock screen.
+const STAFF_PASSWORD_HASH = "3b35a4e50f314a95462c411feeae24ad7703c863f3f50a76dd4068f509098a17";
+const STAFF_SESSION_KEY = "crzy4k9s-staff"; // kept only until the browser is closed
+
 // Makes the fingerprint of whatever was typed.
 async function fingerprint(text) {
   const bytes = new TextEncoder().encode(text);
@@ -900,13 +923,157 @@ function unlockSite() {
 document.getElementById("gate-form").addEventListener("submit", async function (event) {
   event.preventDefault();
   const typed = document.getElementById("gate-password").value;
-  if ((await fingerprint(typed)) === PREVIEW_PASSWORD_HASH) {
+  const print = await fingerprint(typed);
+  if (print === PREVIEW_PASSWORD_HASH || print === STAFF_PASSWORD_HASH) {
     try { localStorage.setItem(PREVIEW_KEY, PREVIEW_PASSWORD_HASH); } catch (e) { /* fine: asks again next visit */ }
+    if (print === STAFF_PASSWORD_HASH) {
+      startStaffSession(typed);
+      if (location.hash !== "#screen-staff") location.replace("#screen-staff");
+    }
     unlockSite();
   } else {
     document.getElementById("gate-error").hidden = false;
     document.getElementById("gate-password").select();
   }
+});
+
+/* ---------------- Employee portal ---------------- */
+
+const CHECKLIST = [
+  { group: "Weekly", items: [
+    "DaySmart: export \"All Open Tickets\" and \"Pet Info on Open Tickets\" (next 3 months) into your DaySmart reports folder",
+    "Sheet: Appointments tab → File → Import → Upload → Open Tickets report → Replace current sheet",
+    "Sheet: Ticket Pets tab → File → Import → Upload → Pet Info report → Replace current sheet",
+    "Crzy4k9s menu → Add clients from Appointments (adds new clients, codes, links, pet names, duplicate check)",
+    "Check \"Duplicates to review\" and anything flagged in Clients column E",
+    "Requests tab: for appointment and cancel requests, set Status and write a Message to client",
+    "Requests tab: answer call backs, intakes and lost links, then tick Done",
+    "Text personal links (Clients column D) to new returning clients",
+    "Privacy: once a request is entered in DaySmart, clear its personal details or delete the row",
+  ]},
+  { group: "Monthly", items: [
+    "DaySmart: export \"All Pets for All Dates\" → Pets tab → Replace current sheet",
+    "Crzy4k9s menu → Update from Pets tab, then add pet names in column C where needed",
+    "Delete report files you've already imported (DaySmart reports folder and Google Drive)",
+    "Check 2-Step Verification is still on for the business Google account",
+  ]},
+  { group: "When the website changes", items: [
+    "Test it on the computer first (double-click index.html)",
+    "GitHub: Add file → Upload files → drag in only the changed website files → Commit changes",
+    "Code.gs changed? Paste into Apps Script → Save → Deploy → Manage deployments → ✏️ → New version → Deploy",
+    "VS Code terminal: git add . then git commit -m \"what changed\"",
+  ]},
+];
+const CHECKLIST_KEY = "crzy4k9s-checklist";
+
+function startStaffSession(password) {
+  try { sessionStorage.setItem(STAFF_SESSION_KEY, password); } catch (e) { /* asks again */ }
+}
+function staffPassword() {
+  try { return sessionStorage.getItem(STAFF_SESSION_KEY) || ""; } catch (e) { return ""; }
+}
+
+// Shows the login box, or the dashboard if this session already has the staff password.
+async function showStaff() {
+  const password = staffPassword();
+  document.getElementById("staff-login").hidden = Boolean(password);
+  document.getElementById("staff-dashboard").hidden = !password;
+  if (!password) return;
+  buildChecklist();
+  loadStaffCounts(password);
+}
+
+document.getElementById("staff-login").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const typed = document.getElementById("staff-password").value;
+  if ((await fingerprint(typed)) === STAFF_PASSWORD_HASH) {
+    startStaffSession(typed);
+    document.getElementById("staff-login-error").hidden = true;
+    showStaff();
+  } else {
+    document.getElementById("staff-login-error").hidden = false;
+  }
+});
+
+// Asks your sheet for the counts (your sheet checks the password itself).
+async function loadStaffCounts(password) {
+  const box = document.getElementById("staff-counts");
+  const loading = document.getElementById("staff-loading");
+  loading.hidden = false;
+  box.hidden = true;
+  let result;
+  try {
+    const response = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "staff", password: password }),
+      signal: AbortSignal.timeout(20000),
+    });
+    result = await response.json();
+  } catch (e) {
+    result = { ok: false };
+  }
+  if (!result.ok) {
+    loading.textContent = "Couldn't load the counts. Check your connection, or make sure the newest Code.gs is deployed.";
+    return;
+  }
+  loading.hidden = true;
+  box.innerHTML = "";
+  [
+    ["Waiting for a reply", result.counts.pendingStatus],
+    ["Appointment requests", result.counts.appointment],
+    ["Cancel requests", result.counts.cancel],
+    ["New client intakes", result.counts.intake],
+    ["Call backs", result.counts.callback],
+    ["Lost links", result.counts.lost],
+  ].forEach(function (item) {
+    const tile = document.createElement("div");
+    tile.className = "stat" + (item[1] > 0 ? " stat-hot" : "");
+    const num = document.createElement("b");
+    num.textContent = item[1];
+    const label = document.createElement("span");
+    label.textContent = item[0];
+    tile.append(num, label);
+    box.appendChild(tile);
+  });
+  box.hidden = false;
+}
+
+// The checklist, with ticks remembered on this device.
+function buildChecklist() {
+  let ticks = {};
+  try { ticks = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}"); } catch (e) { ticks = {}; }
+  const holder = document.getElementById("checklist");
+  holder.innerHTML = "";
+  CHECKLIST.forEach(function (section, s) {
+    const box = document.createElement("fieldset");
+    box.className = "pref-card checklist-card";
+    const legend = document.createElement("legend");
+    legend.textContent = section.group;
+    box.appendChild(legend);
+    section.items.forEach(function (text, i) {
+      const key = s + "-" + i;
+      const label = document.createElement("label");
+      label.className = "check-item";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.checked = ticks[key] === true;
+      input.addEventListener("change", function () {
+        ticks[key] = input.checked;
+        try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(ticks)); } catch (e) { /* not saved */ }
+      });
+      const span = document.createElement("span");
+      span.textContent = text;
+      label.append(input, span);
+      box.appendChild(label);
+    });
+    holder.appendChild(box);
+  });
+}
+
+document.getElementById("checklist-clear").addEventListener("click", function () {
+  try { localStorage.removeItem(CHECKLIST_KEY); } catch (e) { /* nothing saved */ }
+  buildChecklist();
 });
 
 /* ---------------- Start-up ---------------- */
@@ -918,7 +1085,7 @@ document.querySelectorAll("form").forEach(checkRequiredGroups);
 
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
-const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-returning"];
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-returning", "screen-staff"];
 if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");

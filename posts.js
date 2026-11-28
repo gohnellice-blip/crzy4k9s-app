@@ -2,7 +2,8 @@
 // Newest first. Ellice sends the text in chat, Claude formats it here,
 // and nothing shows until she approves the wording.
 //
-// Each post: title, date (year-month-day), and body.
+// Each post: title, date (year-month-day), tags, image (optional) and body.
+// image: a photo file in the images folder, e.g. "images/cat-blog.jpg". Leave "" until photos are ready.
 // In the body, { h: "..." } is a small heading and { p: "..." } is a paragraph.
 // A paragraph can have one link: linkText (the words to click) and linkUrl.
 
@@ -10,6 +11,8 @@ const POSTS = [
   {
     title: "Is Professional Grooming Worth it for Cats?",
     date: "2024-02-03",
+    tags: ["Cat Grooming", "Holistic Pet Grooming", "Informative"],
+    image: "",
     body: [
       { p: "Yes!" },
       { p: "Non hairless cats have a lot of hair, and a lot of grease (sebum), and their skin sheds its top layer every 21 days (3 weeks). Hairless cats require very frequent bathing to maintain healthy skin." },

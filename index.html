@@ -47,10 +47,10 @@
       </div>
     </section>
 
-    <!-- SCREEN: Learn (blog / education), for returning clients only (bottom tab "Learn").
+    <!-- SCREEN: Skin and Coat School (blog / education), for returning clients only (bottom tab "School").
          Posts live in posts.js. Tap a title to open it. -->
     <section id="screen-feed" class="screen" hidden>
-      <h2 tabindex="-1">Learn with us</h2>
+      <h2 tabindex="-1">Skin and Coat School</h2>
       <div id="feed-list" class="feed"></div>
     </section>
 
@@ -428,8 +428,17 @@
 
       <!-- Their appointments -->
       <div id="ret-found" class="text-block" hidden>
-        <h2 tabindex="-1">Upcoming appointments</h2>
-        <p id="ret-pet" class="eyebrow"></p>
+        <!-- Pet portfolio: switch between pets (if more than one), then that pet's card -->
+        <div id="pet-switch" class="pet-switch" hidden></div>
+        <div id="pet-card" class="pet-card" hidden>
+          <div class="pet-banner">
+            <img src="images/icon-192.png" alt="" class="pet-avatar">
+          </div>
+          <h2 id="pet-name" class="pet-name" tabindex="-1"></h2>
+          <p id="pet-tags" class="post-tags pet-tags"></p>
+        </div>
+
+        <h2 id="appts-title" class="appts-title" tabindex="-1">Upcoming appointments</h2>
         <ul id="ret-list" class="appt-list"></ul>
         <p id="ret-none" hidden>You have no upcoming appointments with us right now.</p>
 
@@ -594,7 +603,7 @@
   <nav id="tabbar" class="tabbar" hidden>
     <button type="button" class="tab" data-tab="screen-returning">Home</button>
     <button type="button" class="tab tab-plus" data-tab="screen-request" aria-label="Request an appointment">+</button>
-    <button type="button" class="tab" data-tab="screen-feed">Learn</button>
+    <button type="button" class="tab" data-tab="screen-feed">School</button>
   </nav>
 
   <!-- Company information, shown on every screen -->

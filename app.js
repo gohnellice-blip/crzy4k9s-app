@@ -19,6 +19,7 @@ const LINK_CODE = (new URLSearchParams(location.search).get("c") || "").trim().t
 let returning = null;
 let cancelling = null;
 let refreshHomeLater = false; // after a request is sent, Home reloads to show it
+let selectedPet = 0;           // which pet's portfolio is showing
 
 // Answers live here until the page is closed or refreshed.
 const answers = {};
@@ -525,12 +526,20 @@ async function loadReturning() {
 // Builds the appointment cards: one card per day (2 pets on the same day share a card).
 // Tapping a card opens it to show each appointment, with its own CANCEL REQUEST button.
 function showAppointments() {
-  document.getElementById("ret-pet").textContent = returning.pet || "";
+  showPetPortfolio();
   const list = document.getElementById("ret-list");
   list.innerHTML = "";
 
+  // If the report says which pet each appointment is for, show only this pet's
+  // (plus any without a pet). Otherwise everyone's appointments show together.
+  const pets = returning.pets || [];
+  const current = pets[selectedPet];
+  const visible = returning.appointments.filter(function (appt) {
+    return !current || !appt.pet || appt.pet.toLowerCase() === current.name.toLowerCase();
+  });
+
   const byDay = {};
-  returning.appointments.forEach(function (appt) {
+  visible.forEach(function (appt) {
     (byDay[appt.date] = byDay[appt.date] || []).push(appt);
   });
 
@@ -600,8 +609,44 @@ function showAppointments() {
     li.appendChild(card);
     list.appendChild(li);
   });
-  document.getElementById("ret-none").hidden = returning.appointments.length > 0;
+  document.getElementById("ret-none").hidden = visible.length > 0;
   showNotifications();
+}
+
+// Pet portfolio: buttons to switch pets (2 or more), and the chosen pet's card.
+function showPetPortfolio() {
+  const pets = returning.pets || [];
+  if (selectedPet >= pets.length) selectedPet = 0;
+  const card = document.getElementById("pet-card");
+  const switcher = document.getElementById("pet-switch");
+  card.hidden = pets.length === 0;
+  switcher.hidden = pets.length < 2;
+  if (!pets.length) return;
+
+  switcher.innerHTML = "";
+  pets.forEach(function (pet, i) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pet-chip";
+    b.textContent = pet.name;
+    b.setAttribute("aria-pressed", i === selectedPet ? "true" : "false");
+    b.addEventListener("click", function () {
+      selectedPet = i;
+      showAppointments();
+    });
+    switcher.appendChild(b);
+  });
+
+  const pet = pets[selectedPet];
+  document.getElementById("pet-name").textContent = pet.name;
+  const tags = document.getElementById("pet-tags");
+  tags.innerHTML = "";
+  [pet.breed, pet.type].filter(String).forEach(function (t, i) {
+    const tag = document.createElement("span");
+    tag.className = "tag" + (i === 1 ? " tag-dark" : "");
+    tag.textContent = t;
+    tags.appendChild(tag);
+  });
 }
 
 // Notifications: their requests, newest first, with the Status and Message you set in your sheet.
@@ -709,7 +754,8 @@ function prepareRequest() {
     checkRequiredGroups(form);
   }
   const pet = document.getElementById("req-pet");
-  if (!pet.value && returning.pet) pet.value = returning.pet;
+  const chosen = (returning.pets || [])[selectedPet];
+  if (!pet.value) pet.value = chosen ? chosen.name : (returning.pet || "");
 }
 
 // Sends the appointment request. Your sheet looks the client up by their code.

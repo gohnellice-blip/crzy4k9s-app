@@ -1,0 +1,551 @@
+/* Crzy4k9s & Cats 2 - site styles */
+
+/* Brand colours (red sampled from the logo) */
+:root {
+  --red: #d60613;
+  --red-dark: #a8040f;
+  --black: #111111;
+  --white: #ffffff;
+  --grey: #f4f4f4;
+}
+
+/* Makes sure hidden screens stay hidden */
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--black);
+  background: var(--white);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* WELCOME: bold, red, slightly top left */
+.welcome-title {
+  align-self: flex-start;
+  margin: 0.25rem 0 0 0.25rem;
+  color: var(--red);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Red pill buttons */
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.pill {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--red);
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.pill:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+.pill:focus-visible,
+.back:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* An answer the client already picked (remembered if they go back) */
+.choice[aria-pressed="true"] {
+  background: var(--black);
+  border-color: var(--black);
+}
+
+.back {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  color: var(--black);
+  font-size: 1rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Form (request call) */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.form label {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.form input {
+  padding: 0.8rem 1rem;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.form .pill {
+  margin-top: 1rem;
+}
+
+.status {
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Company information */
+.site-footer {
+  padding: 1rem;
+  background: var(--grey);
+  border-top: 4px solid var(--red);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Spam trap: moved off screen so people never see it */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Longer headings, like the rabies NO message */
+#screen-rabies-no h2 {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Send button while a request is on its way */
+.pill:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+/* ---------- Added for the new-client questions ---------- */
+
+/* Small red line above a heading (puppy/kitten program) */
+.eyebrow {
+  margin: 0.5rem 0 0;
+  color: var(--red);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* Paragraphs of information (puppy program, estimate) */
+.text-block {
+  width: 100%;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.text-block p {
+  margin: 0 0 0.9rem;
+}
+
+.text-block .price {
+  font-weight: 700;
+}
+
+/* Bigger text boxes */
+.form textarea {
+  padding: 0.8rem 1rem;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form textarea:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Small help line under a box */
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555555;
+}
+
+/* A group of choices with a heading */
+fieldset {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Tick-box and pick-one choices that look like small pills */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.chip {
+  position: relative;
+  margin: 0;
+}
+
+/* The real tick box sits invisibly on top of the pill, so tapping works */
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--red);
+  border-radius: 999px;
+  color: var(--red);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Chosen = black, same as the big answer buttons */
+.chip input:checked + span {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Consent tick box */
+.tick {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.tick input {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+/* "Skip and request a call back" on every question screen */
+.skip {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--red);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skip:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Section headings on the estimate screen */
+.text-block h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--red);
+  font-size: 1.15rem;
+}
+
+/* "Other" service text box */
+.form fieldset input[type="text"] {
+  width: 100%;
+}
+
+/* Returning client: list of upcoming appointments */
+.appt-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.appt-list li {
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e3e3e3;
+  border-radius: 12px;
+}
+
+.appt-list li p {
+  margin: 0 0 0.5rem;
+}
+
+/* Cancel screen: which appointment */
+.price-box {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--red);
+  background: var(--grey);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Cancel screen: the on/off toggle (a tick box drawn as a switch) */
+.toggle {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  position: relative;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.2rem;
+  height: 1.8rem;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle-track {
+  flex-shrink: 0;
+  position: relative;
+  width: 3.2rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  background: #bbbbbb;
+  transition: background 0.2s;
+}
+
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.2s;
+}
+
+.toggle input:checked + .toggle-track {
+  background: var(--red);
+}
+
+.toggle input:checked + .toggle-track::after {
+  transform: translateX(1.4rem);
+}
+
+.toggle input:focus-visible + .toggle-track {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Booking and call back preferences: each section in its own box */
+.pref-card {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.9rem 1rem 0.4rem;
+  border: 2px solid var(--red);
+  border-radius: 14px;
+}
+
+.pref-card legend {
+  padding: 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--red);
+}
+
+/* Optional sections: grey border so they read as "extra" */
+.pref-card.optional {
+  border-color: #cccccc;
+}
+
+.pref-card.optional legend {
+  color: var(--black);
+}
+
+/* Line between the day choices and the time choices */
+.chips.divider {
+  padding-top: 0.75rem;
+  border-top: 1px dashed #cccccc;
+}
+
+/* Temporary notice (returning client page) */
+.notice {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #fff4d6;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Feed (blog / education): each post opens when its title is tapped */
+.feed {
+  width: 100%;
+  max-width: 560px;
+}
+
+.post {
+  margin-bottom: 0.9rem;
+  border: 2px solid #e3e3e3;
+  border-radius: 12px;
+  line-height: 1.55;
+}
+
+.post summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+}
+
+.post[open] summary {
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.post-date {
+  color: #555555;
+  font-size: 0.85rem;
+}
+
+.post-title {
+  color: var(--red);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.post p,
+.post h3 {
+  margin: 0.8rem 1rem;
+}
+
+.post h3 {
+  font-size: 1.05rem;
+}
+
+.post a {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Preview lock (COMING SOON) */
+.gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.gate-title {
+  margin: 0;
+  color: var(--red);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.gate-title:focus {
+  outline: none;
+}

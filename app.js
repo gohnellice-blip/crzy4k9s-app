@@ -1,0 +1,680 @@
+// Crzy4k9s & Cats 2 - client site
+// This file moves the client from screen to screen, remembers their answers
+// while the page is open, works out the estimate, and sends requests to your
+// Google Sheet. The lists (vets, breeds, days, times) live in lists.js.
+
+// Your Google Apps Script web app (the go-between to your Sheet).
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzh33HOlHLVcHOCouVrX8EsosqlQtis6JQpeQSM5nRIvn5AtEbVB83atrBxVdGxB_PDjg/exec";
+
+// Shown by the browser if a client skips a "pick at least one" group.
+const PICK_ONE_MESSAGE = "Please choose at least one.";
+
+// Shown by the browser if a phone number isn't a real 10-digit number.
+const PHONE_MESSAGE = "Please enter a valid 10-digit phone number.";
+
+// A returning client's personal link ends in ?c=THEIRCODE.
+const LINK_CODE = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+
+// Returning client: their appointments (loaded once) and the one they want to cancel.
+let returning = null;
+let cancelling = null;
+
+// Answers live here until the page is closed or refreshed.
+const answers = {};
+
+// Pets already sent in this visit (for "add another pet").
+const sentPets = [];
+
+// How many screens deep the client is (so Back never leaves the site).
+let depth = 0;
+
+/* ---------------- Moving between screens ---------------- */
+
+// Which screen the web address points to (the part after #).
+function currentScreenId() {
+  const id = location.hash.slice(1);
+  return document.getElementById(id) ? id : "screen-welcome";
+}
+
+// Some screens are skipped depending on earlier answers.
+function route(id) {
+  // 5 months and under: no grooming history question.
+  if (id === "screen-history" && answers.ageFree) return "screen-temperament";
+  return id;
+}
+
+// Go forward to a screen.
+function goTo(id) {
+  depth++;
+  location.hash = route(id); // changing the # also makes the phone's back button work
+}
+
+// Show one screen and hide the rest.
+function showScreen(id) {
+  if (id === "screen-breed") fillBreedList();
+  if (id === "screen-estimate") showEstimate();
+  if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
+  if (id === "screen-returning") loadReturning();
+  if (id === "screen-cancel") showCancel();
+  if (id === "screen-vet") {
+    // The vet note explanation only shows if VET NOTE was picked.
+    document.getElementById("vet-note-text").hidden = answers.rabies !== "VET NOTE";
+  }
+
+  document.querySelectorAll(".screen").forEach(function (screen) {
+    screen.hidden = screen.id !== id;
+  });
+  markChosenAnswers();
+  window.scrollTo(0, 0);
+
+  // Move focus to the screen's heading (helps screen readers).
+  const heading = document.querySelector("#" + id + " h1, #" + id + " h2");
+  if (heading) heading.focus();
+}
+
+// Highlight any answer the client already picked.
+function markChosenAnswers() {
+  document.querySelectorAll("[data-answer]").forEach(function (button) {
+    const picked = answers[button.dataset.answer] === button.dataset.value;
+    button.setAttribute("aria-pressed", picked ? "true" : "false");
+  });
+}
+
+// One click handler for every button on the page.
+document.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  // Remember the answer, if this button is an answer.
+  // data-consult / data-warn / data-free / data-price feed the estimate.
+  if (button.dataset.answer) {
+    const key = button.dataset.answer;
+    answers[key] = button.dataset.value;
+    answers[key + "Consult"] = button.hasAttribute("data-consult");
+    answers[key + "Warn"] = button.hasAttribute("data-warn");
+    answers[key + "Free"] = button.hasAttribute("data-free");
+    answers[key + "Price"] = button.dataset.price || "";
+  }
+
+  // Back button: go back one screen, or to the welcome screen.
+  if (button.hasAttribute("data-back")) {
+    if (depth > 0) {
+      depth--;
+      history.back();
+    } else {
+      location.hash = "screen-welcome";
+    }
+    return;
+  }
+
+  // A "CANCEL REQUEST" button remembers which appointment it belongs to.
+  if (button.dataset.ticket) {
+    cancelling = returning.appointments.filter(function (a) {
+      return a.ticket === button.dataset.ticket;
+    })[0];
+  }
+
+  // Go to the next screen, if this button leads somewhere.
+  if (button.dataset.go) goTo(button.dataset.go);
+});
+
+// When the # changes (our buttons or the phone's back button), show that screen.
+window.addEventListener("hashchange", function () {
+  showScreen(currentScreenId());
+});
+
+/* ---------------- Lists and tick-box choices ---------------- */
+
+// Puts a list of words into a <datalist> (the type-ahead suggestions).
+function fillDatalist(id, items) {
+  const list = document.getElementById(id);
+  list.innerHTML = "";
+  items.forEach(function (item) {
+    const option = document.createElement("option");
+    option.value = item;
+    list.appendChild(option);
+  });
+}
+
+// Breed suggestions match the pet type picked on screen 1.
+function fillBreedList() {
+  fillDatalist("breed-list", answers.petType === "CAT" ? CAT_BREEDS : DOG_BREEDS);
+}
+
+// Builds the day and time choices wherever the page has data-chips.
+// data-type="radio" = pick exactly one (required). Otherwise = tick any.
+// data-flexible adds a FLEXIBLE choice at the end.
+function buildChips() {
+  document.querySelectorAll("[data-chips]").forEach(function (box) {
+    let items = box.dataset.chips === "days" ? DAYS : TIME_FRAMES;
+    if (box.hasAttribute("data-flexible")) items = items.concat(["FLEXIBLE"]);
+    const isRadio = box.dataset.type === "radio";
+    items.forEach(function (item) {
+      const label = document.createElement("label");
+      label.className = "chip";
+      const input = document.createElement("input");
+      input.type = isRadio ? "radio" : "checkbox";
+      input.required = isRadio;
+      input.name = box.dataset.name;
+      input.value = item;
+      const text = document.createElement("span");
+      text.textContent = item;
+      label.appendChild(input);
+      label.appendChild(text);
+      box.appendChild(label);
+    });
+  });
+}
+
+// All ticked values for one group, as a list.
+function ticked(form, name) {
+  return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked'))
+    .map(function (input) { return input.value; });
+}
+
+// The one picked value for a radio group.
+function picked(form, name) {
+  const input = form.querySelector('input[name="' + name + '"]:checked');
+  return input ? input.value : "";
+}
+
+// Groups marked data-required need at least one tick.
+// This tells the browser to stop the form and show the message if not.
+function checkRequiredGroups(form) {
+  form.querySelectorAll(".chips[data-required]").forEach(function (box) {
+    const first = box.querySelector("input");
+    const ok = ticked(form, box.dataset.name).length > 0;
+    first.setCustomValidity(ok ? "" : PICK_ONE_MESSAGE);
+  });
+}
+
+// Something can't be both "works" and "does not work":
+// ticking one side unticks the same choice on the other side.
+document.addEventListener("change", function (event) {
+  const input = event.target;
+  const box = input.closest("[data-chips]");
+  if (box && input.checked && box.dataset.opposite) {
+    box.dataset.opposite.split(" ").forEach(function (name) {
+      const other = input.form.querySelector(
+        'input[name="' + name + '"][value="' + input.value + '"]'
+      );
+      if (other) other.checked = false;
+    });
+  }
+  // FLEXIBLE can't be ticked together with specific days or times.
+  if (box && input.checked && box.hasAttribute("data-flexible")) {
+    box.querySelectorAll("input").forEach(function (other) {
+      const oneIsFlexible = input.value === "FLEXIBLE" || other.value === "FLEXIBLE";
+      if (other !== input && oneIsFlexible) other.checked = false;
+    });
+  }
+  // "Other" service: show its text box only when ticked, and require it then.
+  if (input.id === "service-other") {
+    const otherText = document.getElementById("service-other-text");
+    otherText.hidden = !input.checked;
+    otherText.required = input.checked;
+  }
+  if (input.form) checkRequiredGroups(input.form);
+});
+
+/* ---------------- Phone numbers ---------------- */
+
+// A real North American number: 10 digits (a leading 1 is fine),
+// and the area code and exchange can't start with 0 or 1.
+function isValidPhone(text) {
+  let digits = text.replace(/\D/g, "");
+  if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+}
+
+// Checks every box marked data-phone as the client types.
+// The browser won't let the form continue until the number is valid.
+document.addEventListener("input", function (event) {
+  const input = event.target;
+  if (!input.hasAttribute("data-phone")) return;
+  const ok = input.value.trim() === "" || isValidPhone(input.value);
+  input.setCustomValidity(ok ? "" : PHONE_MESSAGE);
+});
+
+/* ---------------- Question forms (vet, breed, preferences, details, booking, call-back) ---------------- */
+
+// Each of these forms just goes to its next screen; the browser checks required boxes first.
+["vet-form", "breed-form", "preferences-form", "details-form", "booking-form", "callback-prefs-form"]
+  .forEach(function (id) {
+    const form = document.getElementById(id);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      goTo(form.dataset.next);
+    });
+  });
+
+/* ---------------- Estimate and recommendation ---------------- */
+
+// Reasons a consult is needed before full service (these go to your sheet, not the client).
+const CONSULT_REASONS = {
+  age: "over 13 yrs",
+  weight: "over 50 lbs",
+  history: "groomed over 4 months ago or never",
+  temperament: "very anxious or has snapped",
+};
+
+// Works out what to recommend from the answers.
+function recommend() {
+  if (answers.ageFree) return { kind: "free", reasons: [] };
+  const reasons = Object.keys(CONSULT_REASONS).filter(function (key) {
+    return answers[key + "Consult"];
+  }).map(function (key) { return CONSULT_REASONS[key]; });
+  return { kind: reasons.length ? "consult" : "ok", reasons: reasons };
+}
+
+// Shows only the parts of the estimate screen that apply.
+function showEstimate() {
+  const result = recommend();
+  const isDog = answers.petType === "DOG";
+  const breed = document.getElementById("breed").value;
+  const services = ticked(document.getElementById("preferences-form"), "service");
+  const wants = function (name) { return services.indexOf(name) !== -1; };
+
+  function show(id, yes) { document.getElementById(id).hidden = !yes; }
+
+  show("est-free", result.kind === "free");
+  show("est-fearful", answers.temperamentConsult);
+
+  // Full service section: for "Full service" or "Other" (not for the free puppy/kitten visit).
+  show("est-full", result.kind !== "free" && (wants("Full service") || wants("Other")));
+  show("est-consult", result.kind === "consult");
+  show("est-dog", isDog && answers.weightPrice !== "");
+  show("est-cat", !isDog);
+  show("est-warn", answers.historyWarn && result.kind !== "free");
+
+  show("est-monthly", wants("Monthly maintenance"));
+  show("est-alacarte", wants("A la carte"));
+  show("est-doodle", isDog && /poo|oodle/i.test(breed)); // poodles, doodles and -poos
+  show("est-cat-breed", !isDog && /maine coon|sphynx/i.test(breed));
+
+  document.getElementById("est-price").textContent = answers.weightPrice || "";
+}
+
+// One line for your sheet describing the recommendation.
+function recommendationText() {
+  const result = recommend();
+  let text;
+  if (result.kind === "free") text = "FREE PUPPY/KITTEN PROGRAM";
+  else if (result.kind === "consult") text = "CONSULT BEFORE FULL SERVICE (" + result.reasons.join("; ") + ")";
+  else text = "FULL SERVICE OK" + (answers.historyWarn ? " (2-4 months since groom: cost may vary)" : "");
+  if (answers.weightPrice && answers.petType === "DOG") text += " | Est. from " + answers.weightPrice;
+  return text;
+}
+
+/* ---------------- Sending to the Google Sheet ---------------- */
+
+// Sends one request to the Google Sheet. Returns true if it worked.
+// "text/plain" is on purpose: it lets the browser talk to Google directly.
+async function sendToSheet(data) {
+  try {
+    const response = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json();
+    return result.ok === true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// Shows one status message under a form and hides the others.
+function showStatus(ids, idToShow) {
+  ids.forEach(function (id) {
+    document.getElementById(id).hidden = id !== idToShow;
+  });
+}
+
+// Joins a list for the sheet, or "-" if empty.
+function join(list) {
+  return list.length ? list.join(", ") : "-";
+}
+
+// Request call form (from the welcome screen).
+const callbackForm = document.getElementById("callback-form");
+callbackForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const sendButton = form.querySelector('button[type="submit"]');
+  const statusIds = ["callback-sending", "callback-success", "callback-error"];
+
+  sendButton.disabled = true; // stops double-taps sending twice
+  showStatus(statusIds, "callback-sending");
+
+  const worked = await sendToSheet({
+    type: "callback",
+    name: document.getElementById("cb-name").value,
+    phone: document.getElementById("cb-phone").value,
+    callbackTime: "Days: " + join(ticked(form, "cbDays")) +
+      " | Times: " + join(ticked(form, "cbTimes")) +
+      " | By: " + picked(form, "cbMethod"),
+    notes: document.getElementById("cb-notes").value,
+    website: document.getElementById("cb-website").value, // spam trap
+  });
+
+  if (worked) {
+    form.reset();
+    checkRequiredGroups(form);
+    showStatus(statusIds, "callback-success");
+  } else {
+    showStatus(statusIds, "callback-error");
+  }
+  sendButton.disabled = false;
+});
+
+// Last screen: send the whole new-client intake as one row.
+const intakeForm = document.getElementById("intake-form");
+intakeForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const sendButton = intakeForm.querySelector('button[type="submit"]');
+  const statusIds = ["intake-sending", "intake-success", "intake-error"];
+  const prefs = document.getElementById("preferences-form");
+  const booking = document.getElementById("booking-form");
+  const cbp = document.getElementById("callback-prefs-form");
+  const value = function (id) { return document.getElementById(id).value.trim(); };
+
+  sendButton.disabled = true;
+  showStatus(statusIds, "intake-sending");
+
+  // Each answer goes to its own column in your sheet (see Code.gs).
+  const worked = await sendToSheet({
+    type: "intake",
+    name: value("d-first") + " " + value("d-last"),
+    phone: value("d-phone"),
+    callbackTime: "Best: " + join(ticked(cbp, "cbpDays")) + " / " + join(ticked(cbp, "cbpTimes")) +
+      " | Does not work: " + join(ticked(cbp, "cbpDaysNot")) + " / " + join(ticked(cbp, "cbpTimesNot")) +
+      " | By: " + picked(cbp, "cbpMethod"),
+    pet: value("d-pet") + " (" + answers.petType + ")",
+    notes: sentPets.length ? "Another pet for the same client as: " + sentPets.join(", ") : "",
+    recommendation: recommendationText(),
+    email: value("d-email"),
+    address: value("d-address"),
+    altContact: value("d-alt"),
+    vetClinic: value("vet-clinic"),
+    rabies: answers.rabies,
+    breed: value("breed"),
+    age: answers.age,
+    weight: answers.weight,
+    history: answers.ageFree ? "(skipped, 5 months and under)" : answers.history,
+    temperament: answers.temperament,
+    service: ticked(prefs, "service").join(", ") +
+      (value("service-other-text") ? " (Other: " + value("service-other-text") + ")" : ""),
+    concerns: value("pref-concerns"),
+    dontWant: value("pref-dont"),
+    bookingWorks: "1st: " + picked(booking, "bookDay1") + " " + picked(booking, "bookTime1") +
+      " | 2nd: " + picked(booking, "bookDay2") + " " + picked(booking, "bookTime2"),
+    bookingNot: join(ticked(booking, "bookDaysNot")) + " / " + join(ticked(booking, "bookTimesNot")),
+    website: value("in-website"), // spam trap
+  });
+
+  if (worked) {
+    showStatus(statusIds, "intake-success");
+    sendButton.hidden = true; // already sent: stops a second copy
+    sentPets.push(value("d-pet"));
+    document.getElementById("add-pet").hidden = false;
+  } else {
+    showStatus(statusIds, "intake-error");
+    sendButton.disabled = false;
+  }
+});
+
+// "Add another pet": clears the pet's answers and starts the pet questions again.
+// Contact details, booking and call back preferences stay as they are.
+document.getElementById("add-pet").addEventListener("click", function () {
+  Object.keys(answers).forEach(function (key) { delete answers[key]; });
+  ["vet-form", "breed-form", "preferences-form", "intake-form"].forEach(function (id) {
+    document.getElementById(id).reset();
+  });
+  const otherText = document.getElementById("service-other-text");
+  otherText.hidden = true;
+  otherText.required = false;
+  document.getElementById("d-pet").value = ""; // each pet needs its own name
+  document.querySelectorAll("form").forEach(checkRequiredGroups);
+  intakeForm.querySelector('button[type="submit"]').hidden = false;
+  intakeForm.querySelector('button[type="submit"]').disabled = false;
+  showStatus(["intake-sending", "intake-success", "intake-error"], "");
+  document.getElementById("add-pet").hidden = true;
+  goTo("screen-pet-type");
+});
+
+/* ---------------- Returning clients ---------------- */
+
+// Asks your sheet for something (used for the client's appointments).
+// Gives up after 20 seconds so the page never just sits there.
+async function getFromSheet(params) {
+  try {
+    const response = await fetch(WEB_APP_URL + "?" + new URLSearchParams(params), {
+      signal: AbortSignal.timeout(20000),
+    });
+    return await response.json();
+  } catch (error) {
+    return { ok: false, error: "network" };
+  }
+}
+
+// Shows one part of the returning-client screen and hides the others.
+function showReturningPart(idToShow) {
+  ["ret-loading", "ret-found", "ret-error", "ret-lost"].forEach(function (id) {
+    document.getElementById(id).hidden = id !== idToShow;
+  });
+}
+
+// "2026-12-01" → "Tuesday, December 1, 2026"
+function niceDate(date) {
+  const d = date.split("-").map(Number);
+  return new Date(d[0], d[1] - 1, d[2]).toLocaleDateString("en-CA", {
+    weekday: "long", month: "long", day: "numeric", year: "numeric",
+  });
+}
+
+// Loads the client's appointments once, then shows them.
+async function loadReturning() {
+  if (!LINK_CODE) return showReturningPart("ret-lost");
+  if (returning) return showReturningPart("ret-found");
+
+  showReturningPart("ret-loading");
+  const result = await getFromSheet({ code: LINK_CODE });
+  if (result.ok) {
+    returning = result;
+    showAppointments();
+    showReturningPart("ret-found");
+  } else if (result.error === "notfound") {
+    showReturningPart("ret-lost");
+  } else {
+    showReturningPart("ret-error");
+  }
+}
+
+// Builds the list: date, time, service and a CANCEL REQUEST button for each.
+function showAppointments() {
+  document.getElementById("ret-pet").textContent = returning.pet || "";
+  const list = document.getElementById("ret-list");
+  list.innerHTML = "";
+  returning.appointments.forEach(function (appt) {
+    const item = document.createElement("li");
+    const when = document.createElement("p");
+    when.className = "price";
+    when.textContent = niceDate(appt.date) + " · " + appt.time;
+    const what = document.createElement("p");
+    what.textContent = appt.pet ? appt.pet + " · " + appt.service : appt.service;
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "skip";
+    cancel.textContent = "CANCEL REQUEST";
+    cancel.dataset.ticket = appt.ticket;
+    cancel.dataset.go = "screen-cancel";
+    item.append(when, what, cancel);
+    list.appendChild(item);
+  });
+  document.getElementById("ret-none").hidden = returning.appointments.length > 0;
+}
+
+// Cancel screen: shows which appointment, and starts with the toggle off.
+function showCancel() {
+  document.getElementById("cancel-summary").textContent =
+    niceDate(cancelling.date) + " · " + cancelling.time + " · " +
+    (cancelling.pet ? cancelling.pet + " · " : "") + cancelling.service;
+  const form = document.getElementById("cancel-form");
+  form.reset();
+  form.querySelector('button[type="submit"]').hidden = false;
+  showStatus(["cancel-sending", "cancel-success", "cancel-error"], "");
+}
+
+// Sends the cancel request (the toggle must be on, or the browser stops it).
+document.getElementById("cancel-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const sendButton = event.target.querySelector('button[type="submit"]');
+  const statusIds = ["cancel-sending", "cancel-success", "cancel-error"];
+  sendButton.disabled = true;
+  showStatus(statusIds, "cancel-sending");
+
+  const worked = await sendToSheet({
+    type: "cancel",
+    code: LINK_CODE,
+    ticket: cancelling.ticket,
+    acknowledged: document.getElementById("cancel-ack").checked,
+  });
+
+  if (worked) {
+    showStatus(statusIds, "cancel-success");
+    sendButton.hidden = true; // already sent: stops a second copy
+  } else {
+    showStatus(statusIds, "cancel-error");
+  }
+  sendButton.disabled = false;
+});
+
+// Lost link: pet's name + last 4 digits of phone. You check and text them their link.
+document.getElementById("lost-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const sendButton = form.querySelector('button[type="submit"]');
+  const statusIds = ["lost-sending", "lost-success", "lost-error"];
+  sendButton.disabled = true;
+  showStatus(statusIds, "lost-sending");
+
+  const worked = await sendToSheet({
+    type: "lost link",
+    name: document.getElementById("lost-pet").value,
+    phone: document.getElementById("lost-phone").value,
+    notes: "Lost link: pet's name + last 4 digits of phone. Check Clients tab and text their link.",
+    website: document.getElementById("lost-website").value, // spam trap
+  });
+
+  if (worked) {
+    form.reset();
+    showStatus(statusIds, "lost-success");
+  } else {
+    showStatus(statusIds, "lost-error");
+  }
+  sendButton.disabled = false;
+});
+
+/* ---------------- Feed (blog / education) ---------------- */
+
+// Builds the feed from posts.js, newest first. Each title opens its post.
+function buildFeed() {
+  const feed = document.getElementById("feed-list");
+  POSTS.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+    .forEach(function (post) {
+      const item = document.createElement("details");
+      item.className = "post";
+      const summary = document.createElement("summary");
+      const date = document.createElement("span");
+      date.className = "post-date";
+      date.textContent = niceDate(post.date);
+      const title = document.createElement("span");
+      title.className = "post-title";
+      title.textContent = post.title;
+      summary.append(date, title);
+      item.appendChild(summary);
+
+      post.body.forEach(function (block) {
+        const el = document.createElement(block.h ? "h3" : "p");
+        const text = block.h || block.p;
+        const at = block.linkText ? text.lastIndexOf(block.linkText) : -1;
+        if (at === -1) {
+          el.textContent = text;
+        } else {
+          const link = document.createElement("a");
+          link.href = block.linkUrl;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = block.linkText;
+          el.append(text.slice(0, at), link, text.slice(at + block.linkText.length));
+        }
+        item.appendChild(el);
+      });
+      feed.appendChild(item);
+    });
+}
+
+/* ---------------- Preview lock ---------------- */
+
+// The preview password is NOT stored here, only a scrambled "fingerprint" of it
+// (SHA-256). Typing the right password makes the same fingerprint.
+// This keeps casual visitors out while you build. It is not bank-level security:
+// the website files are public, so never put anything private in them.
+// To change the password, Claude makes a new fingerprint for you.
+const PREVIEW_PASSWORD_HASH = "dee441cc3dfb28f6e297c036ef0b2f8ea72ef85c159441b563f18d0297b8ae7f"; // TEMPORARY test password
+const PREVIEW_KEY = "crzy4k9s-preview";
+
+// Makes the fingerprint of whatever was typed.
+async function fingerprint(text) {
+  const bytes = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash)).map(function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+
+// Remembers on this device that the password was entered (stops working if the password changes).
+function rememberedUnlock() {
+  try { return localStorage.getItem(PREVIEW_KEY) === PREVIEW_PASSWORD_HASH; } catch (e) { return false; }
+}
+
+// Hides the lock screen and shows the site.
+function unlockSite() {
+  document.getElementById("gate").hidden = true;
+  document.getElementById("site").hidden = false;
+  document.getElementById("site-footer").hidden = false;
+  showScreen(currentScreenId());
+}
+
+document.getElementById("gate-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const typed = document.getElementById("gate-password").value;
+  if ((await fingerprint(typed)) === PREVIEW_PASSWORD_HASH) {
+    try { localStorage.setItem(PREVIEW_KEY, PREVIEW_PASSWORD_HASH); } catch (e) { /* fine: asks again next visit */ }
+    unlockSite();
+  } else {
+    document.getElementById("gate-error").hidden = false;
+    document.getElementById("gate-password").select();
+  }
+});
+
+/* ---------------- Start-up ---------------- */
+
+fillDatalist("vet-list", VET_CLINICS);
+buildFeed();
+buildChips();
+document.querySelectorAll("form").forEach(checkRequiredGroups);
+
+// Answers are lost on refresh, so a refresh in the middle of the
+// questions starts again at the welcome screen.
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-returning"];
+if (LINK_CODE && !location.hash) {
+  // Opened from a personal link: go straight to their appointments.
+  location.replace("#screen-returning");
+} else if (START_SCREENS.indexOf(currentScreenId()) === -1) {
+  location.replace("#screen-welcome");
+}
+
+// Show the right screen when the page first opens (after the preview lock).
+if (rememberedUnlock()) unlockSite();

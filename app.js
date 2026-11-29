@@ -73,8 +73,8 @@ function showScreen(id) {
   markChosenAnswers();
   window.scrollTo(0, 0);
 
-  // Logo bar at the top of every screen except the welcome screen.
-  document.getElementById("brand-bar").hidden = id === "screen-welcome";
+  // Logo bar at the top of every screen (welcome screen included).
+  document.getElementById("brand-bar").hidden = false;
 
   // Bottom buttons (Home, +, Learn): only for a returning client, on those 3 screens.
   const showTabs = Boolean(returning) && APP_SCREENS.indexOf(id) !== -1;
@@ -827,7 +827,7 @@ function buildFeed() {
       if (post.image) {
         const img = document.createElement("img");
         img.src = post.image;
-        img.alt = "";
+        img.alt = post.imageAlt || "";
         banner.appendChild(img);
       } else {
         const paw = document.createElement("img");
@@ -863,6 +863,28 @@ function buildFeed() {
       const body = document.createElement("div");
       body.className = "post-body";
       post.body.forEach(function (block, n) {
+        // A photo inside the post: { img: "images/...", alt: "..." }
+        if (block.img) {
+          const fig = document.createElement("img");
+          fig.src = block.img;
+          fig.alt = block.alt || "";
+          fig.loading = "lazy";
+          fig.className = "post-photo";
+          body.appendChild(fig);
+          return;
+        }
+        // A bullet list: { list: ["...", "..."] }
+        if (block.list) {
+          const ul = document.createElement("ul");
+          ul.className = "post-list";
+          block.list.forEach(function (line) {
+            const li = document.createElement("li");
+            li.textContent = line;
+            ul.appendChild(li);
+          });
+          body.appendChild(ul);
+          return;
+        }
         const el = document.createElement(block.h ? "h3" : "p");
         if (n === 0 && block.p) el.className = "post-lead";
         const text = block.h || block.p;

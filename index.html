@@ -29,7 +29,7 @@
     </form>
   </div>
 
-  <!-- Brand bar: the logo across the top of every screen except the welcome screen -->
+  <!-- Brand bar: the logo across the top of every screen -->
   <header id="brand-bar" class="brand-bar" hidden>
     <img src="images/logo-web.webp" alt="Crzy4k9s &amp; Cats 2 Dog &amp; Cat Grooming">
   </header>
@@ -39,12 +39,14 @@
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
       <h1 class="welcome-title" tabindex="-1">WELCOME</h1>
-      <img src="images/logo-web.webp" alt="Crzy4k9s &amp; Cats 2 Dog &amp; Cat Grooming" class="logo">
       <div class="button-stack">
         <button type="button" class="pill" data-go="screen-pet-type">NEW CLIENT</button>
         <button type="button" class="pill" data-go="screen-returning">EXISTING/RETURNING CLIENT</button>
-        <button type="button" class="pill" data-go="screen-callback">REQUEST CALL</button>
       </div>
+      <!-- Same white style as "Skip and request a call back" -->
+      <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
+      <!-- Shauntra and Ellice in front of the salon -->
+      <img src="images/crzyselfie.webp" alt="Shauntra and Ellice in front of Crzy4k9s &amp; Cats 2 salon in the Grist Mill Plaza" class="welcome-photo" width="1240" height="619">
     </section>
 
     <!-- SCREEN: Skin and Coat School (blog / education), for returning clients only (bottom tab "School").
@@ -457,8 +459,8 @@
 
       <!-- No link, or the link didn't work -->
       <div id="ret-lost" hidden>
-        <h2 tabindex="-1">Lost your link?</h2>
-        <p class="text-block">Enter your pet's name and the last 4 digits of your phone number, and we'll text you your link.</p>
+        <h2 tabindex="-1">Let's get you into your account!</h2>
+        <p class="text-block">Enter details below and we'll be in touch soon!</p>
         <form id="lost-form" class="form">
           <label for="lost-pet">Pet's name</label>
           <input id="lost-pet" name="petName" type="text" required>

@@ -43,10 +43,11 @@ main {
   gap: 1.25rem;
 }
 
-/* WELCOME: bold, red, slightly top left */
+/* WELCOME: bold, red, centred under the logo bar */
 .welcome-title {
-  align-self: flex-start;
-  margin: 0.25rem 0 0 0.25rem;
+  align-self: center;
+  text-align: center;
+  margin: 0.25rem 0 0;
   color: var(--red);
   font-size: 2.25rem;
   font-weight: 800;
@@ -1219,4 +1220,53 @@ h2 {
 
 .staff .hint {
   margin: 0.9rem 0 0.4rem;
+}
+
+/* Welcome screen photo of Shauntra and Ellice */
+.welcome-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--black);
+}
+
+/* Returning client "get you into your account" form: centred like the other screens */
+#ret-lost {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#ret-lost .text-block {
+  text-align: center;
+}
+
+#ret-lost .form .pill {
+  align-self: center;
+}
+
+/* Photos and bullet lists inside blog posts */
+.post-photo {
+  display: block;
+  width: calc(100% - 2.2rem);
+  height: auto;
+  max-height: 460px;
+  object-fit: cover; /* tall phone photos are trimmed top and bottom, not squashed */
+  margin: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 2px solid var(--black);
+}
+
+.post-list {
+  margin: 0.5rem 1.1rem 1rem;
+  padding-left: 1.25rem;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.post-list li {
+  margin-bottom: 0.35rem;
 }

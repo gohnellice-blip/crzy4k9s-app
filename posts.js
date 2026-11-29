@@ -44,9 +44,9 @@ const POSTS = [
       { p: "Years of working in an animal hospital showed us what chronic skin issues do to a pet. It's more than scratching, hair loss or a bad smell. It wears down their whole quality of life. Recovery can be a long, hard and expensive road, and it isn't guaranteed, especially as pets get older." },
       { p: "That's why we focus on prevention. With the right products and techniques, we now rarely see painful, chronic skin problems. And when we do, we know how to help, alongside your vet." },
 
-      { h: "Why caring for skin directly matters" },
-      { p: "Skin responds directly to whatever touches it. When there's no underlying medical condition (like thyroid disease, Cushing's or Addison's), we've found that caring for the skin directly is often the most effective approach. Even when an internal condition is involved, treating that condition isn't the same as caring for the skin itself." },
-      { p: "It works both ways: every product, every bath and every haircut affects the skin, for better or for worse. That's why we choose them so carefully. For any medical concern, always work with your vet." },
+      { h: "Care that goes straight to the skin" },
+      { p: "Healthy skin is cared for from the outside in. When there's no underlying medical condition (like thyroid disease, Cushing's or Addison's), caring for the skin directly, with the right products and techniques, is the most effective approach we've seen. And even when a medical condition is behind it, treating that condition isn't the same as caring for the skin itself." },
+      { p: "Everything we do at the grooming table touches the skin directly: every product, every bath, every haircut, for better or for worse. That's exactly why we take it so seriously. For any medical concern, always work with your vet." },
 
       { h: "Our products" },
       { p: "We use a lot of Iv San Bernard, along with other products we've chosen for specific coats and needs. Here's what we look for:" },
@@ -213,7 +213,7 @@ const POSTS = [
         "We're pet CPR certified",
         "We never force your pet, and we'll always tell you about any changes, concerns or signs of stress we notice",
         "We keep a clean, comfortable space with well-maintained, up-to-date tools",
-        "We're always learning and growing our knowledge",
+        "We're always learning and growing our knowledge. Ellice is certified in Iv San Bernard skin and coat science and continues her advanced training",
         "We have a combined 35 years of experience as animal professionals",
         "We're long-time Holland Landing locals. We worked at Holland Landing Animal Hospital from 2014 to 2019, and we still partner with them for sedated grooms",
         "We've been at our current location for over 7 years",

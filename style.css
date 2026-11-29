@@ -1251,11 +1251,11 @@ h2 {
 /* Photos and bullet lists inside blog posts */
 .post-photo {
   display: block;
-  width: calc(100% - 2.2rem);
+  width: auto;
+  max-width: calc(100% - 2.2rem);
   height: auto;
-  max-height: 460px;
-  object-fit: cover; /* tall phone photos are trimmed top and bottom, not squashed */
-  margin: 1rem 1.1rem;
+  max-height: 520px; /* tall phone photos get smaller, never cut off */
+  margin: 1rem auto;
   border-radius: 12px;
   border: 2px solid var(--black);
 }
@@ -1282,4 +1282,111 @@ h2 {
 /* Feedback screen intro */
 .feedback-intro {
   text-align: center;
+}
+
+/* Short explanation on the welcome screen */
+.welcome-explain {
+  text-align: center;
+  font-size: 0.98rem;
+}
+
+/* Blog banner that shows the whole photo (set imageFull: true on a post) */
+.post-banner.has-photo.full {
+  height: auto;
+  max-height: 420px;
+  background: var(--black);
+}
+
+.post-banner.has-photo.full img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+/* Bottom buttons: clients see Home and +, staff see WORK and PERSONAL */
+body:not(.is-staff) .tab-staff,
+body.is-staff .tab-client {
+  display: none;
+}
+
+/* "Skin Care School" on two short lines so it sits evenly with the other buttons */
+.tab-school {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  font-size: 0.92rem;
+}
+
+.tab-school span + span {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* WORK page */
+.work-date {
+  margin: -0.75rem 0 0;
+  color: var(--red);
+  font-weight: 600;
+}
+
+.work-list,
+.snap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 480px;
+}
+
+.work-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--black);
+  background: var(--white);
+}
+
+.work-time {
+  flex: 0 0 5.2rem;
+  font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.req-type {
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+
+.work-what {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-what small {
+  color: #555555;
+}
+
+.work-snapshot,
+.work-requests {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Smaller "who else is working" section */
+.snap-list li {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--grey);
+  font-size: 0.92rem;
 }

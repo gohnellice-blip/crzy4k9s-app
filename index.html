@@ -39,7 +39,8 @@
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
       <h1 class="welcome-title" tabindex="-1">WELCOME</h1>
-      <p class="welcome-tagline">It shouldn't be crzy hard to get ahold of us...We're working on it!</p>
+      <p class="welcome-tagline">We're always working to improve your experience with us!</p>
+      <p class="text-block welcome-explain">New here? Tap NEW CLIENT to answer a few quick questions about your pet, see a price estimate and request an appointment or a call back. Already a client? Your personal link lets you see upcoming appointments, request appointments and send cancel requests, no password needed.</p>
       <!-- Shauntra and Ellice in front of the salon -->
       <img src="images/crzyselfie.webp" alt="Shauntra and Ellice in front of Crzy4k9s &amp; Cats 2 salon in the Grist Mill Plaza" class="welcome-photo" width="1240" height="619">
       <div class="button-stack">
@@ -462,7 +463,7 @@
       <!-- No link, or the link didn't work -->
       <div id="ret-lost" hidden>
         <h2 tabindex="-1">Let's get you into your account!</h2>
-        <p class="text-block">Enter details below and we'll be in touch soon!</p>
+        <p class="text-block">Every client has their own personal link to their account, no password needed. Lost it, or never received one? Enter your pet's name and the last 4 digits of your phone number, and we'll text it to you!</p>
         <form id="lost-form" class="form">
           <label for="lost-pet">Pet's name</label>
           <input id="lost-pet" name="petName" type="text" required>
@@ -559,33 +560,25 @@
       </form>
     </section>
 
-    <!-- EMPLOYEE PORTAL (staff password only). Not linked from any client screen
-         except the small "Staff" link in the footer. -->
-    <section id="screen-staff" class="screen" hidden>
-      <h2 tabindex="-1">Employee portal</h2>
+    <!-- STAFF 1 / STAFF 2 only: WORK page (today's schedule, who else is working,
+         and for Staff 2 the open requests). Filled in by app.js from the sheet. -->
+    <section id="screen-work" class="screen" hidden>
+      <h2 tabindex="-1">Today's schedule</h2>
+      <p id="work-date" class="work-date"></p>
+      <ul id="work-list" class="work-list"></ul>
+      <p id="work-none" class="status" hidden>Nothing on your schedule today.</p>
 
-      <!-- Asked once per browser session -->
-      <form id="staff-login" class="form" hidden>
-        <label for="staff-password">Staff password</label>
-        <input id="staff-password" type="password" autocomplete="current-password" required>
-        <button type="submit" class="pill">ENTER</button>
-        <p id="staff-login-error" class="status" hidden>That password isn't the staff password.</p>
-      </form>
-
-      <div id="staff-dashboard" class="staff" hidden>
-        <h3 class="section-title">Pending requests</h3>
-        <p id="staff-loading" class="status">Loading…</p>
-        <div id="staff-counts" class="stat-grid" hidden></div>
-        <p class="hint">Counts every row in your Requests tab without a tick in "Done".</p>
-
-        <h3 class="section-title">Maintenance checklist</h3>
-        <p class="hint">Ticks are remembered on this device. Clear them when you start a new week.</p>
-        <div id="checklist"></div>
-        <div class="button-stack">
-          <button type="button" id="checklist-clear" class="skip">Clear all ticks</button>
-        </div>
+      <div class="work-snapshot">
+        <h3 class="section-title">Also working today</h3>
+        <ul id="snap-list" class="snap-list"></ul>
+        <p id="snap-none" class="hint" hidden>No one else is booked today.</p>
       </div>
-      <button type="button" class="back" data-back>Back</button>
+
+      <div id="work-requests" class="work-requests" hidden>
+        <h3 class="section-title">Requests</h3>
+        <ul id="req-list" class="work-list"></ul>
+        <p id="req-none" class="hint" hidden>No open requests.</p>
+      </div>
     </section>
 
     <!-- Feedback (from the welcome screen). Goes to the Requests tab as type "feedback" and pings the phone.
@@ -663,16 +656,18 @@
 
   <!-- Returning clients: app-style buttons along the bottom (Home, +, Learn) -->
   <nav id="tabbar" class="tabbar" hidden>
-    <button type="button" class="tab" data-tab="screen-returning">Home</button>
-    <button type="button" class="tab tab-plus" data-tab="screen-request" aria-label="Request an appointment">+</button>
-    <button type="button" class="tab" data-tab="screen-feed">School</button>
+    <!-- Clients see Home, + and Skin Care School. Staff 1 / Staff 2 see WORK, PERSONAL and Skin Care School. -->
+    <button type="button" class="tab tab-staff" data-tab="screen-work">WORK</button>
+    <button type="button" class="tab tab-staff" data-tab="screen-returning">PERSONAL</button>
+    <button type="button" class="tab tab-client" data-tab="screen-returning">Home</button>
+    <button type="button" class="tab tab-plus tab-client" data-tab="screen-request" aria-label="Request an appointment">+</button>
+    <button type="button" class="tab tab-school" data-tab="screen-feed"><span>Skin Care</span><span>School</span></button>
   </nav>
 
   <!-- Company information, shown on every screen -->
   <footer class="site-footer" id="site-footer" hidden>
     <p>45 Grist Mill Rd, East Gwillimbury, ON Unit #11</p>
     <p><a href="tel:+19059602142">(905)-960-2142</a></p>
-    <p><button type="button" class="staff-link" data-go="screen-staff">Staff</button></p>
   </footer>
 
   <!-- lists.js and posts.js must load before app.js -->

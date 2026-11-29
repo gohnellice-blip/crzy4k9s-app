@@ -20,6 +20,7 @@ let returning = null;
 let cancelling = null;
 let refreshHomeLater = false; // after a request is sent, Home reloads to show it
 let selectedPet = 0;           // which pet's portfolio is showing
+let openedWork = false;        // Staff 1 / Staff 2: WORK page shown once on opening
 
 // Answers live here until the page is closed or refreshed.
 const answers = {};
@@ -56,10 +57,13 @@ function showScreen(id) {
   if (id === "screen-breed") fillBreedList();
   if (id === "screen-estimate") showEstimate();
   if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
-  const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed"];
-  if ((id === "screen-request" || id === "screen-feed") && !returning) id = "screen-returning"; // clients only
+  const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed", "screen-work"];
+  if ((id === "screen-request" || id === "screen-feed" || id === "screen-work") && !returning) id = "screen-returning"; // clients only
+  const isStaff = Boolean(returning && returning.staff);
+  if (id === "screen-work" && !isStaff) id = "screen-returning";  // WORK is for Staff 1 / Staff 2 only
+  if (id === "screen-request" && isStaff) id = "screen-work";     // staff don't use +
+  if (id === "screen-work") showWork();
   if (id === "screen-request") prepareRequest();
-  if (id === "screen-staff") showStaff();
   if (id === "screen-returning") loadReturning();
   if (id === "screen-cancel") showCancel();
   if (id === "screen-vet") {
@@ -80,6 +84,7 @@ function showScreen(id) {
   const showTabs = Boolean(returning) && APP_SCREENS.indexOf(id) !== -1;
   document.getElementById("tabbar").hidden = !showTabs;
   document.body.classList.toggle("has-tabs", showTabs);
+  document.body.classList.toggle("is-staff", isStaff); // swaps Home and + for WORK and PERSONAL
   document.querySelectorAll(".tab").forEach(function (tab) {
     tab.classList.toggle("active", tab.dataset.tab === id);
   });
@@ -545,6 +550,14 @@ async function loadReturning() {
     returning = result;
     showAppointments();
     showReturningPart("ret-found");
+    if (result.staff && !openedWork) {
+      // Staff 1 / Staff 2 open on their WORK page the first time.
+      openedWork = true;
+      if (location.hash !== "#screen-work") {
+        location.replace("#screen-work"); // the screen change then shows WORK
+        return;
+      }
+    }
     showScreen(currentScreenId()); // now that we know who it is, show the bottom buttons
   } else if (result.error === "notfound") {
     showReturningPart("ret-lost");
@@ -839,6 +852,71 @@ document.getElementById("request-form").addEventListener("submit", async functio
   sendButton.disabled = false;
 });
 
+/* ---------------- Staff: WORK page ---------------- */
+
+// Fills the WORK page from what the sheet sent: today's schedule (pet, date, time),
+// who else is working and from when to when, and (Staff 2) open requests.
+function showWork() {
+  const work = returning && returning.staff && returning.staff.work;
+  if (!work) return;
+  document.getElementById("work-date").textContent = niceDate(work.date);
+
+  const list = document.getElementById("work-list");
+  list.innerHTML = "";
+  work.schedule.forEach(function (appt) {
+    const li = document.createElement("li");
+    li.className = "work-item";
+    const time = document.createElement("span");
+    time.className = "work-time";
+    time.textContent = appt.time;
+    const what = document.createElement("span");
+    what.className = "work-what";
+    const pet = document.createElement("b");
+    pet.textContent = appt.pet || "Pet not listed";
+    const service = document.createElement("small");
+    service.textContent = appt.service;
+    what.append(pet, service);
+    li.append(time, what);
+    list.appendChild(li);
+  });
+  document.getElementById("work-none").hidden = work.schedule.length > 0;
+
+  const snap = document.getElementById("snap-list");
+  snap.innerHTML = "";
+  work.snapshot.forEach(function (s) {
+    const li = document.createElement("li");
+    const who = document.createElement("b");
+    who.textContent = s.who;
+    li.append(who, " " + s.from + " – " + s.to);
+    snap.appendChild(li);
+  });
+  document.getElementById("snap-none").hidden = work.snapshot.length > 0;
+
+  const box = document.getElementById("work-requests");
+  box.hidden = !work.requests;
+  if (work.requests) {
+    const reqs = document.getElementById("req-list");
+    reqs.innerHTML = "";
+    work.requests.forEach(function (r) {
+      const li = document.createElement("li");
+      li.className = "work-item";
+      const type = document.createElement("span");
+      type.className = "work-time req-type";
+      type.textContent = r.type;
+      const what = document.createElement("span");
+      what.className = "work-what";
+      const name = document.createElement("b");
+      name.textContent = [r.name, r.pet].filter(Boolean).join(" · ");
+      const when = document.createElement("small");
+      when.textContent = r.when + (r.status ? " · " + r.status : "");
+      what.append(name, when);
+      li.append(type, what);
+      reqs.appendChild(li);
+    });
+    document.getElementById("req-none").hidden = work.requests.length > 0;
+  }
+}
+
 /* ---------------- Feed (blog / education) ---------------- */
 
 // Builds the feed from posts.js, newest first. Each post opens when tapped.
@@ -852,7 +930,7 @@ function buildFeed() {
 
       // Photo if there is one; otherwise the spotted banner with the paw.
       const banner = document.createElement("div");
-      banner.className = "post-banner" + (post.image ? " has-photo" : "");
+      banner.className = "post-banner" + (post.image ? " has-photo" : "") + (post.imageFull ? " full" : "");
       if (post.image) {
         const img = document.createElement("img");
         img.src = post.image;
@@ -945,10 +1023,6 @@ function buildFeed() {
 const PREVIEW_PASSWORD_HASH = "dee441cc3dfb28f6e297c036ef0b2f8ea72ef85c159441b563f18d0297b8ae7f"; // TEMPORARY test password
 const PREVIEW_KEY = "crzy4k9s-preview";
 
-// Staff password fingerprint (the blanket employee login). It also opens the lock screen.
-const STAFF_PASSWORD_HASH = "3b35a4e50f314a95462c411feeae24ad7703c863f3f50a76dd4068f509098a17";
-const STAFF_SESSION_KEY = "crzy4k9s-staff"; // kept only until the browser is closed
-
 // Makes the fingerprint of whatever was typed.
 async function fingerprint(text) {
   const bytes = new TextEncoder().encode(text);
@@ -975,156 +1049,13 @@ document.getElementById("gate-form").addEventListener("submit", async function (
   event.preventDefault();
   const typed = document.getElementById("gate-password").value;
   const print = await fingerprint(typed);
-  if (print === PREVIEW_PASSWORD_HASH || print === STAFF_PASSWORD_HASH) {
+  if (print === PREVIEW_PASSWORD_HASH) {
     try { localStorage.setItem(PREVIEW_KEY, PREVIEW_PASSWORD_HASH); } catch (e) { /* fine: asks again next visit */ }
-    if (print === STAFF_PASSWORD_HASH) {
-      startStaffSession(typed);
-      if (location.hash !== "#screen-staff") location.replace("#screen-staff");
-    }
     unlockSite();
   } else {
     document.getElementById("gate-error").hidden = false;
     document.getElementById("gate-password").select();
   }
-});
-
-/* ---------------- Employee portal ---------------- */
-
-const CHECKLIST = [
-  { group: "Weekly", items: [
-    "DaySmart: export \"All Open Tickets\" and \"Pet Info on Open Tickets\" (next 3 months) into your DaySmart reports folder",
-    "Sheet: Appointments tab → File → Import → Upload → Open Tickets report → Replace current sheet",
-    "Sheet: Ticket Pets tab → File → Import → Upload → Pet Info report → Replace current sheet",
-    "Crzy4k9s menu → Add clients from Appointments (adds new clients, codes, links, pet names, duplicate check)",
-    "Check \"Duplicates to review\" and anything flagged in Clients column E",
-    "Requests tab: for appointment and cancel requests, set Status and write a Message to client",
-    "Requests tab: answer call backs, intakes and lost links, then tick Done",
-    "Text personal links (Clients column D) to new returning clients",
-    "Privacy: once a request is entered in DaySmart, clear its personal details or delete the row",
-  ]},
-  { group: "Monthly", items: [
-    "DaySmart: export \"All Pets for All Dates\" → Pets tab → Replace current sheet",
-    "Crzy4k9s menu → Update from Pets tab, then add pet names in column C where needed",
-    "Delete report files you've already imported (DaySmart reports folder and Google Drive)",
-    "Check 2-Step Verification is still on for the business Google account",
-  ]},
-  { group: "When the website changes", items: [
-    "Test it on the computer first (double-click index.html)",
-    "GitHub: Add file → Upload files → drag in only the changed website files → Commit changes",
-    "Code.gs changed? Paste into Apps Script → Save → Deploy → Manage deployments → ✏️ → New version → Deploy",
-    "VS Code terminal: git add . then git commit -m \"what changed\"",
-  ]},
-];
-const CHECKLIST_KEY = "crzy4k9s-checklist";
-
-function startStaffSession(password) {
-  try { sessionStorage.setItem(STAFF_SESSION_KEY, password); } catch (e) { /* asks again */ }
-}
-function staffPassword() {
-  try { return sessionStorage.getItem(STAFF_SESSION_KEY) || ""; } catch (e) { return ""; }
-}
-
-// Shows the login box, or the dashboard if this session already has the staff password.
-async function showStaff() {
-  const password = staffPassword();
-  document.getElementById("staff-login").hidden = Boolean(password);
-  document.getElementById("staff-dashboard").hidden = !password;
-  if (!password) return;
-  buildChecklist();
-  loadStaffCounts(password);
-}
-
-document.getElementById("staff-login").addEventListener("submit", async function (event) {
-  event.preventDefault();
-  const typed = document.getElementById("staff-password").value;
-  if ((await fingerprint(typed)) === STAFF_PASSWORD_HASH) {
-    startStaffSession(typed);
-    document.getElementById("staff-login-error").hidden = true;
-    showStaff();
-  } else {
-    document.getElementById("staff-login-error").hidden = false;
-  }
-});
-
-// Asks your sheet for the counts (your sheet checks the password itself).
-async function loadStaffCounts(password) {
-  const box = document.getElementById("staff-counts");
-  const loading = document.getElementById("staff-loading");
-  loading.hidden = false;
-  box.hidden = true;
-  let result;
-  try {
-    const response = await fetch(WEB_APP_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ type: "staff", password: password }),
-      signal: AbortSignal.timeout(20000),
-    });
-    result = await response.json();
-  } catch (e) {
-    result = { ok: false };
-  }
-  if (!result.ok) {
-    loading.textContent = "Couldn't load the counts. Check your connection, or make sure the newest Code.gs is deployed.";
-    return;
-  }
-  loading.hidden = true;
-  box.innerHTML = "";
-  [
-    ["Waiting for a reply", result.counts.pendingStatus],
-    ["Appointment requests", result.counts.appointment],
-    ["Cancel requests", result.counts.cancel],
-    ["New client intakes", result.counts.intake],
-    ["Call backs", result.counts.callback],
-    ["Lost links", result.counts.lost],
-  ].forEach(function (item) {
-    const tile = document.createElement("div");
-    tile.className = "stat" + (item[1] > 0 ? " stat-hot" : "");
-    const num = document.createElement("b");
-    num.textContent = item[1];
-    const label = document.createElement("span");
-    label.textContent = item[0];
-    tile.append(num, label);
-    box.appendChild(tile);
-  });
-  box.hidden = false;
-}
-
-// The checklist, with ticks remembered on this device.
-function buildChecklist() {
-  let ticks = {};
-  try { ticks = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || "{}"); } catch (e) { ticks = {}; }
-  const holder = document.getElementById("checklist");
-  holder.innerHTML = "";
-  CHECKLIST.forEach(function (section, s) {
-    const box = document.createElement("fieldset");
-    box.className = "pref-card checklist-card";
-    const legend = document.createElement("legend");
-    legend.textContent = section.group;
-    box.appendChild(legend);
-    section.items.forEach(function (text, i) {
-      const key = s + "-" + i;
-      const label = document.createElement("label");
-      label.className = "check-item";
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.checked = ticks[key] === true;
-      input.addEventListener("change", function () {
-        ticks[key] = input.checked;
-        try { localStorage.setItem(CHECKLIST_KEY, JSON.stringify(ticks)); } catch (e) { /* not saved */ }
-      });
-      const span = document.createElement("span");
-      span.textContent = text;
-      label.append(input, span);
-      box.appendChild(label);
-    });
-    holder.appendChild(box);
-  });
-}
-
-document.getElementById("checklist-clear").addEventListener("click", function () {
-  try { localStorage.removeItem(CHECKLIST_KEY); } catch (e) { /* nothing saved */ }
-  buildChecklist();
 });
 
 /* ---------------- Start-up ---------------- */
@@ -1136,7 +1067,7 @@ document.querySelectorAll("form").forEach(checkRequiredGroups);
 
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
-const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-staff"];
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work"];
 if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");

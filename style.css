@@ -1845,11 +1845,8 @@ body:not([data-track]) [data-track] {
   width: 100%;
 }
 .combo-list {
-  position: absolute;
-  z-index: 20;
-  left: 0;
-  right: 0;
-  top: 100%;
+  /* In the page flow (not floating), so it never covers the NEXT button */
+  position: static;
   margin: 0.25rem 0 0;
   padding: 0.25rem 0;
   list-style: none;
@@ -1896,4 +1893,15 @@ body:not([data-track]) [data-track] {
 /* Posts: the Back button is only for visitors (returning clients have the bottom tabs) */
 body.has-tabs .feed-back {
   display: none;
+}
+
+/* Blog: taller photo strip (imageTall: true), for portrait photos */
+.post-banner.has-photo.tall {
+  height: 300px;
+}
+
+/* Estimate acknowledgements */
+#estimate-form .toggle {
+  font-weight: 600;
+  line-height: 1.45;
 }

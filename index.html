@@ -44,6 +44,7 @@
       </div>
       <!-- Same white style as "Skip and request a call back" -->
       <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
+      <button type="button" class="skip" data-go="screen-code-login">RECEIVED A CODE?</button>
     </section>
 
     <!-- SCREEN: Skin and Coat School (blog / education). Open to everyone; returning clients also
@@ -320,19 +321,26 @@
           </ul>
         </div>
 
-        <!-- Poodles, doodles and -poos -->
-        <p id="est-doodle" hidden>Due to their increased grooming needs and larger size per pound, Doodles and Poodles will incur increased cost for full service grooming and monthly packages</p>
-
-        <!-- Maine Coon and Sphynx -->
-        <p id="est-cat-breed" hidden>Maine coon and sphynx cats - Due to their increased grooming needs, some cat breeds will incur increased cost for full service grooming and monthly packages</p>
+        <!-- Coats that need extra time: poodles, doodles and -poos; Maine Coon, Sphynx and cats over 15 lbs -->
+        <p id="est-coat" hidden>Some coats need extra time and care, which can increase the cost of full service grooming and monthly packages.</p>
 
         <!-- Always shown -->
         <p>Please note our pricing estimates are based on a maintenance schedule and pricing may vary depending on coat condition, temperament, and service details. Schedule a FREE consultation and receive a more accurate price estimate for your pet.</p>
       </div>
-      <div class="button-stack">
-        <!-- data-save-pet: adds this pet to "Your pets" -->
-        <button type="button" class="pill" data-save-pet data-go="screen-pets">NEXT</button>
-      </div>
+      <!-- Acknowledgements: only the ones that apply show, and those must be ticked before NEXT.
+           NEXT adds this pet to "Your pets". -->
+      <form id="estimate-form" class="form">
+        <label class="tick policy" id="ack-price-wrap" hidden>
+          <input type="checkbox" id="ack-price">
+          <span>I understand my pet's price may be higher than this estimate, and that a FREE consultation is available for a more accurate estimate before booking.</span>
+        </label>
+        <label class="toggle" id="ack-temp-wrap" hidden>
+          <input type="checkbox" id="ack-temp" role="switch">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>I understand my pet's comfort level may change which services can be safely offered, how long the visit takes, and the price.</span>
+        </label>
+        <button type="submit" class="pill">NEXT</button>
+      </form>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
       <button type="button" class="back" data-back>Back</button>
     </section>
@@ -792,7 +800,7 @@
       <button type="button" class="back" data-back>Back</button>
     </section>
 
-    <!-- Request a call back. Only name and phone are required; the rest is optional. No policies here: nothing gets booked. -->
+    <!-- Request a call back: name, phone, a day + time (or FLEXIBLE) and call/text/either are required. No policies here: nothing gets booked. -->
     <section id="screen-callback" class="screen" hidden>
       <h2 tabindex="-1">Request a call back</h2>
       <form id="callback-form" class="form">
@@ -804,14 +812,14 @@
 
         <fieldset>
           <legend>Best day and time to call you</legend>
-          <div class="chips" data-chips="days" data-name="cbDays"></div>
-          <div class="chips" data-chips="times" data-name="cbTimes"></div>
+          <div class="chips" data-chips="days" data-flexible data-required data-name="cbDays"></div>
+          <div class="chips divider" data-chips="times" data-flexible data-required data-name="cbTimes"></div>
         </fieldset>
 
         <fieldset>
           <legend>Call or text?</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="cbMethod" value="CALL"><span>CALL</span></label>
+            <label class="chip"><input type="radio" name="cbMethod" value="CALL" required><span>CALL</span></label>
             <label class="chip"><input type="radio" name="cbMethod" value="TEXT"><span>TEXT</span></label>
             <label class="chip"><input type="radio" name="cbMethod" value="EITHER"><span>EITHER</span></label>
           </div>

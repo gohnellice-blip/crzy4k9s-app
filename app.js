@@ -146,8 +146,7 @@ document.addEventListener("click", function (event) {
     if (key === "petType") document.body.dataset.track = button.dataset.value.toLowerCase();
   }
 
-  // NEXT on the estimate screen: save this pet to "Your pets".
-  if (button.hasAttribute("data-save-pet")) savePet();
+
 
   // Bottom buttons: switch between Home, + and Learn.
   if (button.dataset.tab) {
@@ -404,9 +403,15 @@ function showEstimate() {
 
   show("est-monthly", wants("Monthly maintenance"));
   show("est-alacarte", wants("A la carte"));
-  show("est-doodle", isDog && /poo|oodle/i.test(breed)); // poodles, doodles and -poos
+  // Coats that need extra time: poodles, doodles and -poos; Maine Coon, Sphynx, cats over 15 lbs.
+  const extraCoat = isDog ? /poo|oodle/i.test(breed)
+    : (/maine coon|sphynx/i.test(breed) || answers.weight === "OVER 15 LBS");
+  show("est-coat", extraCoat);
+  // Must tick: price may be higher (whenever a higher-price note shows).
+  setAck("ack-price", extraCoat || (answers.historyWarn && result.kind !== "free"));
+  // Must switch on: anything other than "Relaxed and comfortable being handled".
+  setAck("ack-temp", answers.temperament !== "Relaxed and comfortable being handled");
   // Maine Coon / Sphynx, or any cat over 15 lbs: the large-cat pricing note.
-  show("est-cat-breed", !isDog && (/maine coon|sphynx/i.test(breed) || answers.weight === "OVER 15 LBS"));
   // Cats: only the price line for their coat length.
   show("est-cat-short", answers.coat !== "LONG HAIR");
   show("est-cat-long", answers.coat !== "SHORT HAIR");
@@ -521,6 +526,23 @@ callbackForm.addEventListener("submit", async function (event) {
   sendButton.disabled = false;
 });
 
+/* ---------------- Estimate: acknowledgements ---------------- */
+
+// Shows an acknowledgement and makes it required, or hides it (hidden ones are never required).
+function setAck(id, needed) {
+  const box = document.getElementById(id);
+  document.getElementById(id + "-wrap").hidden = !needed;
+  box.required = needed;
+  if (!needed) box.checked = false;
+}
+
+// NEXT on the estimate: the browser checks the required ticks first, then the pet is saved.
+document.getElementById("estimate-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  savePet();
+  goTo("screen-pets");
+});
+
 /* ---------------- New client: pets ---------------- */
 
 // Everything about the pet whose questions were just answered.
@@ -542,8 +564,16 @@ function currentPet() {
       (value("service-other-text") ? " (Other: " + value("service-other-text") + ")" : ""),
     concerns: value("pref-concerns"),
     dontWant: value("pref-dont"),
-    recommendation: recommendationText(),
+    recommendation: recommendationText() + ackText(),
   };
+}
+
+// What the client acknowledged on the estimate screen (for your records).
+function ackText() {
+  const notes = [];
+  if (document.getElementById("ack-price").checked) notes.push("price may be higher + free consult");
+  if (document.getElementById("ack-temp").checked) notes.push("temperament may change service/time/price");
+  return notes.length ? " | ACKNOWLEDGED: " + notes.join("; ") : "";
 }
 
 // Saves (or updates, if they went back and changed something) the current pet.
@@ -608,7 +638,7 @@ document.getElementById("add-pet").addEventListener("click", function () {
   petIndex = pets.length;
   Object.keys(answers).forEach(function (key) { delete answers[key]; });
   delete document.body.dataset.track;
-  ["pet-name-form", "breed-form", "preferences-form"].forEach(function (id) {
+  ["pet-name-form", "breed-form", "preferences-form", "estimate-form"].forEach(function (id) {
     document.getElementById(id).reset();
   });
   const otherText = document.getElementById("service-other-text");
@@ -1415,11 +1445,14 @@ function buildFeed() {
 
       // Photo if there is one; otherwise the spotted banner with the paw.
       const banner = document.createElement("div");
-      banner.className = "post-banner" + (post.image ? " has-photo" : "") + (post.imageFull ? " full" : "");
+      banner.className = "post-banner" + (post.image ? " has-photo" : "") + (post.imageFull ? " full" : "") +
+        (post.imageTall ? " tall" : "");
       if (post.image) {
         const img = document.createElement("img");
         img.src = post.image;
         img.alt = post.imageAlt || "";
+        // imagePosition: which part of the photo shows in the strip, e.g. "center 75%" = lower part
+        if (post.imagePosition) img.style.objectPosition = post.imagePosition;
         banner.appendChild(img);
       } else {
         const paw = document.createElement("img");

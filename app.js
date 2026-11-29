@@ -254,8 +254,27 @@ document.addEventListener("change", function (event) {
     otherText.hidden = !input.checked;
     otherText.required = input.checked;
   }
+  if (input.form) syncDifferentDays(input.form);
   if (input.form) checkRequiredGroups(input.form);
 });
+
+// After a form is cleared, un-grey every day again.
+document.addEventListener("reset", function (event) {
+  setTimeout(function () { syncDifferentDays(event.target); }, 0);
+});
+
+// 1st and 2nd choice must be 2 different days (times can be the same):
+// the day picked in one choice is greyed out in the other.
+function syncDifferentDays(form) {
+  form.querySelectorAll("[data-different]").forEach(function (box) {
+    const otherPick = form.querySelector('input[name="' + box.dataset.different + '"]:checked');
+    box.querySelectorAll("input").forEach(function (input) {
+      const same = Boolean(otherPick) && input.value === otherPick.value;
+      input.disabled = same;
+      if (same) input.checked = false;
+    });
+  });
+}
 
 /* ---------------- Phone numbers ---------------- */
 
@@ -873,14 +892,36 @@ document.getElementById("request-form").addEventListener("submit", async functio
 
 // Fills the WORK page from what the sheet sent: today's schedule (pet, date, time),
 // who else is working and from when to when, and (Staff 2) open requests.
+let workDay = "";   // the day showing on WORK ("" = today)
+
+// "2026-12-01" + 1 → "2026-12-02"
+function shiftDate(date, n) {
+  const d = date.split("-").map(Number);
+  const x = new Date(d[0], d[1] - 1, d[2] + n);
+  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+}
+
+// Fills the WORK page: notes, then one day's schedule (pet, time, service) and who else is working.
 function showWork() {
   const work = returning && returning.staff && returning.staff.work;
   if (!work) return;
-  document.getElementById("work-date").textContent = niceDate(work.date);
+  showNotes();
+  if (!workDay || workDay < work.date) workDay = work.date;
+  if (workDay > work.last) workDay = work.last;
+  const isToday = workDay === work.date;
+  const day = (work.days && work.days[workDay]) || { schedule: [], snapshot: [] };
+
+  document.getElementById("work-heading").textContent = isToday ? "Today's schedule" : "Schedule";
+  document.getElementById("work-date").textContent = niceDate(workDay);
+  document.getElementById("day-prev").disabled = isToday;
+  document.getElementById("day-next").disabled = workDay >= work.last;
+  document.getElementById("work-none").textContent = isToday ? "Nothing on your schedule today." : "Nothing on your schedule this day.";
+  document.getElementById("snap-title").textContent = isToday ? "Also working today" : "Also working";
+  document.getElementById("snap-none").textContent = isToday ? "No one else is booked today." : "No one else is booked this day.";
 
   const list = document.getElementById("work-list");
   list.innerHTML = "";
-  work.schedule.forEach(function (appt) {
+  day.schedule.forEach(function (appt) {
     const li = document.createElement("li");
     li.className = "work-item";
     const time = document.createElement("span");
@@ -896,19 +937,73 @@ function showWork() {
     li.append(time, what);
     list.appendChild(li);
   });
-  document.getElementById("work-none").hidden = work.schedule.length > 0;
+  document.getElementById("work-none").hidden = day.schedule.length > 0;
 
   const snap = document.getElementById("snap-list");
   snap.innerHTML = "";
-  work.snapshot.forEach(function (s) {
+  day.snapshot.forEach(function (s) {
     const li = document.createElement("li");
     const who = document.createElement("b");
     who.textContent = s.who;
     li.append(who, " " + s.from + " – " + s.to);
     snap.appendChild(li);
   });
-  document.getElementById("snap-none").hidden = work.snapshot.length > 0;
+  document.getElementById("snap-none").hidden = day.snapshot.length > 0;
 }
+
+document.getElementById("day-prev").addEventListener("click", function () { workDay = shiftDate(workDay, -1); showWork(); });
+document.getElementById("day-next").addEventListener("click", function () { workDay = shiftDate(workDay, 1); showWork(); });
+
+/* ---------------- Staff: NOTES ---------------- */
+
+function showNotes() {
+  const notes = (returning && returning.staff && returning.staff.notes) || [];
+  const list = document.getElementById("staff-notes-list");
+  list.innerHTML = "";
+  notes.forEach(function (note) {
+    const li = document.createElement("li");
+    li.className = "note-item";
+    const text = document.createElement("span");
+    text.className = "note-text";
+    const message = document.createElement("span");
+    message.textContent = note.message;
+    const meta = document.createElement("small");
+    meta.textContent = note.from + " · " + note.when;
+    text.append(message, meta);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "done-button";
+    button.textContent = "DONE";
+    button.addEventListener("click", async function () {
+      button.disabled = true;
+      const result = await postToSheet({ type: "staff note done", code: LINK_CODE, row: note.row, key: note.key });
+      if (result.notes) { returning.staff.notes = result.notes; showNotes(); }
+      else button.disabled = false;
+    });
+    li.append(text, button);
+    list.appendChild(li);
+  });
+  document.getElementById("staff-notes-none").hidden = notes.length > 0;
+}
+
+document.getElementById("note-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const box = document.getElementById("note-text");
+  const button = event.target.querySelector('button[type="submit"]');
+  const error = document.getElementById("note-error");
+  if (!box.value.trim()) return;
+  button.disabled = true;
+  error.hidden = true;
+  const result = await postToSheet({ type: "staff note", code: LINK_CODE, message: box.value });
+  if (result.ok && result.notes) {
+    returning.staff.notes = result.notes;
+    box.value = "";
+    showNotes();
+  } else {
+    error.hidden = false;
+  }
+  button.disabled = false;
+});
 
 /* ---------------- Staff 2: NOTIFICATIONS page ---------------- */
 
@@ -1102,50 +1197,12 @@ function buildFeed() {
     });
 }
 
-/* ---------------- Preview lock ---------------- */
+/* ---------------- Opening the site ---------------- */
 
-// The preview password is NOT stored here, only a scrambled "fingerprint" of it
-// (SHA-256). Typing the right password makes the same fingerprint.
-// This keeps casual visitors out while you build. It is not bank-level security:
-// the website files are public, so never put anything private in them.
-// To change the password, Claude makes a new fingerprint for you.
-const PREVIEW_PASSWORD_HASH = "dee441cc3dfb28f6e297c036ef0b2f8ea72ef85c159441b563f18d0297b8ae7f"; // TEMPORARY test password
-const PREVIEW_KEY = "crzy4k9s-preview";
-
-// Makes the fingerprint of whatever was typed.
-async function fingerprint(text) {
-  const bytes = new TextEncoder().encode(text);
-  const hash = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(hash)).map(function (b) {
-    return b.toString(16).padStart(2, "0");
-  }).join("");
-}
-
-// Remembers on this device that the password was entered (stops working if the password changes).
-function rememberedUnlock() {
-  try { return localStorage.getItem(PREVIEW_KEY) === PREVIEW_PASSWORD_HASH; } catch (e) { return false; }
-}
-
-// Hides the lock screen and shows the site.
+// (The "COMING SOON" password lock was removed 2026-11-28 for the client trial.)
 function unlockSite() {
-  document.getElementById("gate").hidden = true;
-  document.getElementById("site").hidden = false;
-  document.getElementById("site-footer").hidden = false;
   showScreen(currentScreenId());
 }
-
-document.getElementById("gate-form").addEventListener("submit", async function (event) {
-  event.preventDefault();
-  const typed = document.getElementById("gate-password").value;
-  const print = await fingerprint(typed);
-  if (print === PREVIEW_PASSWORD_HASH) {
-    try { localStorage.setItem(PREVIEW_KEY, PREVIEW_PASSWORD_HASH); } catch (e) { /* fine: asks again next visit */ }
-    unlockSite();
-  } else {
-    document.getElementById("gate-error").hidden = false;
-    document.getElementById("gate-password").select();
-  }
-});
 
 /* ---------------- Start-up ---------------- */
 
@@ -1164,5 +1221,5 @@ if (LINK_CODE && !location.hash) {
   location.replace("#screen-welcome");
 }
 
-// Show the right screen when the page first opens (after the preview lock).
-if (rememberedUnlock()) unlockSite();
+// Show the right screen when the page first opens.
+unlockSite();

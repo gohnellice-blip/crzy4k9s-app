@@ -1534,3 +1534,133 @@ body:not(.has-alerts) .tab-alerts {
   line-height: 1.45;
   font-size: 0.98rem;
 }
+
+/* ---------- Staff NOTES (top of WORK) ---------- */
+.notes-board {
+  width: 100%;
+  max-width: 480px;
+  padding: 1rem;
+  border: 2px solid var(--black);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--black);
+  background: #fff6c7; /* sticky-note yellow */
+}
+
+.notes-title {
+  margin: 0 0 0.6rem;
+  text-align: left;
+}
+
+.notes-list {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+}
+
+.note-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  white-space: pre-wrap;
+}
+
+.note-text small {
+  color: #555555;
+}
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.note-form textarea {
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  font: inherit;
+}
+
+/* ---------- WORK: day arrows ---------- */
+.day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.day-nav-text {
+  flex: 1;
+  text-align: center;
+}
+
+.work-heading {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.day-nav .work-date {
+  margin: 0.2rem 0 0;
+}
+
+.day-arrow {
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--black);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--black);
+  background: var(--red);
+  color: var(--white);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.day-arrow:disabled {
+  background: var(--grey);
+  color: #aaaaaa;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- Blog: whole photo in the banner (imageFull: true), no frame ---------- */
+.post-banner.has-photo.full {
+  height: auto;
+  max-height: none;
+  padding: 0;
+  background: var(--grey);
+}
+
+.post-banner.has-photo.full img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 380px;
+  margin: 0 auto;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+}
+
+/* A day already picked as the other choice: greyed out, can't be picked */
+.chip input:disabled + span {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}

@@ -16,25 +16,12 @@
 </head>
 <body>
 
-  <!-- PREVIEW LOCK: shown until the preview password is entered.
-       Delete this whole block (and PREVIEW_PASSWORD_HASH in app.js) when the site officially launches. -->
-  <div id="gate" class="gate">
-    <img src="images/logo-web.webp" alt="Crzy4k9s &amp; Cats 2 Dog &amp; Cat Grooming" class="logo">
-    <h1 class="gate-title" tabindex="-1">COMING SOON</h1>
-    <form id="gate-form" class="form">
-      <label for="gate-password" class="visually-hidden">Password</label>
-      <input id="gate-password" type="password" autocomplete="current-password" required>
-      <button type="submit" class="pill">ENTER</button>
-      <p id="gate-error" class="status" hidden>We're working to get this live for you! Check back soon</p>
-    </form>
-  </div>
-
   <!-- Brand bar: the logo across the top of every screen -->
   <header id="brand-bar" class="brand-bar" hidden>
     <img src="images/logo-web.webp" alt="Crzy4k9s &amp; Cats 2 Dog &amp; Cat Grooming">
   </header>
 
-  <main id="site" hidden>
+  <main id="site">
 
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
@@ -340,12 +327,12 @@
       <form id="booking-form" class="form" data-next="screen-callback-prefs">
         <fieldset class="pref-card">
           <legend>First choice</legend>
-          <div class="chips" data-chips="days" data-type="radio" data-name="bookDay1" data-opposite="bookDaysNot"></div>
+          <div class="chips" data-chips="days" data-type="radio" data-name="bookDay1" data-opposite="bookDaysNot" data-different="bookDay2"></div>
           <div class="chips divider" data-chips="times" data-type="radio" data-name="bookTime1" data-opposite="bookTimesNot"></div>
         </fieldset>
         <fieldset class="pref-card">
           <legend>Second choice</legend>
-          <div class="chips" data-chips="days" data-type="radio" data-name="bookDay2" data-opposite="bookDaysNot"></div>
+          <div class="chips" data-chips="days" data-type="radio" data-name="bookDay2" data-opposite="bookDaysNot" data-different="bookDay1"></div>
           <div class="chips divider" data-chips="times" data-type="radio" data-name="bookTime2" data-opposite="bookTimesNot"></div>
         </fieldset>
         <fieldset class="pref-card optional">
@@ -500,6 +487,7 @@
         <p>We understand life happens, and things change and will always do our best to make reasonable accommodations</p>
         <p class="price">Cancellations with less than 48 hours notice will result in a last minute cancellation fee of up to 50% of the appointment cost.</p>
         <p class="price">Cancellations with less than 24 hours notice will result in a last minute cancellation fee of up to 100% of the appointment cost.</p>
+        <p>We appreciate your understanding and support that allow us to offer such personalized service!</p>
       </div>
       <form id="cancel-form" class="form">
         <label class="toggle">
@@ -537,12 +525,12 @@
 
         <fieldset class="pref-card">
           <legend>First choice</legend>
-          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay1" data-opposite="reqDaysNot"></div>
+          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay1" data-opposite="reqDaysNot" data-different="reqDay2"></div>
           <div class="chips divider" data-chips="times" data-type="radio" data-name="reqTime1" data-opposite="reqTimesNot"></div>
         </fieldset>
         <fieldset class="pref-card">
           <legend>Second choice</legend>
-          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay2" data-opposite="reqDaysNot"></div>
+          <div class="chips" data-chips="days" data-type="radio" data-name="reqDay2" data-opposite="reqDaysNot" data-different="reqDay1"></div>
           <div class="chips divider" data-chips="times" data-type="radio" data-name="reqTime2" data-opposite="reqTimesNot"></div>
         </fieldset>
         <fieldset class="pref-card optional">
@@ -567,13 +555,33 @@
     <!-- STAFF 1 / STAFF 2 only: WORK page (today's schedule, who else is working,
          and for Staff 2 the open requests). Filled in by app.js from the sheet. -->
     <section id="screen-work" class="screen" hidden>
-      <h2 tabindex="-1">Today's schedule</h2>
-      <p id="work-date" class="work-date"></p>
+      <!-- NOTES: messages between Staff 1 and Staff 2 (Staff Notes tab). DONE clears a note for both. -->
+      <div class="notes-board">
+        <h2 tabindex="-1" class="notes-title">Notes</h2>
+        <ul id="staff-notes-list" class="notes-list"></ul>
+        <p id="staff-notes-none" class="hint" hidden>No notes right now.</p>
+        <form id="note-form" class="note-form">
+          <label for="note-text" class="visually-hidden">Write a note</label>
+          <textarea id="note-text" rows="2" maxlength="1000" required></textarea>
+          <button type="submit" class="pill">SEND NOTE</button>
+          <p id="note-error" class="status" hidden>Sorry, that didn't send. Please try again.</p>
+        </form>
+      </div>
+
+      <!-- Day by day: ‹ and › move through the next 60 days -->
+      <div class="day-nav">
+        <button type="button" id="day-prev" class="day-arrow" aria-label="Previous day">‹</button>
+        <div class="day-nav-text">
+          <h3 id="work-heading" class="work-heading">Today's schedule</h3>
+          <p id="work-date" class="work-date"></p>
+        </div>
+        <button type="button" id="day-next" class="day-arrow" aria-label="Next day">›</button>
+      </div>
       <ul id="work-list" class="work-list"></ul>
       <p id="work-none" class="status" hidden>Nothing on your schedule today.</p>
 
       <div class="work-snapshot">
-        <h3 class="section-title">Also working today</h3>
+        <h3 class="section-title" id="snap-title">Also working today</h3>
         <ul id="snap-list" class="snap-list"></ul>
         <p id="snap-none" class="hint" hidden>No one else is booked today.</p>
       </div>
@@ -701,7 +709,7 @@
   </nav>
 
   <!-- Company information, shown on every screen -->
-  <footer class="site-footer" id="site-footer" hidden>
+  <footer class="site-footer" id="site-footer">
     <p>45 Grist Mill Rd, East Gwillimbury, ON Unit #11</p>
     <p><a href="tel:+19059602142">(905)-960-2142</a></p>
     <p><button type="button" class="staff-link" data-go="screen-staff-login">Staff</button></p>

@@ -4,6 +4,7 @@
 //
 // Each post: title, date (year-month-day), tags, image (optional), imageAlt and body.
 // image: the photo across the top of the post, e.g. "images/cat-blog.webp". Leave "" for the paw banner.
+// imageFull: true shows the whole banner photo instead of a cropped strip (good for before-and-afters).
 // In the body:
 //   { h: "..." }                      a small heading
 //   { p: "..." }                      a paragraph (can have one link: linkText + linkUrl)
@@ -16,6 +17,7 @@ const POSTS = [
     date: "2026-11-28",
     tags: ["Dog Grooming", "Holistic Pet Grooming", "Informative"],
     image: "images/scruffyhowitallstarted.webp",
+    imageFull: true, // show the whole before-and-after, not a cropped strip
     imageAlt: "Scruffy before and after: hunched and nearly hairless on top, standing tall with a full coat below",
     body: [
       { p: "Scruffy's story" },
@@ -58,6 +60,7 @@ const POSTS = [
     date: "2026-11-28",
     tags: ["Dog Grooming", "Cat Grooming", "Holistic Pet Grooming", "Informative"],
     image: "images/beforeandaftergroompic-cropped.webp",
+    imageFull: true,
     imageAlt: "Before and after: a scruffy grey dog, then the same dog neatly groomed wearing a red Crzy4k9s & Cats 2 bandana",
     body: [
       { p: "Our holistic grooming approach, our holistic pet spa" },

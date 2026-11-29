@@ -27,8 +27,14 @@ let openedWork = false;        // Staff 1 / Staff 2: WORK page shown once on ope
 // Answers live here until the page is closed or refreshed.
 const answers = {};
 
-// Pets already sent in this visit (for "add another pet").
-const sentPets = [];
+// New client's pets. Each pet's answers are saved here when they press NEXT on
+// the estimate screen; client details are asked only once, after all pets.
+const pets = [];
+let petIndex = 0; // which pet the questions are about right now (0 = first pet)
+
+// Change this whenever the policy wording on the last screen changes,
+// so your sheet shows which version each client agreed to.
+const POLICY_VERSION = "Policies v1 - 2026-11-29";
 
 // How many screens deep the client is (so Back never leaves the site).
 let depth = 0;
@@ -58,6 +64,11 @@ function goTo(id) {
 function showScreen(id) {
   if (id === "screen-breed") fillBreedList();
   if (id === "screen-estimate") showEstimate();
+  if (id === "screen-pets") showPets();
+  showPetTag(id);
+  // "Have more than one pet?" only shows before the first pet is added.
+  if (id === "screen-pet-type") document.getElementById("more-pets-hint").hidden = pets.length > 0;
+  if (id === "screen-consent") fillSignName();
   if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
   const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed", "screen-work", "screen-alerts"];
   if ((id === "screen-request" || id === "screen-feed" || id === "screen-work" || id === "screen-alerts") && !returning) id = "screen-returning"; // clients only
@@ -127,7 +138,12 @@ document.addEventListener("click", function (event) {
     answers[key + "Warn"] = button.hasAttribute("data-warn");
     answers[key + "Free"] = button.hasAttribute("data-free");
     answers[key + "Price"] = button.dataset.price || "";
+    // Cat or dog: switches the cat/dog track (see "Cat / dog tracks" in style.css).
+    if (key === "petType") document.body.dataset.track = button.dataset.value.toLowerCase();
   }
+
+  // NEXT on the estimate screen: save this pet to "Your pets".
+  if (button.hasAttribute("data-save-pet")) savePet();
 
   // Bottom buttons: switch between Home, + and Learn.
   if (button.dataset.tab) {
@@ -298,7 +314,7 @@ document.addEventListener("input", function (event) {
 /* ---------------- Question forms (vet, breed, preferences, details, booking, call-back) ---------------- */
 
 // Each of these forms just goes to its next screen; the browser checks required boxes first.
-["vet-form", "breed-form", "preferences-form", "details-form", "booking-form", "callback-prefs-form"]
+["pet-name-form", "vet-form", "breed-form", "preferences-form", "details-form", "booking-form", "callback-prefs-form"]
   .forEach(function (id) {
     const form = document.getElementById(id);
     form.addEventListener("submit", function (event) {
@@ -349,7 +365,11 @@ function showEstimate() {
   show("est-monthly", wants("Monthly maintenance"));
   show("est-alacarte", wants("A la carte"));
   show("est-doodle", isDog && /poo|oodle/i.test(breed)); // poodles, doodles and -poos
-  show("est-cat-breed", !isDog && /maine coon|sphynx/i.test(breed));
+  // Maine Coon / Sphynx, or any cat over 15 lbs: the large-cat pricing note.
+  show("est-cat-breed", !isDog && (/maine coon|sphynx/i.test(breed) || answers.weight === "OVER 15 LBS"));
+  // Cats: only the price line for their coat length.
+  show("est-cat-short", answers.coat !== "LONG HAIR");
+  show("est-cat-long", answers.coat !== "SHORT HAIR");
 
   document.getElementById("est-price").textContent = answers.weightPrice || "";
 }
@@ -362,6 +382,10 @@ function recommendationText() {
   else if (result.kind === "consult") text = "CONSULT BEFORE FULL SERVICE (" + result.reasons.join("; ") + ")";
   else text = "FULL SERVICE OK" + (answers.historyWarn ? " (2-4 months since groom: cost may vary)" : "");
   if (answers.weightPrice && answers.petType === "DOG") text += " | Est. from " + answers.weightPrice;
+  if (answers.petType === "CAT") {
+    if (answers.coat) text += " | " + answers.coat + (answers.coat === "LONG HAIR" ? " est. from $159.99" : " est. from $109.99");
+    if (answers.weight === "OVER 15 LBS") text += " | LARGE CAT (over 15 lbs): increased cost";
+  }
   return text;
 }
 
@@ -441,7 +465,7 @@ callbackForm.addEventListener("submit", async function (event) {
     phone: document.getElementById("cb-phone").value,
     callbackTime: "Days: " + join(ticked(form, "cbDays")) +
       " | Times: " + join(ticked(form, "cbTimes")) +
-      " | By: " + picked(form, "cbMethod"),
+      " | By: " + (picked(form, "cbMethod") || "-"),
     notes: document.getElementById("cb-notes").value,
     website: document.getElementById("cb-website").value, // spam trap
   });
@@ -456,79 +480,156 @@ callbackForm.addEventListener("submit", async function (event) {
   sendButton.disabled = false;
 });
 
-// Last screen: send the whole new-client intake as one row.
-const intakeForm = document.getElementById("intake-form");
-intakeForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
-  const sendButton = intakeForm.querySelector('button[type="submit"]');
-  const statusIds = ["intake-sending", "intake-success", "intake-error"];
+/* ---------------- New client: pets ---------------- */
+
+// Everything about the pet whose questions were just answered.
+function currentPet() {
   const prefs = document.getElementById("preferences-form");
-  const booking = document.getElementById("booking-form");
-  const cbp = document.getElementById("callback-prefs-form");
   const value = function (id) { return document.getElementById(id).value.trim(); };
-
-  sendButton.disabled = true;
-  showStatus(statusIds, "intake-sending");
-
-  // Each answer goes to its own column in your sheet (see Code.gs).
-  const worked = await sendToSheet({
-    type: "intake",
-    name: value("d-first") + " " + value("d-last"),
-    phone: value("d-phone"),
-    callbackTime: "Best: " + join(ticked(cbp, "cbpDays")) + " / " + join(ticked(cbp, "cbpTimes")) +
-      " | Does not work: " + join(ticked(cbp, "cbpDaysNot")) + " / " + join(ticked(cbp, "cbpTimesNot")) +
-      " | By: " + picked(cbp, "cbpMethod"),
-    pet: value("d-pet") + " (" + answers.petType + ")",
-    notes: sentPets.length ? "Another pet for the same client as: " + sentPets.join(", ") : "",
-    recommendation: recommendationText(),
-    email: value("d-email"),
-    address: value("d-address"),
-    altContact: value("d-alt"),
-    vetClinic: value("vet-clinic"),
+  return {
+    name: value("pet-name-input"),
+    type: answers.petType,
     rabies: answers.rabies,
+    vetClinic: value("vet-clinic"),
     breed: value("breed"),
     age: answers.age,
-    weight: answers.weight,
+    weight: answers.weight || "",
+    coat: answers.coat || "",
     history: answers.ageFree ? "(skipped, 5 months and under)" : answers.history,
     temperament: answers.temperament,
     service: ticked(prefs, "service").join(", ") +
       (value("service-other-text") ? " (Other: " + value("service-other-text") + ")" : ""),
     concerns: value("pref-concerns"),
     dontWant: value("pref-dont"),
+    recommendation: recommendationText(),
+  };
+}
+
+// Saves (or updates, if they went back and changed something) the current pet.
+function savePet() {
+  pets[petIndex] = currentPet();
+}
+
+// 🐶 for dogs, 🐱 for cats.
+function petIcon(type) {
+  return type === "CAT" ? "🐱" : "🐶";
+}
+
+// The screens that are about one pet (after its name is known).
+const PET_SCREENS = ["screen-rabies", "screen-rabies-no", "screen-vet", "screen-breed", "screen-age",
+  "screen-puppy", "screen-weight", "screen-coat", "screen-history", "screen-temperament",
+  "screen-preferences", "screen-estimate"];
+
+// Shows "🐶 Rex" at the top of those screens.
+function showPetTag(id) {
+  const tag = document.getElementById("pet-tag");
+  const name = document.getElementById("pet-name-input").value.trim();
+  const show = PET_SCREENS.indexOf(id) !== -1 && Boolean(name) && Boolean(answers.petType);
+  tag.hidden = !show;
+  if (show) {
+    tag.textContent = petIcon(answers.petType) + " " + name;
+    tag.dataset.type = answers.petType.toLowerCase();
+  }
+}
+
+// "Your pets" screen: one line per pet, with REMOVE.
+function showPets() {
+  const list = document.getElementById("pets-list");
+  list.innerHTML = "";
+  pets.forEach(function (pet, i) {
+    const li = document.createElement("li");
+    const text = document.createElement("span");
+    text.className = "pet-line";
+    const name = document.createElement("b");
+    name.textContent = petIcon(pet.type) + " " + pet.name;
+    const info = document.createElement("small");
+    info.textContent = [pet.type, pet.breed].filter(Boolean).join(" · ");
+    text.append(name, info);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-pet";
+    remove.textContent = "REMOVE";
+    remove.addEventListener("click", function () {
+      pets.splice(i, 1);
+      petIndex = pets.length; // the next pet goes at the end
+      showPets();
+    });
+    li.append(text, remove);
+    list.appendChild(li);
+  });
+  // Needs at least one pet to go on.
+  document.getElementById("pets-next").disabled = pets.length === 0;
+}
+
+// "Add another pet": clears the pet questions (keeps the vet clinic, since
+// most families use the same one) and starts again at cat or dog.
+document.getElementById("add-pet").addEventListener("click", function () {
+  petIndex = pets.length;
+  Object.keys(answers).forEach(function (key) { delete answers[key]; });
+  delete document.body.dataset.track;
+  ["pet-name-form", "breed-form", "preferences-form"].forEach(function (id) {
+    document.getElementById(id).reset();
+  });
+  const otherText = document.getElementById("service-other-text");
+  otherText.hidden = true;
+  otherText.required = false;
+  document.querySelectorAll("form").forEach(checkRequiredGroups);
+  goTo("screen-pet-type");
+});
+
+// Signature line: "I, Jane Smith, agree to the above." (name from Client information).
+function fillSignName() {
+  const first = document.getElementById("d-first").value.trim();
+  const last = document.getElementById("d-last").value.trim();
+  document.getElementById("sign-name").textContent = (first + " " + last).trim();
+}
+
+/* ---------------- New client: send everything once ---------------- */
+
+// Last screen: client details once + every pet + the policies, in one send.
+// Your sheet makes one row in "Requests" and one row per pet in "Intake Pets" (see Intake.gs).
+const intakeForm = document.getElementById("intake-form");
+intakeForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const sendButton = intakeForm.querySelector('button[type="submit"]');
+  const statusIds = ["intake-sending", "intake-success", "intake-error"];
+  const booking = document.getElementById("booking-form");
+  const cbp = document.getElementById("callback-prefs-form");
+  const value = function (id) { return document.getElementById(id).value.trim(); };
+  const name = (value("d-first") + " " + value("d-last")).trim();
+
+  sendButton.disabled = true;
+  showStatus(statusIds, "intake-sending");
+
+  const worked = await sendToSheet({
+    type: "intake",
+    name: name,
+    phone: value("d-phone"),
+    email: value("d-email"),
+    address: value("d-address"),
+    altContact: value("d-alt"),
+    callbackTime: "Best: " + join(ticked(cbp, "cbpDays")) + " / " + join(ticked(cbp, "cbpTimes")) +
+      " | Does not work: " + join(ticked(cbp, "cbpDaysNot")) + " / " + join(ticked(cbp, "cbpTimesNot")) +
+      " | By: " + picked(cbp, "cbpMethod"),
     bookingWorks: "1st: " + picked(booking, "bookDay1") + " " + picked(booking, "bookTime1") +
       " | 2nd: " + picked(booking, "bookDay2") + " " + picked(booking, "bookTime2"),
     bookingNot: join(ticked(booking, "bookDaysNot")) + " / " + join(ticked(booking, "bookTimesNot")),
+    pets: pets,
+    policies: ticked(intakeForm, "policy"),
+    signedAs: document.getElementById("sign").checked ? name : "",
+    policyVersion: POLICY_VERSION,
+    emergencyNotes: value("emergency-notes"),
+    privacyConsent: document.getElementById("consent").checked,
     website: value("in-website"), // spam trap
   });
 
   if (worked) {
     showStatus(statusIds, "intake-success");
     sendButton.hidden = true; // already sent: stops a second copy
-    sentPets.push(value("d-pet"));
-    document.getElementById("add-pet").hidden = false;
   } else {
     showStatus(statusIds, "intake-error");
     sendButton.disabled = false;
   }
-});
-
-// "Add another pet": clears the pet's answers and starts the pet questions again.
-// Contact details, booking and call back preferences stay as they are.
-document.getElementById("add-pet").addEventListener("click", function () {
-  Object.keys(answers).forEach(function (key) { delete answers[key]; });
-  ["vet-form", "breed-form", "preferences-form", "intake-form"].forEach(function (id) {
-    document.getElementById(id).reset();
-  });
-  const otherText = document.getElementById("service-other-text");
-  otherText.hidden = true;
-  otherText.required = false;
-  document.getElementById("d-pet").value = ""; // each pet needs its own name
-  document.querySelectorAll("form").forEach(checkRequiredGroups);
-  intakeForm.querySelector('button[type="submit"]').hidden = false;
-  intakeForm.querySelector('button[type="submit"]').disabled = false;
-  showStatus(["intake-sending", "intake-success", "intake-error"], "");
-  document.getElementById("add-pet").hidden = true;
-  goTo("screen-pet-type");
 });
 
 /* ---------------- Returning clients ---------------- */

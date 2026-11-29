@@ -23,6 +23,10 @@
 
   <main id="site">
 
+    <!-- Pet tag: "🐶 Rex" or "🐱 Luna" at the top of each pet question, so it's clear
+         which pet (and cat or dog) the question is about. Filled in by app.js. -->
+    <p id="pet-tag" class="pet-tag" hidden></p>
+
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
       <h1 class="welcome-title" tabindex="-1">WELCOME<span class="welcome-sub">to the Crzy family!</span></h1>
@@ -40,7 +44,6 @@
       </div>
       <!-- Same white style as "Skip and request a call back" -->
       <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
-      <button type="button" class="skip" data-go="screen-feedback">FEEDBACK</button>
     </section>
 
     <!-- SCREEN: Skin and Coat School (blog / education), for returning clients only (bottom tab "School").
@@ -55,10 +58,24 @@
     <!-- SCREEN 1: Type of pet -->
     <section id="screen-pet-type" class="screen" hidden>
       <h2 tabindex="-1">TYPE OF PET: CAT OR DOG?</h2>
+      <!-- Shown only before the first pet, so clients know they can add more pets. -->
+      <p id="more-pets-hint" class="text-block more-pets-hint">Have more than one pet? Start with one, and you'll be able to add the next pet once you've finished this pet's questions.</p>
       <div class="button-stack">
-        <button type="button" class="pill choice" data-answer="petType" data-value="CAT" data-go="screen-rabies">CAT</button>
-        <button type="button" class="pill choice" data-answer="petType" data-value="DOG" data-go="screen-rabies">DOG</button>
+        <button type="button" class="pill choice" data-answer="petType" data-value="CAT" data-go="screen-pet-name">CAT</button>
+        <button type="button" class="pill choice" data-answer="petType" data-value="DOG" data-go="screen-pet-name">DOG</button>
       </div>
+      <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
+      <button type="button" class="back" data-back>Back</button>
+    </section>
+
+    <!-- Pet's name (asked first, so every screen after knows which pet it's about). -->
+    <section id="screen-pet-name" class="screen" hidden>
+      <h2 tabindex="-1">PET'S NAME</h2>
+      <form id="pet-name-form" class="form" data-next="screen-rabies">
+        <label for="pet-name-input" class="visually-hidden">Pet's name</label>
+        <input id="pet-name-input" name="petName" type="text" autocomplete="off" required>
+        <button type="submit" class="pill">NEXT</button>
+      </form>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
       <button type="button" class="back" data-back>Back</button>
     </section>
@@ -154,12 +171,26 @@
     <section id="screen-weight" class="screen" hidden>
       <h2 tabindex="-1">APPROX. WEIGHT</h2>
       <div class="button-stack">
-        <button type="button" class="pill choice" data-answer="weight" data-value="UP TO 10 LBS" data-price="$99" data-go="screen-history">UP TO 10 LBS</button>
-        <button type="button" class="pill choice" data-answer="weight" data-value="UP TO 20 LBS" data-price="$109.99" data-go="screen-history">UP TO 20 LBS</button>
-        <button type="button" class="pill choice" data-answer="weight" data-value="UP TO 30 LBS" data-price="$129.99" data-go="screen-history">UP TO 30 LBS</button>
-        <button type="button" class="pill choice" data-answer="weight" data-value="UP TO 40 LBS" data-price="$159.99" data-go="screen-history">UP TO 40 LBS</button>
-        <button type="button" class="pill choice" data-answer="weight" data-value="UP TO 50 LBS" data-price="$199.99" data-go="screen-history">UP TO 50 LBS</button>
-        <button type="button" class="pill choice" data-answer="weight" data-value="OVER 50 LBS" data-consult data-go="screen-history">OVER 50 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="UP TO 10 LBS" data-price="$99" data-go="screen-history">UP TO 10 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="UP TO 20 LBS" data-price="$109.99" data-go="screen-history">UP TO 20 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="UP TO 30 LBS" data-price="$129.99" data-go="screen-history">UP TO 30 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="UP TO 40 LBS" data-price="$159.99" data-go="screen-history">UP TO 40 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="UP TO 50 LBS" data-price="$199.99" data-go="screen-history">UP TO 50 LBS</button>
+        <button type="button" class="pill choice" data-track="dog" data-answer="weight" data-value="OVER 50 LBS" data-consult data-go="screen-history">OVER 50 LBS</button>
+        <!-- Cats: only need to know if it's a large cat. OVER 15 LBS shows the large-cat pricing note. -->
+        <button type="button" class="pill choice" data-track="cat" data-answer="weight" data-value="UP TO 15 LBS" data-go="screen-coat">UP TO 15 LBS</button>
+        <button type="button" class="pill choice" data-track="cat" data-answer="weight" data-value="OVER 15 LBS" data-go="screen-coat">OVER 15 LBS</button>
+      </div>
+      <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
+      <button type="button" class="back" data-back>Back</button>
+    </section>
+
+    <!-- Cats only: coat length (picks which cat price shows on the estimate). Wording approved. -->
+    <section id="screen-coat" class="screen" hidden>
+      <h2 tabindex="-1">COAT LENGTH</h2>
+      <div class="button-stack">
+        <button type="button" class="pill choice" data-answer="coat" data-value="SHORT HAIR" data-go="screen-history">SHORT HAIR</button>
+        <button type="button" class="pill choice" data-answer="coat" data-value="LONG HAIR" data-go="screen-history">LONG HAIR</button>
       </div>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
       <button type="button" class="back" data-back>Back</button>
@@ -244,8 +275,8 @@
           <p id="est-consult" hidden>Full service grooming requires a consultation prior to booking.</p>
           <p id="est-dog" hidden>Starting at <span id="est-price"></span> + tax</p>
           <div id="est-cat" hidden>
-            <p>Short hair starting at $109.99 + tax</p>
-            <p>Long hair starting at $159.99 + tax</p>
+            <p id="est-cat-short">Short hair starting at $109.99 + tax</p>
+            <p id="est-cat-long">Long hair starting at $159.99 + tax</p>
           </div>
           <p id="est-warn" hidden>Pets who require extra time and handling due to behavior, excessive weight, or increased duration between visits will incur an increased cost of service.</p>
         </div>
@@ -282,13 +313,25 @@
         <p>Please note our pricing estimates are based on a maintenance schedule and pricing may vary depending on coat condition, temperament, and service details. Schedule a FREE consultation and receive a more accurate price estimate for your pet.</p>
       </div>
       <div class="button-stack">
-        <button type="button" class="pill" data-go="screen-details">NEXT</button>
+        <!-- data-save-pet: adds this pet to "Your pets" -->
+        <button type="button" class="pill" data-save-pet data-go="screen-pets">NEXT</button>
       </div>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
       <button type="button" class="back" data-back>Back</button>
     </section>
 
-    <!-- SCREEN 10: Client information -->
+    <!-- Your pets: every pet added so far. Add as many as they like; client details are asked once, after this. -->
+    <section id="screen-pets" class="screen" hidden>
+      <h2 tabindex="-1">YOUR PETS</h2>
+      <ul id="pets-list" class="pets-list"></ul>
+      <div class="button-stack">
+        <button type="button" id="add-pet" class="skip">ADD ANOTHER PET</button>
+        <button type="button" id="pets-next" class="pill" data-go="screen-details">NEXT</button>
+      </div>
+      <button type="button" class="back" data-back>Back</button>
+    </section>
+
+    <!-- SCREEN 10: Client information (asked once, for all pets) -->
     <section id="screen-details" class="screen" hidden>
       <h2 tabindex="-1">CLIENT INFORMATION</h2>
       <form id="details-form" class="form" data-next="screen-booking">
@@ -310,9 +353,6 @@
 
         <label for="d-alt">Alternate contact (optional)</label>
         <input id="d-alt" name="altContact" type="text">
-
-        <label for="d-pet">Pet's name</label>
-        <input id="d-pet" name="petName" type="text" required>
 
         <button type="submit" class="pill">NEXT</button>
       </form>
@@ -390,6 +430,47 @@
           <span>I agree to Crzy4k9s &amp; Cats 2 collecting and using this information to book and care for my pet.</span>
         </label>
 
+        <!-- POLICIES. Every box is required before SEND REQUEST works.
+             If you ever change this wording, also change POLICY_VERSION in app.js,
+             so your sheet shows which version each client agreed to.
+             All policy wording approved 2026-11-29. -->
+        <h3 class="policies-title">Policies</h3>
+
+        <label class="tick policy">
+          <input type="checkbox" name="policy" value="Cancellation" required>
+          <span><b>Cancellation policy:</b> Cancellations with less than 48 hours notice will result in a last minute cancellation fee of up to 50% of the appointment cost. Cancellations with less than 24 hours notice will result in a last minute cancellation fee of up to 100% of the appointment cost. Missed appointments (no-shows) will result in a fee of 100% of the appointment cost. I have read and agree to the cancellation policy.</span>
+        </label>
+
+        <label class="tick policy">
+          <input type="checkbox" name="policy" value="Late arrival" required>
+          <span><b>Late arrival policy:</b> Arrivals more than 10 minutes late will result in a late fee. Arrivals more than 20 minutes late may be treated as a missed appointment (no-show), with a fee of 100% of the appointment cost, particularly when the schedule cannot accommodate the delay. I have read and agree to the late arrival policy.</span>
+        </label>
+
+        <label class="tick policy">
+          <input type="checkbox" name="policy" value="Grooming and handling" required>
+          <span><b>Grooming and handling:</b> I understand grooming involves handling and sharp tools. Even with careful, behaviour-based and pet-led handling techniques, pets can move suddenly, and minor nicks, irritation or stress may happen. Grooming can also reveal or aggravate pre-existing conditions such as skin issues, joint pain or age-related concerns. I release Crzy4k9s &amp; Cats 2 from liability for these, except in cases of negligence.</span>
+        </label>
+
+        <label class="tick policy">
+          <input type="checkbox" name="policy" value="Disclosure of concerns" required>
+          <b>Disclosure of concerns:</b> I agree to disclose any concerns about my pet's health, behaviour or comfort to Crzy4k9s &amp; Cats 2 prior to service, and following service if necessary, so that appropriate care can be provided.
+        </label>
+
+        <label class="tick policy">
+          <input type="checkbox" name="policy" value="Emergency veterinary care" required>
+          <span><b>Emergency veterinary care:</b> If my pet has an emergency in your care, I authorize Crzy4k9s &amp; Cats 2 to seek immediate veterinary care. Crzy4k9s &amp; Cats 2 will try to reach me or my alternate contact as soon as possible, which may be while on the way to the vet. I agree to pay all costs of that care.</span>
+        </label>
+
+        <label for="emergency-notes">Emergency notes (optional)</label>
+        <textarea id="emergency-notes" name="emergencyNotes" rows="3"></textarea>
+        <p class="hint">Preferred emergency veterinary hospital, or anything a veterinarian should know about your pet.</p>
+
+        <!-- Signature: their name comes from the Client information screen, so they never type it twice. -->
+        <label class="tick policy signature">
+          <input id="sign" type="checkbox" required>
+          <span>I, <b id="sign-name"></b>, agree to the above.</span>
+        </label>
+
         <!-- Spam trap: hidden from people, only bots fill it in -->
         <div class="trap" aria-hidden="true">
           <label for="in-website">Website</label>
@@ -401,11 +482,6 @@
         <p id="intake-success" class="status" hidden>Thank you! We'll call/text you at our soonest convenience!</p>
         <p id="intake-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
       </form>
-      <!-- After sending: start the pet questions again for another pet. Their contact
-           details and preferences stay filled in; each pet becomes its own row. -->
-      <div class="button-stack">
-        <button type="button" id="add-pet" class="pill" hidden>ADD ANOTHER PET</button>
-      </div>
       <button type="button" class="back" data-back>Back</button>
     </section>
 
@@ -445,6 +521,7 @@
         </div>
         <div class="button-stack">
           <button type="button" class="pill" data-go="screen-callback">REQUEST CALL</button>
+          <button type="button" class="skip" data-go="screen-feedback">FEEDBACK</button>
         </div>
       </div>
 
@@ -652,7 +729,7 @@
       <button type="button" class="back" data-back>Back</button>
     </section>
 
-    <!-- Request a call back -->
+    <!-- Request a call back. Only name and phone are required; the rest is optional. No policies here: nothing gets booked. -->
     <section id="screen-callback" class="screen" hidden>
       <h2 tabindex="-1">Request a call back</h2>
       <form id="callback-form" class="form">
@@ -664,14 +741,14 @@
 
         <fieldset>
           <legend>Best day and time to call you</legend>
-          <div class="chips" data-chips="days" data-name="cbDays" data-required></div>
-          <div class="chips" data-chips="times" data-name="cbTimes" data-required></div>
+          <div class="chips" data-chips="days" data-name="cbDays"></div>
+          <div class="chips" data-chips="times" data-name="cbTimes"></div>
         </fieldset>
 
         <fieldset>
           <legend>Call or text?</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="cbMethod" value="CALL" required><span>CALL</span></label>
+            <label class="chip"><input type="radio" name="cbMethod" value="CALL"><span>CALL</span></label>
             <label class="chip"><input type="radio" name="cbMethod" value="TEXT"><span>TEXT</span></label>
             <label class="chip"><input type="radio" name="cbMethod" value="EITHER"><span>EITHER</span></label>
           </div>

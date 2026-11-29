@@ -46,11 +46,24 @@
       <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
     </section>
 
-    <!-- SCREEN: Skin and Coat School (blog / education), for returning clients only (bottom tab "School").
-         Posts live in posts.js. Tap a title to open it. -->
+    <!-- SCREEN: Skin and Coat School (blog / education). Open to everyone; returning clients also
+         reach it from the bottom tab. Posts live in posts.js. Tap a title to open it. -->
     <section id="screen-feed" class="screen" hidden>
       <h2 tabindex="-1">Skin and Coat School</h2>
       <div id="feed-list" class="feed"></div>
+      <button type="button" class="back feed-back" data-back>Back</button>
+    </section>
+
+    <!-- Personal code entry: opens the client's own page (same as their texted link). -->
+    <section id="screen-code-login" class="screen" hidden>
+      <h2 tabindex="-1">Your personal code</h2>
+      <form id="code-login-form" class="form">
+        <label for="client-code">Personal code</label>
+        <input id="client-code" type="text" autocomplete="off" autocapitalize="characters" required>
+        <p class="hint">It's the last part of the link we texted you. You can paste the whole link here too.</p>
+        <button type="submit" class="pill">OPEN</button>
+      </form>
+      <button type="button" class="back" data-back>Back</button>
     </section>
 
     <!-- ============ NEW CLIENT QUESTIONS ============ -->
@@ -108,8 +121,11 @@
       <p id="vet-note-text" class="text-block" hidden>If your pet's rabies vaccine isn't up to date, we'll need a note from your vet confirming your pet shouldn't be vaccinated and is healthy and well enough to be safely groomed.</p>
       <form id="vet-form" class="form" data-next="screen-breed">
         <label for="vet-clinic" class="visually-hidden">WHICH VET CLINIC?</label>
-        <input id="vet-clinic" name="vetClinic" type="text" list="vet-list" autocomplete="off" required>
-        <datalist id="vet-list"></datalist>
+        <!-- Searchable menu: the list opens when tapped and narrows as they type (app.js "combo"). -->
+        <div class="combo">
+          <input id="vet-clinic" name="vetClinic" type="text" data-combo="vets" autocomplete="off" required>
+        </div>
+        <p class="hint">Not listed? Just type it in.</p>
         <button type="submit" class="pill">NEXT</button>
       </form>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
@@ -121,8 +137,10 @@
       <h2 tabindex="-1">BREED</h2>
       <form id="breed-form" class="form" data-next="screen-age">
         <label for="breed" class="visually-hidden">BREED</label>
-        <input id="breed" name="breed" type="text" list="breed-list" autocomplete="off" required>
-        <datalist id="breed-list"></datalist>
+        <div class="combo">
+          <input id="breed" name="breed" type="text" data-combo="breeds" autocomplete="off" required>
+        </div>
+        <p class="hint">Not listed? Just type it in.</p>
         <button type="submit" class="pill">NEXT</button>
       </form>
       <button type="button" class="skip" data-go="screen-callback">Skip and request a call back</button>
@@ -482,7 +500,32 @@
         <p id="intake-success" class="status" hidden>Thank you! We'll call/text you at our soonest convenience!</p>
         <p id="intake-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
       </form>
-      <button type="button" class="back" data-back>Back</button>
+
+      <!-- After SEND REQUEST works: the form closes and this shows instead. -->
+      <div id="intake-done" class="done-panel" hidden>
+        <p class="status">Thank you! We'll call/text you at our soonest convenience!</p>
+
+        <!-- Forgot something? Added to the same request in the Sheet. -->
+        <form id="intake-note-form" class="form">
+          <label for="intake-note">Forgot to mention something? Add a note to your request.</label>
+          <textarea id="intake-note" rows="3" maxlength="1000" required></textarea>
+          <button type="submit" class="pill">ADD NOTE</button>
+          <p id="note-sending" class="status" hidden>Sending…</p>
+          <p id="note-success" class="status" hidden>Thanks! Your note has been added to your request.</p>
+          <p id="note-failed" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
+        </form>
+
+        <div class="explore-box">
+          <p>While you wait, explore our tips on skin, coat and grooming!</p>
+          <button type="button" class="pill" data-go="screen-feed">READ OUR POSTS</button>
+        </div>
+        <div class="explore-box">
+          <p>Received your personal code? Enter it here to see your details!</p>
+          <button type="button" class="pill" data-go="screen-code-login">ENTER MY CODE</button>
+        </div>
+        <button type="button" class="skip" data-home>BACK TO HOME</button>
+      </div>
+      <button type="button" class="back" id="intake-back" data-back>Back</button>
     </section>
 
     <!-- ============ OTHER SCREENS ============ -->
@@ -550,6 +593,14 @@
           <p id="lost-success" class="status" hidden>Thank you! We'll call/text you at our soonest convenience!</p>
           <p id="lost-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
         </form>
+        <div class="explore-box" data-explore hidden>
+        <p>While you wait, explore our tips on skin, coat and grooming!</p>
+        <button type="button" class="pill" data-go="screen-feed">READ OUR POSTS</button>
+      </div>
+        <div class="explore-box">
+          <p>Received your personal code? Enter it here to see your details!</p>
+          <button type="button" class="pill" data-go="screen-code-login">ENTER MY CODE</button>
+        </div>
       </div>
 
       <button type="button" class="back" data-back>Back</button>
@@ -781,6 +832,10 @@
         <p id="callback-success" class="status" hidden>Thank you! We'll call/text you at our soonest convenience!</p>
         <p id="callback-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
       </form>
+      <div class="explore-box" data-explore hidden>
+        <p>While you wait, explore our tips on skin, coat and grooming!</p>
+        <button type="button" class="pill" data-go="screen-feed">READ OUR POSTS</button>
+      </div>
       <button type="button" class="back" data-back>Back</button>
     </section>
 

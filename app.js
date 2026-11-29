@@ -62,7 +62,7 @@ function goTo(id) {
 
 // Show one screen and hide the rest.
 function showScreen(id) {
-  if (id === "screen-breed") fillBreedList();
+  if (id === "screen-breed") document.getElementById("breed").dataset.combo = "breeds"; // cat or dog list chosen when opened
   if (id === "screen-estimate") showEstimate();
   if (id === "screen-pets") showPets();
   showPetTag(id);
@@ -71,7 +71,7 @@ function showScreen(id) {
   if (id === "screen-consent") fillSignName();
   if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
   const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed", "screen-work", "screen-alerts"];
-  if ((id === "screen-request" || id === "screen-feed" || id === "screen-work" || id === "screen-alerts") && !returning) id = "screen-returning"; // clients only
+  if ((id === "screen-request" || id === "screen-work" || id === "screen-alerts") && !returning) id = "screen-returning"; // clients only (posts are open to everyone)
   const isStaff = Boolean(returning && returning.staff);
   if (id === "screen-work" && !isStaff) id = "screen-returning";  // WORK is for Staff 1 / Staff 2 only
   if (id === "screen-request" && isStaff) id = "screen-work";     // staff don't use +
@@ -184,20 +184,56 @@ window.addEventListener("hashchange", function () {
 
 /* ---------------- Lists and tick-box choices ---------------- */
 
-// Puts a list of words into a <datalist> (the type-ahead suggestions).
-function fillDatalist(id, items) {
-  const list = document.getElementById(id);
-  list.innerHTML = "";
-  items.forEach(function (item) {
-    const option = document.createElement("option");
-    option.value = item;
-    list.appendChild(option);
-  });
+// ---------- Searchable menus (vet clinic, breed) ----------
+// Tapping the box opens the whole list; typing narrows it ("shih poo" finds "Shihpoo").
+// Clients can always type something that isn't listed.
+function comboItems(input) {
+  if (input.dataset.combo === "vets") return VET_CLINICS;
+  return answers.petType === "CAT" ? CAT_BREEDS : DOG_BREEDS;
 }
+function squash(text) { return String(text).toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
-// Breed suggestions match the pet type picked on screen 1.
-function fillBreedList() {
-  fillDatalist("breed-list", answers.petType === "CAT" ? CAT_BREEDS : DOG_BREEDS);
+function setUpCombos() {
+  document.querySelectorAll("[data-combo]").forEach(function (input) {
+    const box = input.closest(".combo");
+    const list = document.createElement("ul");
+    list.className = "combo-list";
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    box.appendChild(list);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-expanded", "false");
+
+    function render() {
+      const typed = squash(input.value);
+      const items = comboItems(input).filter(function (item) {
+        return !typed || squash(item).indexOf(typed) !== -1;
+      });
+      list.innerHTML = "";
+      items.forEach(function (item) {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.textContent = item;
+        // mousedown (not click) so it fires before the box loses focus
+        li.addEventListener("mousedown", function (e) {
+          e.preventDefault();
+          input.value = item;
+          close();
+        });
+        list.appendChild(li);
+      });
+      list.hidden = items.length === 0;
+      input.setAttribute("aria-expanded", list.hidden ? "false" : "true");
+    }
+    function close() {
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+    }
+    input.addEventListener("focus", render);
+    input.addEventListener("input", render);
+    input.addEventListener("blur", function () { setTimeout(close, 150); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  });
 }
 
 // Builds the day and time choices wherever the page has data-chips.
@@ -478,6 +514,7 @@ callbackForm.addEventListener("submit", async function (event) {
     form.reset();
     checkRequiredGroups(form);
     showStatus(statusIds, "callback-success");
+    showExplore(form);
   } else {
     showStatus(statusIds, "callback-error");
   }
@@ -605,7 +642,7 @@ intakeForm.addEventListener("submit", async function (event) {
   sendButton.disabled = true;
   showStatus(statusIds, "intake-sending");
 
-  const worked = await sendToSheet({
+  const result = await postToSheet({
     type: "intake",
     name: name,
     phone: value("d-phone"),
@@ -627,13 +664,68 @@ intakeForm.addEventListener("submit", async function (event) {
     website: value("in-website"), // spam trap
   });
 
-  if (worked) {
-    showStatus(statusIds, "intake-success");
-    sendButton.hidden = true; // already sent: stops a second copy
+  if (result.ok) {
+    // Close the form: show the thank-you, the note box and what to do next.
+    intakeNo = result.intakeNo || "";
+    intakeForm.hidden = true;
+    document.querySelectorAll("#screen-consent > h2, #screen-consent > .text-block, #intake-back")
+      .forEach(function (el) { el.hidden = true; });
+    document.getElementById("intake-done").hidden = false;
+    window.scrollTo(0, 0);
   } else {
     showStatus(statusIds, "intake-error");
     sendButton.disabled = false;
   }
+});
+
+let intakeNo = ""; // the request number the Sheet gave back, so a forgotten note joins the same request
+
+// "Forgot to mention something?": adds the note to the same request in the Sheet.
+document.getElementById("intake-note-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const box = document.getElementById("intake-note");
+  const button = form.querySelector('button[type="submit"]');
+  const ids = ["note-sending", "note-success", "note-failed"];
+  button.disabled = true;
+  showStatus(ids, "note-sending");
+  const result = await postToSheet({
+    type: "intake note",
+    intakeNo: intakeNo,
+    phone: document.getElementById("d-phone").value.trim(),
+    note: box.value,
+  });
+  if (result.ok) {
+    box.value = "";
+    showStatus(ids, "note-success");
+  } else {
+    showStatus(ids, "note-failed");
+  }
+  button.disabled = false;
+});
+
+// After a call back or lost-link request: offer the posts.
+function showExplore(form) {
+  const box = form.parentElement.querySelector("[data-explore]");
+  if (box) box.hidden = false;
+}
+
+// BACK TO HOME: straight to the welcome screen (no tapping back through every question).
+document.addEventListener("click", function (event) {
+  if (event.target.closest("[data-home]")) {
+    depth = 0;
+    location.hash = "screen-welcome";
+  }
+});
+
+// Personal code box: accepts the code, or the whole texted link pasted in.
+document.getElementById("code-login-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  let code = document.getElementById("client-code").value.trim();
+  const fromLink = code.match(/[?&]c=([A-Za-z0-9]+)/);
+  if (fromLink) code = fromLink[1];
+  code = code.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  location.href = location.pathname + "?c=" + encodeURIComponent(code);
 });
 
 /* ---------------- Returning clients ---------------- */
@@ -952,6 +1044,7 @@ document.getElementById("lost-form").addEventListener("submit", async function (
   if (worked) {
     form.reset();
     showStatus(statusIds, "lost-success");
+    showExplore(form);
   } else {
     showStatus(statusIds, "lost-error");
   }
@@ -1414,14 +1507,14 @@ function unlockSite() {
 
 /* ---------------- Start-up ---------------- */
 
-fillDatalist("vet-list", VET_CLINICS);
+setUpCombos();
 buildFeed();
 buildChips();
 document.querySelectorAll("form").forEach(checkRequiredGroups);
 
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
-const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work", "screen-alerts", "screen-staff-login"];
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work", "screen-alerts", "screen-staff-login", "screen-feed", "screen-code-login"];
 if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");

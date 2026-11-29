@@ -1835,3 +1835,65 @@ body:not([data-track]) [data-track] {
   color: var(--white);
   border-color: var(--black);
 }
+
+/* ---------- Searchable menus (vet clinic, breed) ---------- */
+.combo {
+  position: relative;
+  width: 100%;
+}
+.combo input {
+  width: 100%;
+}
+.combo-list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+.combo-list li {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+.combo-list li:hover {
+  background: var(--grey);
+  color: var(--red);
+}
+
+/* ---------- After a request is sent ---------- */
+.done-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 480px;
+}
+.explore-box {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border: 2px solid var(--black);
+  border-radius: 18px;
+  text-align: center;
+}
+.explore-box p {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+/* Posts: the Back button is only for visitors (returning clients have the bottom tabs) */
+body.has-tabs .feed-back {
+  display: none;
+}

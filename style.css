@@ -1760,3 +1760,78 @@ body:not([data-track]) [data-track] {
   text-align: center;
   font-style: italic;
 }
+
+/* ---------- Staff: month calendar (WORK) ---------- */
+.month-cal {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 2px solid var(--black);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--black);
+  background: var(--white);
+}
+.month-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.month-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+}
+.month-dow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  padding-bottom: 0.2rem;
+}
+.month-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.month-day:disabled {
+  color: #bbb;
+  border-color: transparent;
+  cursor: default;
+}
+.month-day.has-appts {
+  border-color: var(--red);
+  font-weight: 700;
+}
+.month-day small {
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+}
+.month-day.is-today {
+  outline: 2px solid var(--black);
+  outline-offset: 1px;
+}
+.month-day.is-chosen {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}

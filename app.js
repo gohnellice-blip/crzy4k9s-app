@@ -21,7 +21,7 @@ const STAFF_LOGIN = new URLSearchParams(location.search).get("staff") === "1";
 let returning = null;
 let cancelling = null;
 let refreshHomeLater = false; // after a request is sent, Home reloads to show it
-let selectedPet = 0;           // which pet's portfolio is showing
+let selectedPet = -1;          // which pet is showing (-1 = ALL PETS)
 let openedWork = false;        // Staff 1 / Staff 2: WORK page shown once on opening
 
 // Answers live here until the page is closed or refreshed.
@@ -78,6 +78,10 @@ function showScreen(id) {
   if (id === "screen-alerts" && !(isStaff && returning.staff.alerts)) id = isStaff ? "screen-work" : "screen-returning"; // Staff 2 only
   if (id === "screen-work") showWork();
   if (id === "screen-alerts") showAlerts();
+  if (id === "screen-staff-login" && !returning && rememberedStaff() && !STAFF_LOGIN) {
+    location.href = location.pathname + "?c=" + encodeURIComponent(rememberedStaff()) + "&staff=1";
+    return;
+  }
   if (id === "screen-staff-login") {
     let failed = false;
     try { failed = sessionStorage.getItem("crzy4k9s-staff-error") === "1"; sessionStorage.removeItem("crzy4k9s-staff-error"); } catch (e) { /* fine */ }
@@ -678,6 +682,7 @@ async function loadReturning() {
   showReturningPart("ret-loading");
   const result = await getFromSheet({ code: LINK_CODE });
   if (STAFF_LOGIN && !(result.ok && result.staff)) {
+    forgetStaff();
     // Typed into the Staff code box, but it isn't a staff code.
     try { sessionStorage.setItem("crzy4k9s-staff-error", "1"); } catch (e) { /* fine */ }
     location.replace(location.pathname + "#screen-staff-login");
@@ -687,6 +692,7 @@ async function loadReturning() {
     returning = result;
     showAppointments();
     showReturningPart("ret-found");
+    if (result.staff) rememberStaff(LINK_CODE);
     if (result.staff && !openedWork) {
       // Staff 1 / Staff 2 open on their WORK page the first time.
       openedWork = true;
@@ -713,7 +719,7 @@ function showAppointments() {
   // If the report says which pet each appointment is for, show only this pet's
   // (plus any without a pet). Otherwise everyone's appointments show together.
   const pets = returning.pets || [];
-  const current = pets[selectedPet];
+  const current = selectedPet >= 0 ? pets[selectedPet] : null; // null = all pets
   const visible = returning.appointments.filter(function (appt) {
     const names = (appt.pets && appt.pets.length ? appt.pets : (appt.pet ? [appt.pet] : []))
       .map(function (n) { return n.toLowerCase(); });
@@ -813,14 +819,26 @@ function showAppointments() {
 // Pet portfolio: buttons to switch pets (2 or more), and the chosen pet's card.
 function showPetPortfolio() {
   const pets = returning.pets || [];
-  if (selectedPet >= pets.length) selectedPet = 0;
+  if (selectedPet >= pets.length) selectedPet = -1;
+  if (pets.length === 1) selectedPet = 0; // one pet: always show their card
   const card = document.getElementById("pet-card");
   const switcher = document.getElementById("pet-switch");
-  card.hidden = pets.length === 0;
   switcher.hidden = pets.length < 2;
+  card.hidden = pets.length === 0 || selectedPet < 0;
   if (!pets.length) return;
 
   switcher.innerHTML = "";
+  // ALL PETS first: every appointment for every pet, in date order.
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "pet-chip";
+  all.textContent = "ALL PETS";
+  all.setAttribute("aria-pressed", selectedPet < 0 ? "true" : "false");
+  all.addEventListener("click", function () {
+    selectedPet = -1;
+    showAppointments();
+  });
+  switcher.appendChild(all);
   pets.forEach(function (pet, i) {
     const b = document.createElement("button");
     b.type = "button";
@@ -834,6 +852,7 @@ function showPetPortfolio() {
     switcher.appendChild(b);
   });
 
+  if (selectedPet < 0) return;
   const pet = pets[selectedPet];
   document.getElementById("pet-name").textContent = pet.name;
   const tags = document.getElementById("pet-tags");
@@ -952,7 +971,7 @@ function prepareRequest() {
     checkRequiredGroups(form);
   }
   const pet = document.getElementById("req-pet");
-  const chosen = (returning.pets || [])[selectedPet];
+  const chosen = selectedPet >= 0 ? (returning.pets || [])[selectedPet] : null;
   if (!pet.value) pet.value = chosen ? chosen.name : (returning.pet || "");
 }
 
@@ -1009,6 +1028,8 @@ function showWork() {
   showNotes();
   if (!workDay || workDay < work.date) workDay = work.date;
   if (workDay > work.last) workDay = work.last;
+  calMonth = workDay.slice(0, 7);
+  showMonth();
   const isToday = workDay === work.date;
   const day = (work.days && work.days[workDay]) || { schedule: [], snapshot: [] };
 
@@ -1051,6 +1072,75 @@ function showWork() {
   });
   document.getElementById("snap-none").hidden = day.snapshot.length > 0;
 }
+
+/* ---------------- Staff: month calendar ---------------- */
+
+let calMonth = ""; // "2026-12" = the month showing
+
+// Draws the month: a number on days with appointments, today and the chosen day marked.
+// Tapping a day shows that day's schedule underneath.
+function showMonth() {
+  const work = returning && returning.staff && returning.staff.work;
+  if (!work) return;
+  if (!calMonth) calMonth = workDay.slice(0, 7);
+  const y = Number(calMonth.slice(0, 4));
+  const m = Number(calMonth.slice(5, 7));
+  const first = new Date(y, m - 1, 1);
+  document.getElementById("month-title").textContent =
+    first.toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+  document.getElementById("month-prev").disabled = calMonth <= work.date.slice(0, 7);
+  document.getElementById("month-next").disabled = calMonth >= work.last.slice(0, 7);
+
+  const grid = document.getElementById("month-grid");
+  grid.innerHTML = "";
+  ["S", "M", "T", "W", "T", "F", "S"].forEach(function (d) {
+    const h = document.createElement("span");
+    h.className = "month-dow";
+    h.textContent = d;
+    grid.appendChild(h);
+  });
+  for (let i = 0; i < first.getDay(); i++) grid.appendChild(document.createElement("span"));
+  const daysInMonth = new Date(y, m, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = calMonth + "-" + String(d).padStart(2, "0");
+    const day = work.days && work.days[date];
+    const count = day ? day.schedule.length : 0;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "month-day" + (count ? " has-appts" : "") + (date === work.date ? " is-today" : "") +
+      (date === workDay ? " is-chosen" : "");
+    b.disabled = date < work.date || date > work.last;
+    const num = document.createElement("span");
+    num.textContent = d;
+    b.appendChild(num);
+    if (count) {
+      const dot = document.createElement("small");
+      dot.textContent = count;
+      b.appendChild(dot);
+      b.setAttribute("aria-label", d + ": " + count + " appointment" + (count === 1 ? "" : "s"));
+    }
+    b.addEventListener("click", function () {
+      workDay = date;
+      showWork();
+      document.querySelector(".day-nav").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    grid.appendChild(b);
+  }
+}
+
+function moveMonth(n) {
+  const y = Number(calMonth.slice(0, 4));
+  const m = Number(calMonth.slice(5, 7)) - 1 + n;
+  const d = new Date(y, m, 1);
+  calMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  showMonth();
+}
+document.getElementById("staff-signout").addEventListener("click", function () {
+  forgetStaff();
+  location.href = location.pathname;
+});
+document.getElementById("month-prev").addEventListener("click", function () { moveMonth(-1); });
+document.getElementById("month-next").addEventListener("click", function () { moveMonth(1); });
 
 document.getElementById("day-prev").addEventListener("click", function () { workDay = shiftDate(workDay, -1); showWork(); });
 document.getElementById("day-next").addEventListener("click", function () { workDay = shiftDate(workDay, 1); showWork(); });
@@ -1196,11 +1286,28 @@ async function postToSheet(data) {
 /* ---------------- Staff code box ---------------- */
 
 // Opens the staff member's page the same way a personal link does.
+// Accepts the code on its own, or the whole personal link pasted in.
 document.getElementById("staff-login-form").addEventListener("submit", function (event) {
   event.preventDefault();
-  const code = document.getElementById("staff-code").value.trim().toUpperCase();
+  let code = document.getElementById("staff-code").value.trim();
+  const fromLink = code.match(/[?&]c=([A-Za-z0-9]+)/);
+  if (fromLink) code = fromLink[1];
+  code = code.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
   location.href = location.pathname + "?c=" + encodeURIComponent(code) + "&staff=1";
 });
+
+// Staff stay signed in on their own phone: the code is remembered on this device,
+// so tapping "Staff" (or opening the site from the home-screen icon) goes straight to WORK.
+const STAFF_KEY = "crzy4k9s-staff-code";
+function rememberStaff(code) {
+  try { localStorage.setItem(STAFF_KEY, code); } catch (e) { /* private browsing: fine */ }
+}
+function rememberedStaff() {
+  try { return localStorage.getItem(STAFF_KEY) || ""; } catch (e) { return ""; }
+}
+function forgetStaff() {
+  try { localStorage.removeItem(STAFF_KEY); } catch (e) { /* fine */ }
+}
 
 /* ---------------- Feed (blog / education) ---------------- */
 

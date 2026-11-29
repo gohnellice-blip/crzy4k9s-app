@@ -1270,3 +1270,16 @@ h2 {
 .post-list li {
   margin-bottom: 0.35rem;
 }
+
+/* Welcome screen line under WELCOME */
+.welcome-tagline {
+  margin: -0.5rem 0 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Feedback screen intro */
+.feedback-intro {
+  text-align: center;
+}

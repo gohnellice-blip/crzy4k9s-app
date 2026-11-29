@@ -39,14 +39,16 @@
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
       <h1 class="welcome-title" tabindex="-1">WELCOME</h1>
+      <p class="welcome-tagline">It shouldn't be crzy hard to get ahold of us...We're working on it!</p>
+      <!-- Shauntra and Ellice in front of the salon -->
+      <img src="images/crzyselfie.webp" alt="Shauntra and Ellice in front of Crzy4k9s &amp; Cats 2 salon in the Grist Mill Plaza" class="welcome-photo" width="1240" height="619">
       <div class="button-stack">
         <button type="button" class="pill" data-go="screen-pet-type">NEW CLIENT</button>
         <button type="button" class="pill" data-go="screen-returning">EXISTING/RETURNING CLIENT</button>
       </div>
       <!-- Same white style as "Skip and request a call back" -->
       <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
-      <!-- Shauntra and Ellice in front of the salon -->
-      <img src="images/crzyselfie.webp" alt="Shauntra and Ellice in front of Crzy4k9s &amp; Cats 2 salon in the Grist Mill Plaza" class="welcome-photo" width="1240" height="619">
+      <button type="button" class="skip" data-go="screen-feedback">FEEDBACK</button>
     </section>
 
     <!-- SCREEN: Skin and Coat School (blog / education), for returning clients only (bottom tab "School").
@@ -583,6 +585,35 @@
           <button type="button" id="checklist-clear" class="skip">Clear all ticks</button>
         </div>
       </div>
+      <button type="button" class="back" data-back>Back</button>
+    </section>
+
+    <!-- Feedback (from the welcome screen). Goes to the Requests tab as type "feedback" and pings the phone.
+         Name and phone are optional here. -->
+    <section id="screen-feedback" class="screen" hidden>
+      <h2 tabindex="-1">Feedback</h2>
+      <p class="text-block feedback-intro">Let us know how we can improve or if something doesn't work!</p>
+      <form id="feedback-form" class="form">
+        <label for="fb-message" class="visually-hidden">Feedback</label>
+        <textarea id="fb-message" name="message" rows="5" required></textarea>
+
+        <label for="fb-name">Name (optional)</label>
+        <input id="fb-name" name="name" type="text" autocomplete="name">
+
+        <label for="fb-phone">Phone number (optional)</label>
+        <input id="fb-phone" name="phone" type="tel" autocomplete="tel">
+
+        <!-- Spam trap: hidden from people, only bots fill it in -->
+        <div class="trap" aria-hidden="true">
+          <label for="fb-website">Website</label>
+          <input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="pill">SEND FEEDBACK</button>
+        <p id="feedback-sending" class="status" hidden>Sending…</p>
+        <p id="feedback-success" class="status" hidden>Thank you for your feedback!</p>
+        <p id="feedback-error" class="status" hidden>Sorry, that didn't send. Please try again, or call us at (905)-960-2142.</p>
+      </form>
       <button type="button" class="back" data-back>Back</button>
     </section>
 

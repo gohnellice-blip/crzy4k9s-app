@@ -360,6 +360,35 @@ function join(list) {
   return list.length ? list.join(", ") : "-";
 }
 
+// Feedback form (from the welcome screen). Name and phone are optional; the sheet
+// needs something in both, so blanks are sent as "Not given".
+const feedbackForm = document.getElementById("feedback-form");
+feedbackForm.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const sendButton = form.querySelector('button[type="submit"]');
+  const statusIds = ["feedback-sending", "feedback-success", "feedback-error"];
+
+  sendButton.disabled = true; // stops double-taps sending twice
+  showStatus(statusIds, "feedback-sending");
+
+  const worked = await sendToSheet({
+    type: "feedback",
+    name: document.getElementById("fb-name").value.trim() || "Not given",
+    phone: document.getElementById("fb-phone").value.trim() || "Not given",
+    notes: document.getElementById("fb-message").value,
+    website: document.getElementById("fb-website").value, // spam trap
+  });
+
+  if (worked) {
+    form.reset();
+    showStatus(statusIds, "feedback-success");
+  } else {
+    showStatus(statusIds, "feedback-error");
+  }
+  sendButton.disabled = false;
+});
+
 // Request call form (from the welcome screen).
 const callbackForm = document.getElementById("callback-form");
 callbackForm.addEventListener("submit", async function (event) {
@@ -1107,7 +1136,7 @@ document.querySelectorAll("form").forEach(checkRequiredGroups);
 
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
-const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-returning", "screen-staff"];
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-staff"];
 if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");

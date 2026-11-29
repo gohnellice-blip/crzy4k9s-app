@@ -38,14 +38,18 @@
 
     <!-- SCREEN: Welcome (landing page) -->
     <section id="screen-welcome" class="screen">
-      <h1 class="welcome-title" tabindex="-1">WELCOME</h1>
+      <h1 class="welcome-title" tabindex="-1">WELCOME<span class="welcome-sub">to the Crzy family!</span></h1>
       <p class="welcome-tagline">We're always working to improve your experience with us!</p>
-      <p class="text-block welcome-explain">New here? Tap NEW CLIENT to answer a few quick questions about your pet, see a price estimate and request an appointment or a call back. Already a client? Your personal link lets you see upcoming appointments, request appointments and send cancel requests, no password needed.</p>
       <!-- Shauntra and Ellice in front of the salon -->
       <img src="images/crzyselfie.webp" alt="Shauntra and Ellice in front of Crzy4k9s &amp; Cats 2 salon in the Grist Mill Plaza" class="welcome-photo" width="1240" height="619">
-      <div class="button-stack">
+      <!-- Two boxes: the button with what it's for underneath -->
+      <div class="welcome-box">
         <button type="button" class="pill" data-go="screen-pet-type">NEW CLIENT</button>
+        <p>New here? Answer a few quick questions about your pet, see a price estimate and request an appointment or a call back.</p>
+      </div>
+      <div class="welcome-box">
         <button type="button" class="pill" data-go="screen-returning">EXISTING/RETURNING CLIENT</button>
+        <p>Already a client? Your personal link lets you see upcoming appointments, request appointments and send cancel requests, no password needed.</p>
       </div>
       <!-- Same white style as "Skip and request a call back" -->
       <button type="button" class="skip" data-go="screen-callback">REQUEST CALL</button>
@@ -574,11 +578,41 @@
         <p id="snap-none" class="hint" hidden>No one else is booked today.</p>
       </div>
 
-      <div id="work-requests" class="work-requests" hidden>
-        <h3 class="section-title">Requests</h3>
-        <ul id="req-list" class="work-list"></ul>
-        <p id="req-none" class="hint" hidden>No open requests.</p>
+    </section>
+
+    <!-- STAFF 2 only: NOTIFICATIONS. Most urgent first. DONE ticks the request's Done box,
+         or stamps today in the task's "Last done" (Tasks tab). Filled in by app.js. -->
+    <section id="screen-alerts" class="screen" hidden>
+      <h2 tabindex="-1">Notifications</h2>
+      <p id="alerts-error" class="status" hidden>Sorry, that didn't save. Please try again.</p>
+      <div class="alert-group urgent">
+        <h3 class="section-title">Do now</h3>
+        <ul id="alerts-urgent" class="alert-list"></ul>
       </div>
+      <div class="alert-group due">
+        <h3 class="section-title">Due today</h3>
+        <ul id="alerts-due" class="alert-list"></ul>
+      </div>
+      <div class="alert-group requests">
+        <h3 class="section-title">Requests to answer</h3>
+        <ul id="alerts-requests" class="alert-list"></ul>
+      </div>
+      <div class="alert-group upcoming">
+        <h3 class="section-title">Coming up</h3>
+        <ul id="alerts-upcoming" class="alert-list"></ul>
+      </div>
+    </section>
+
+    <!-- Staff code: from the small "Staff" link in the footer. Opens Staff 1 / Staff 2. -->
+    <section id="screen-staff-login" class="screen" hidden>
+      <h2 tabindex="-1">Staff</h2>
+      <form id="staff-login-form" class="form">
+        <label for="staff-code">Staff code</label>
+        <input id="staff-code" type="password" autocomplete="off" autocapitalize="characters" required>
+        <button type="submit" class="pill">ENTER</button>
+        <p id="staff-code-error" class="status" hidden>That code isn't a staff code. Please try again.</p>
+      </form>
+      <button type="button" class="back" data-back>Back</button>
     </section>
 
     <!-- Feedback (from the welcome screen). Goes to the Requests tab as type "feedback" and pings the phone.
@@ -657,17 +691,20 @@
   <!-- Returning clients: app-style buttons along the bottom (Home, +, Learn) -->
   <nav id="tabbar" class="tabbar" hidden>
     <!-- Clients see Home, + and Skin Care School. Staff 1 / Staff 2 see WORK, PERSONAL and Skin Care School. -->
-    <button type="button" class="tab tab-staff" data-tab="screen-work">WORK</button>
-    <button type="button" class="tab tab-staff" data-tab="screen-returning">PERSONAL</button>
-    <button type="button" class="tab tab-client" data-tab="screen-returning">Home</button>
+    <!-- Symbols instead of words. aria-label = the name read out by screen readers. -->
+    <button type="button" class="tab tab-staff" data-tab="screen-work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true" class="tab-icon"><circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8 20 18M8.2 16 20 6"/></svg></button>
+    <button type="button" class="tab tab-staff tab-alerts" data-tab="screen-alerts" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true" class="tab-icon"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span id="alert-count" class="tab-badge" hidden></span></button>
+    <button type="button" class="tab tab-staff" data-tab="screen-returning" aria-label="Personal"><svg viewBox="0 0 24 24" aria-hidden="true" class="tab-icon"><ellipse cx="7.5" cy="8.5" rx="1.6" ry="2.2"/><ellipse cx="12" cy="6.5" rx="1.6" ry="2.2"/><ellipse cx="16.5" cy="8.5" rx="1.6" ry="2.2"/><ellipse cx="4.8" cy="13" rx="1.4" ry="1.9"/><ellipse cx="19.2" cy="13" rx="1.4" ry="1.9"/><path d="M12 12c-3 0-5.5 3.4-5.5 5.3 0 1.7 1.6 2 3 1.6 1-.3 1.6-.4 2.5-.4s1.5.1 2.5.4c1.4.4 3 .1 3-1.6C17.5 15.4 15 12 12 12z"/></svg></button>
+    <button type="button" class="tab tab-client" data-tab="screen-returning" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="tab-icon"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></button>
     <button type="button" class="tab tab-plus tab-client" data-tab="screen-request" aria-label="Request an appointment">+</button>
-    <button type="button" class="tab tab-school" data-tab="screen-feed"><span>Skin Care</span><span>School</span></button>
+    <button type="button" class="tab" data-tab="screen-feed" aria-label="Skin Care School"><svg viewBox="0 0 24 24" aria-hidden="true" class="tab-icon"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></button>
   </nav>
 
   <!-- Company information, shown on every screen -->
   <footer class="site-footer" id="site-footer" hidden>
     <p>45 Grist Mill Rd, East Gwillimbury, ON Unit #11</p>
     <p><a href="tel:+19059602142">(905)-960-2142</a></p>
+    <p><button type="button" class="staff-link" data-go="screen-staff-login">Staff</button></p>
   </footer>
 
   <!-- lists.js and posts.js must load before app.js -->

@@ -1390,3 +1390,147 @@ body.is-staff .tab-client {
   background: var(--grey);
   font-size: 0.92rem;
 }
+
+/* ---------- Bottom buttons: symbols ---------- */
+.tab {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tab-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab.active {
+  text-decoration: none;
+}
+
+.tab.active .tab-icon {
+  stroke-width: 2.4;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0.1rem;
+  width: 1.4rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--red);
+}
+
+/* Bell only for Staff 2 */
+body:not(.has-alerts) .tab-alerts {
+  display: none;
+}
+
+.tab-badge {
+  position: absolute;
+  top: 0.15rem;
+  left: 52%;
+  min-width: 1.2rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+}
+
+/* ---------- Staff 2: NOTIFICATIONS ---------- */
+.alert-group {
+  width: 100%;
+  max-width: 480px;
+}
+
+.alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding: 0.7rem 0.8rem 0.7rem 1rem;
+  border: 2px solid var(--black);
+  border-left-width: 8px;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.urgent .alert-item { border-left-color: var(--red); }
+.due .alert-item { border-left-color: #f08c00; }
+.requests .alert-item { border-left-color: #2f9e44; }
+.upcoming .alert-item { border-left-color: #adb5bd; }
+
+.alert-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.alert-text small {
+  color: #555555;
+}
+
+.alert-empty {
+  padding: 0.3rem 0.2rem 0.8rem;
+  color: #555555;
+}
+
+.done-button {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  box-shadow: 0 2px 0 var(--black);
+  background: var(--white);
+  color: var(--black);
+  font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.done-button:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- Welcome page ---------- */
+.welcome-sub {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--black);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.welcome-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem 1rem 0.4rem;
+  border: 2px solid var(--black);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 var(--black);
+  background: var(--white);
+  text-align: center;
+}
+
+.welcome-box p {
+  margin: 0.8rem 0.25rem 0.6rem;
+  line-height: 1.45;
+  font-size: 0.98rem;
+}

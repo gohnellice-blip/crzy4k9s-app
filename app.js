@@ -14,6 +14,8 @@ const PHONE_MESSAGE = "Please enter a valid 10-digit phone number.";
 
 // A returning client's personal link ends in ?c=THEIRCODE.
 const LINK_CODE = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+// Came from the Staff code box (not a client link): must turn out to be Staff 1 or Staff 2.
+const STAFF_LOGIN = new URLSearchParams(location.search).get("staff") === "1";
 
 // Returning client: their appointments (loaded once) and the one they want to cancel.
 let returning = null;
@@ -57,12 +59,19 @@ function showScreen(id) {
   if (id === "screen-breed") fillBreedList();
   if (id === "screen-estimate") showEstimate();
   if (id === "screen-cancel" && !cancelling) id = "screen-returning"; // nothing picked to cancel
-  const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed", "screen-work"];
-  if ((id === "screen-request" || id === "screen-feed" || id === "screen-work") && !returning) id = "screen-returning"; // clients only
+  const APP_SCREENS = ["screen-returning", "screen-request", "screen-feed", "screen-work", "screen-alerts"];
+  if ((id === "screen-request" || id === "screen-feed" || id === "screen-work" || id === "screen-alerts") && !returning) id = "screen-returning"; // clients only
   const isStaff = Boolean(returning && returning.staff);
   if (id === "screen-work" && !isStaff) id = "screen-returning";  // WORK is for Staff 1 / Staff 2 only
   if (id === "screen-request" && isStaff) id = "screen-work";     // staff don't use +
+  if (id === "screen-alerts" && !(isStaff && returning.staff.alerts)) id = isStaff ? "screen-work" : "screen-returning"; // Staff 2 only
   if (id === "screen-work") showWork();
+  if (id === "screen-alerts") showAlerts();
+  if (id === "screen-staff-login") {
+    let failed = false;
+    try { failed = sessionStorage.getItem("crzy4k9s-staff-error") === "1"; sessionStorage.removeItem("crzy4k9s-staff-error"); } catch (e) { /* fine */ }
+    document.getElementById("staff-code-error").hidden = !failed;
+  }
   if (id === "screen-request") prepareRequest();
   if (id === "screen-returning") loadReturning();
   if (id === "screen-cancel") showCancel();
@@ -85,6 +94,8 @@ function showScreen(id) {
   document.getElementById("tabbar").hidden = !showTabs;
   document.body.classList.toggle("has-tabs", showTabs);
   document.body.classList.toggle("is-staff", isStaff); // swaps Home and + for WORK and PERSONAL
+  document.body.classList.toggle("has-alerts", Boolean(isStaff && returning.staff.alerts)); // Staff 2: bell button
+  updateAlertCount();
   document.querySelectorAll(".tab").forEach(function (tab) {
     tab.classList.toggle("active", tab.dataset.tab === id);
   });
@@ -546,6 +557,12 @@ async function loadReturning() {
 
   showReturningPart("ret-loading");
   const result = await getFromSheet({ code: LINK_CODE });
+  if (STAFF_LOGIN && !(result.ok && result.staff)) {
+    // Typed into the Staff code box, but it isn't a staff code.
+    try { sessionStorage.setItem("crzy4k9s-staff-error", "1"); } catch (e) { /* fine */ }
+    location.replace(location.pathname + "#screen-staff-login");
+    return;
+  }
   if (result.ok) {
     returning = result;
     showAppointments();
@@ -891,31 +908,103 @@ function showWork() {
     snap.appendChild(li);
   });
   document.getElementById("snap-none").hidden = work.snapshot.length > 0;
+}
 
-  const box = document.getElementById("work-requests");
-  box.hidden = !work.requests;
-  if (work.requests) {
-    const reqs = document.getElementById("req-list");
-    reqs.innerHTML = "";
-    work.requests.forEach(function (r) {
+/* ---------------- Staff 2: NOTIFICATIONS page ---------------- */
+
+const ALERT_GROUPS = [
+  ["urgent", "Nothing urgent. 🎉"],
+  ["due", "All caught up!"],
+  ["requests", "No open requests."],
+  ["upcoming", "Nothing in the next 7 days."],
+];
+
+// The red number on the bell: Do now + Due today.
+function updateAlertCount() {
+  const badge = document.getElementById("alert-count");
+  const alerts = returning && returning.staff && returning.staff.alerts;
+  const count = alerts ? alerts.urgent.length + alerts.due.length : 0;
+  badge.textContent = count > 99 ? "99+" : String(count);
+  badge.hidden = count === 0;
+}
+
+function showAlerts() {
+  const alerts = returning && returning.staff && returning.staff.alerts;
+  if (!alerts) return;
+  ALERT_GROUPS.forEach(function (group) {
+    const list = document.getElementById("alerts-" + group[0]);
+    list.innerHTML = "";
+    const items = alerts[group[0]] || [];
+    if (!items.length) {
+      const empty = document.createElement("li");
+      empty.className = "alert-empty";
+      empty.textContent = group[1];
+      list.appendChild(empty);
+    }
+    items.forEach(function (item) {
       const li = document.createElement("li");
-      li.className = "work-item";
-      const type = document.createElement("span");
-      type.className = "work-time req-type";
-      type.textContent = r.type;
-      const what = document.createElement("span");
-      what.className = "work-what";
-      const name = document.createElement("b");
-      name.textContent = [r.name, r.pet].filter(Boolean).join(" · ");
-      const when = document.createElement("small");
-      when.textContent = r.when + (r.status ? " · " + r.status : "");
-      what.append(name, when);
-      li.append(type, what);
-      reqs.appendChild(li);
+      li.className = "alert-item";
+      const text = document.createElement("span");
+      text.className = "alert-text";
+      const title = document.createElement("b");
+      title.textContent = item.title;
+      const detail = document.createElement("small");
+      detail.textContent = item.detail;
+      text.append(title, detail);
+      li.appendChild(text);
+      if (item.done) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "done-button";
+        button.textContent = "DONE";
+        button.addEventListener("click", function () { markDone(item.done, button); });
+        li.appendChild(button);
+      }
+      list.appendChild(li);
     });
-    document.getElementById("req-none").hidden = work.requests.length > 0;
+  });
+  updateAlertCount();
+}
+
+// DONE: tells the sheet, then shows the fresh list it sends back.
+async function markDone(done, button) {
+  button.disabled = true;
+  button.textContent = "…";
+  document.getElementById("alerts-error").hidden = true;
+  const result = await postToSheet({ type: "staff done", code: LINK_CODE, kind: done.kind, row: done.row, key: done.key });
+  if (result.alerts) {
+    returning.staff.alerts = result.alerts; // also refreshes if the sheet changed meanwhile
+    showAlerts();
+  }
+  if (!result.ok) {
+    document.getElementById("alerts-error").hidden = false;
+    button.disabled = false;
+    button.textContent = "DONE";
   }
 }
+
+// Like sendToSheet, but gives back the sheet's whole answer.
+async function postToSheet(data) {
+  try {
+    const response = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data),
+    });
+    return await response.json();
+  } catch (error) {
+    return { ok: false };
+  }
+}
+
+/* ---------------- Staff code box ---------------- */
+
+// Opens the staff member's page the same way a personal link does.
+document.getElementById("staff-login-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const code = document.getElementById("staff-code").value.trim().toUpperCase();
+  location.href = location.pathname + "?c=" + encodeURIComponent(code) + "&staff=1";
+});
 
 /* ---------------- Feed (blog / education) ---------------- */
 
@@ -1067,7 +1156,7 @@ document.querySelectorAll("form").forEach(checkRequiredGroups);
 
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
-const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work"];
+const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work", "screen-alerts", "screen-staff-login"];
 if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");

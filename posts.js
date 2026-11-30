@@ -797,7 +797,7 @@ const POSTS = [
       },
       {
         "list": [
-          "Professional nail trims: Ellice offers cat nail trims (ask us about pricing).",
+          "Professional nail trims: Ellice offers cat nail trims. Our monthly nail trim program is $25 plus tax. A single nail trim, or your first visit, is $44 plus tax. Curbside service is available on request.",
           "Scratching posts, or anything that gets them using their claws, helps keep a healthy length."
         ],
         "only": [

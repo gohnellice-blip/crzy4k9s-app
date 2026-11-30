@@ -1456,31 +1456,72 @@ function forgetClient() {
 /* ---------------- Feed (blog / education) ---------------- */
 
 // Builds the feed from posts.js, newest first. Each post opens when tapped.
+// Which side of Skin and Coat School is showing: "all", "dog" or "cat".
+let feedKind = "all";
+
+// One post's words for one side: {pet} -> dog / cat / pet, [[dog|cat|all]] -> that side's words.
+function forSide(text, kind) {
+  const word = { dog: ["dog", "dogs"], cat: ["cat", "cats"], all: ["pet", "pets"] }[kind];
+  const cap = function (w) { return w.charAt(0).toUpperCase() + w.slice(1); };
+  return String(text)
+    .replace(/\[\[([^\]]*?)\]\]/g, function (m, inner) {
+      const parts = inner.split("|");
+      return parts[kind === "dog" ? 0 : kind === "cat" ? 1 : 2] || parts[parts.length - 1];
+    })
+    .replace(/\{pet\}/g, word[0]).replace(/\{pets\}/g, word[1])
+    .replace(/\{Pet\}/g, cap(word[0])).replace(/\{Pets\}/g, cap(word[1]));
+}
+function postIsFor(post, kind) {
+  if (kind === "all") return true;
+  return post.tags.indexOf(kind === "dog" ? "Dog Grooming" : "Cat Grooming") !== -1;
+}
+function blockShows(block, kind) {
+  return !block.only || block.only.indexOf(kind) !== -1;
+}
+// The banner photo for this side, or null for the paw banner.
+function bannerFor(post, kind) {
+  if (kind === "cat" && post.imageCat) return post.imageCat;
+  if (kind === "dog" && post.imageDog) return post.imageDog;
+  if (!post.image) return null;
+  const photoKind = post.imageKind || (postIsFor(post, "dog") ? "dog" : "cat");
+  if (kind !== "all" && photoKind !== "any" && photoKind !== kind) return null;
+  return { src: post.image, alt: post.imageAlt, position: post.imagePosition, full: post.imageFull, tall: post.imageTall };
+}
+
 function buildFeed() {
   const feed = document.getElementById("feed-list");
+  const kind = feedKind;
+  feed.innerHTML = "";
   POSTS.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
+    .filter(function (post) { return postIsFor(post, kind); })
     .forEach(function (post) {
+      const say = function (text) { return forSide(text, kind); };
+      const blocks = post.body.filter(function (b) { return blockShows(b, kind) && !b.placeholder; });
+      const shownTags = post.tags.filter(function (t) {
+        return !(kind === "dog" && t === "Cat Grooming") && !(kind === "cat" && t === "Dog Grooming");
+      });
       const item = document.createElement("details");
       item.className = "post";
-      item.dataset.title = post.title;
+      item.dataset.title = post.title; // the post's own name, for links between posts
       item.dataset.order = feed.children.length; // newest-first position, for when the search is cleared
       item.dataset.dog = post.tags.indexOf("Dog Grooming") !== -1 ? "1" : "";
       item.dataset.cat = post.tags.indexOf("Cat Grooming") !== -1 ? "1" : "";
-      item.dataset.head = searchWords(post.title + " " + (post.keywords || "")).join(" ");
-      item.dataset.text = searchWords(post.title + " " + post.tags.join(" ") + " " + (post.keywords || "") + " " +
-        post.body.map(function (b) { return b.p || b.h || (b.list || []).join(" ") || ""; }).join(" ")).join(" ");
+      item.dataset.head = searchWords(say(post.title) + " " + (post.keywords || "")).join(" ");
+      item.dataset.text = searchWords(say(post.title) + " " + shownTags.join(" ") + " " + (post.keywords || "") + " " +
+        blocks.map(function (b) { return say(b.p || b.h || (b.list || []).join(" ") || ""); }).join(" ")).join(" ");
       const summary = document.createElement("summary");
 
       // Photo if there is one; otherwise the spotted banner with the paw.
+      const photo = bannerFor(post, kind);
       const banner = document.createElement("div");
-      banner.className = "post-banner" + (post.image ? " has-photo" : "") + (post.imageFull ? " full" : "") +
-        (post.imageTall ? " tall" : "");
-      if (post.image) {
+      banner.className = "post-banner" + (photo ? " has-photo" : "") + (photo && photo.full ? " full" : "") +
+        (photo && photo.tall ? " tall" : "");
+      if (photo) {
         const img = document.createElement("img");
-        img.src = post.image;
-        img.alt = post.imageAlt || "";
-        // imagePosition: which part of the photo shows in the strip, e.g. "center 75%" = lower part
-        if (post.imagePosition) img.style.objectPosition = post.imagePosition;
+        img.src = photo.src;
+        img.alt = photo.alt || "";
+        // position: which part of the photo shows in the strip, e.g. "center 75%" = lower part
+        if (photo.position) img.style.objectPosition = photo.position;
         banner.appendChild(img);
       } else {
         const paw = document.createElement("img");
@@ -1494,15 +1535,15 @@ function buildFeed() {
       meta.className = "post-meta";
       const title = document.createElement("span");
       title.className = "post-title";
-      title.textContent = post.title;
+      title.textContent = say(post.title);
       const date = document.createElement("span");
       date.className = "post-date";
       date.textContent = niceDate(post.date);
       meta.append(title, date);
-      if (post.tags && post.tags.length) {
+      if (shownTags.length) {
         const tags = document.createElement("span");
         tags.className = "post-tags";
-        post.tags.forEach(function (t) {
+        shownTags.forEach(function (t) {
           const tag = document.createElement("span");
           tag.className = "tag";
           tag.textContent = t;
@@ -1515,7 +1556,7 @@ function buildFeed() {
 
       const body = document.createElement("div");
       body.className = "post-body";
-      post.body.forEach(function (block, n) {
+      blocks.forEach(function (block, n) {
         // A photo inside the post: { img: "images/...", alt: "..." }
         if (block.img) {
           const fig = document.createElement("img");
@@ -1532,7 +1573,7 @@ function buildFeed() {
           ul.className = "post-list";
           block.list.forEach(function (line) {
             const li = document.createElement("li");
-            li.textContent = line;
+            li.textContent = say(line);
             ul.appendChild(li);
           });
           body.appendChild(ul);
@@ -1540,20 +1581,25 @@ function buildFeed() {
         }
         const el = document.createElement(block.h ? "h3" : "p");
         if (n === 0 && block.p) el.className = "post-lead";
-        const text = block.h || block.p;
-        const at = block.linkText ? text.lastIndexOf(block.linkText) : -1;
+        const text = say(block.h || block.p);
+        const linkText = block.linkText ? say(block.linkText) : "";
+        const at = linkText ? text.lastIndexOf(linkText) : -1;
         if (at === -1) {
           el.textContent = text;
         } else {
           const link = document.createElement("a");
-          link.textContent = block.linkText;
+          link.textContent = linkText;
           if (block.linkPost) {
             // A link to another post: opens that post and scrolls to it.
             link.href = "#screen-feed";
             link.addEventListener("click", function (event) {
               event.preventDefault();
-              const target = Array.prototype.find.call(document.querySelectorAll("#feed-list .post"),
-                function (d) { return d.dataset.title === block.linkPost; });
+              const find = function () {
+                return Array.prototype.find.call(document.querySelectorAll("#feed-list .post"),
+                  function (d) { return d.dataset.title === block.linkPost; });
+              };
+              let target = find();
+              if (target && target.hidden) { document.getElementById("feed-search").value = ""; filterFeed(); }
               if (!target) return;
               target.open = true;
               target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1563,7 +1609,7 @@ function buildFeed() {
             link.target = "_blank";
             link.rel = "noopener";
           }
-          el.append(text.slice(0, at), link, text.slice(at + block.linkText.length));
+          el.append(text.slice(0, at), link, text.slice(at + linkText.length));
         }
         body.appendChild(el);
       });
@@ -1670,7 +1716,11 @@ function filterFeed() {
 }
 document.getElementById("feed-search").addEventListener("input", filterFeed);
 document.querySelectorAll('input[name="feed-kind"]').forEach(function (r) {
-  r.addEventListener("change", filterFeed);
+  r.addEventListener("change", function () {
+    feedKind = r.value; // DOGS / CATS: rebuild every post in that side's words and photos
+    buildFeed();
+    filterFeed();
+  });
 });
 
 /* ---------------- Opening the site ---------------- */

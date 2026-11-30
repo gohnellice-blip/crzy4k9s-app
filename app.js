@@ -1333,6 +1333,7 @@ const ALERT_GROUPS = [
   ["due", "All caught up!"],
   ["requests", "No open requests."],
   ["upcoming", "Nothing in the next 7 days."],
+  ["later", "No other tasks."],
 ];
 
 // The red number on the bell: Do now + Due today.

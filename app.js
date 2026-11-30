@@ -814,7 +814,8 @@ async function loadReturning() {
     returning = result;
     showAppointments();
     showReturningPart("ret-found");
-    if (result.staff) rememberStaff(LINK_CODE);
+    if (result.staff) rememberStaff(LINK_CODE); else rememberClient(LINK_CODE);
+    document.getElementById("client-signout").hidden = !!result.staff; // staff sign out from WORK
     if (result.staff && !openedWork) {
       // Staff 1 / Staff 2 open on their WORK page the first time.
       openedWork = true;
@@ -825,6 +826,7 @@ async function loadReturning() {
     }
     showScreen(currentScreenId()); // now that we know who it is, show the bottom buttons
   } else if (result.error === "notfound") {
+    forgetClient();
     showReturningPart("ret-lost");
   } else {
     showReturningPart("ret-error");
@@ -1260,6 +1262,11 @@ function moveMonth(n) {
 }
 document.getElementById("staff-signout").addEventListener("click", function () {
   forgetStaff();
+  forgetClient();
+  location.href = location.pathname;
+});
+document.getElementById("client-signout").addEventListener("click", function () {
+  forgetClient();
   location.href = location.pathname;
 });
 document.getElementById("month-prev").addEventListener("click", function () { moveMonth(-1); });
@@ -1432,6 +1439,19 @@ function forgetStaff() {
   try { localStorage.removeItem(STAFF_KEY); } catch (e) { /* fine */ }
 }
 
+// Returning clients are remembered on their own device too, so opening the site
+// (or the home-screen icon) goes straight to their Home page without the code.
+const CLIENT_KEY = "crzy4k9s-client-code";
+function rememberClient(code) {
+  try { localStorage.setItem(CLIENT_KEY, code); } catch (e) { /* private browsing: fine */ }
+}
+function rememberedClient() {
+  try { return localStorage.getItem(CLIENT_KEY) || ""; } catch (e) { return ""; }
+}
+function forgetClient() {
+  try { localStorage.removeItem(CLIENT_KEY); } catch (e) { /* fine */ }
+}
+
 /* ---------------- Feed (blog / education) ---------------- */
 
 // Builds the feed from posts.js, newest first. Each post opens when tapped.
@@ -1441,6 +1461,7 @@ function buildFeed() {
     .forEach(function (post) {
       const item = document.createElement("details");
       item.className = "post";
+      item.dataset.title = post.title;
       const summary = document.createElement("summary");
 
       // Photo if there is one; otherwise the spotted banner with the paw.
@@ -1518,10 +1539,23 @@ function buildFeed() {
           el.textContent = text;
         } else {
           const link = document.createElement("a");
-          link.href = block.linkUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
           link.textContent = block.linkText;
+          if (block.linkPost) {
+            // A link to another post: opens that post and scrolls to it.
+            link.href = "#screen-feed";
+            link.addEventListener("click", function (event) {
+              event.preventDefault();
+              const target = Array.prototype.find.call(document.querySelectorAll("#feed-list .post"),
+                function (d) { return d.dataset.title === block.linkPost; });
+              if (!target) return;
+              target.open = true;
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          } else {
+            link.href = block.linkUrl;
+            link.target = "_blank";
+            link.rel = "noopener";
+          }
           el.append(text.slice(0, at), link, text.slice(at + block.linkText.length));
         }
         body.appendChild(el);
@@ -1548,7 +1582,11 @@ document.querySelectorAll("form").forEach(checkRequiredGroups);
 // Answers are lost on refresh, so a refresh in the middle of the
 // questions starts again at the welcome screen.
 const START_SCREENS = ["screen-welcome", "screen-pet-type", "screen-callback", "screen-feedback", "screen-returning", "screen-work", "screen-alerts", "screen-staff-login", "screen-feed", "screen-code-login"];
-if (LINK_CODE && !location.hash) {
+if (!LINK_CODE && !location.hash && (rememberedStaff() || rememberedClient())) {
+  // Opened plainly (or from the home-screen icon) on a device that remembers them.
+  location.replace(location.pathname + "?c=" + encodeURIComponent(rememberedStaff() || rememberedClient()) +
+    (rememberedStaff() ? "&staff=1" : "") + "#screen-returning");
+} else if (LINK_CODE && !location.hash) {
   // Opened from a personal link: go straight to their appointments.
   location.replace("#screen-returning");
 } else if (START_SCREENS.indexOf(currentScreenId()) === -1) {

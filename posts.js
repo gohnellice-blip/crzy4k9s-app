@@ -8,6 +8,7 @@
 // In the body:
 //   { h: "..." }                      a small heading
 //   { p: "..." }                      a paragraph (can have one link: linkText + linkUrl)
+//                                     or a link to another post: linkText + linkPost: "That post's exact title"
 //   { list: ["...", "..."] }          a bullet list
 //   { img: "images/...", alt: "..." } a photo inside the post
 
@@ -26,9 +27,9 @@ const POSTS = [
       { p: "Scruffy was a senior lady with a dad who loved her VERY much. He was doing everything right. She was at Holland Landing Animal Hospital (where Shauntra and I worked at the time) routinely, getting care. And still, her ears were badly infected, she was practically hairless, and the poor girl was miserable. She chewed at herself so much that I used hemostats to pull out the hair that got wrapped around her bottom teeth." },
       { p: "Shauntra has always pushed us to keep learning and to look for answers before problems start. She sent us off to the Atlanta Pet Fair (now GROOM'D), and that's where I met Dr. Cliff Faver and was introduced to Iv San Bernard. That seminar changed my career. About seven years later, I feel I truly understand how skin and coat work." },
       { p: "Helping Scruffy wasn't quick. The learning curve was steep: so many products, each for something specific, hours of lectures, workbooks and practicals. I doubted myself constantly. Was I wasting my time? Would she ever get better? Was I putting her through more than I was helping?" },
-      { p: "The ozone bath bubbles like a jacuzzi. People love that, right? Dogs? Not so much at first! The first few months were pretty rough (I've since learned much gentler ways to introduce it). Slowly, Scruffy settled in, and she almost seemed to enjoy it. But months later, still no real progress... Turns out I hadn't been using the ozone function at all. It was just a bubble bath! No wonder I wasn't seeing progress!" },
+      { p: "The ozone bath bubbles like a jacuzzi. People love that, right? Dogs? Not so much at first! It took Scruffy some time to get used to it (I've since learned much gentler ways to introduce it). Slowly, she settled in, and she almost seemed to enjoy it. But months later, still no real progress... Turns out I hadn't been using the ozone function at all. It was just a bubble bath! No wonder I wasn't seeing progress!" },
       { p: "All in all, it took the better part of a year. But with Iv San Bernard's teachings, products and the hydro-ozone machine, Scruffy's hair grew back. Completely." },
-      { p: "What gets me most when I look at her before-and-after photo is her posture. Before, she's hunched over, curled into herself, head hanging low. After, her back is straight, she's standing tall, head high. She looks like a proud dog." },
+      { p: "What still impresses me most when I look at her before-and-after photo is her posture. Before, she's hunched over, curled into herself, head hanging low. After, her back is straight, she's standing tall, head high. She looks proud and comfortable." },
       { p: "Skin problems like Scruffy's don't happen overnight. It takes TIME for skin issues to become that severe. If we can spot the tiny things before they become BIG things, they're MUCH easier to manage." },
       { p: "That's why we focus on prevention now. Avoiding what Scruffy went through is often as simple as skipping very short haircuts, using the right products for your pet, and keeping up with regular baths and brushing." },
     ],
@@ -36,14 +37,14 @@ const POSTS = [
 
   // NEW ─────────────────────────────────────────
   {
-    title: "How it all started: Shauntra's cat side",
+    title: "How we became \"& Cats 2\"",
     date: "2026-11-28",
     tags: ["Cat Grooming", "Holistic Pet Grooming"],
     body: [
       { p: "Almost 20 years ago, Shauntra wasn't looking to groom cats at all." },
       { p: "She was working at Holland Landing Animal Hospital, and the demand for a cat groomer was so great that they were desperate for one. Shauntra even said to the owner at the time, Dr. Watson, \"If you need someone who grooms cats, maybe I'm not the best fit...\"" },
       { p: "Her mentor at the time, a wonderful local groomer and a good friend to this day, just wasn't as comfortable with cats. Her words of caution stuck with Shauntra: cats' thin skin, their stress, their unpredictable reactions, their matting. It all sounded pretty scary!" },
-      { p: "Shauntra and I both remember that first cat groom like it was yesterday. She was TERRIFIED. I had experience handling cats from my work with Dr. Teasedale, the former vet and owner of Goldenvale Vet, and in their kennels. So I held the cat and helped Shauntra stay calm while she did the haircut." },
+      { p: "Shauntra and I both remember that first cat groom like it was yesterday. She was TERRIFIED. I had experience handling cats from my work with Dr. Teasdale, the former vet and owner of Goldenvale Vet, and in their kennels. So I snuggled our very first kitty client close, kept them calm and feeling safe, and helped Shauntra stay calm too while she did the haircut." },
       { p: "Looking back today, the practices we used then are even scarier. Today, we would never! But it's true: you don't know what you don't know, and we were doing the best we could with the information we had." },
       { p: "Fast forward almost 20 years, and Shauntra says cat grooming is her happy place. Her cat grooming skills are truly UNREAL. She's not fearful, and she's never forceful. She really is the cat whisperer." },
       { p: "Even combing: I comb a cat and get nothing out. Shauntra combs the same cat and gets a whole other cat! That technique has been honed over many years, and it shows in every cat she sees." },
@@ -66,8 +67,8 @@ const POSTS = [
       { p: "That's why we focus on prevention. With the right products and techniques, we now rarely see painful, chronic skin problems. And when we do, we know how to help, alongside your vet." },
 
       { h: "Care that goes straight to the skin" },
-      { p: "Healthy skin is cared for from the outside in. When there's no underlying medical condition (like thyroid disease, Cushing's or Addison's), caring for the skin directly, with the right products and techniques, is the most effective approach we've seen. And even when a medical condition is behind it, treating that condition isn't the same as caring for the skin itself." },
-      { p: "Everything we do at the grooming table touches the skin directly: every product, every bath, every haircut, for better or for worse. That's exactly why we take it so seriously. For any medical concern, always work with your vet." },
+      { p: "In a healthy pet, skin and hair are constantly renewing. When nothing is wrong on the inside, the body and the skin heal remarkably well, as long as they're given the right conditions. Our job is to give them those conditions." },
+      { p: "Every bath, every product, every brush and every trim reaches your pet's skin, for better or for worse. That's exactly why we take it so seriously. For any medical concern, always work with your vet." },
 
       { h: "Our products" },
       { p: "We use a lot of Iv San Bernard, along with other products we've chosen for specific coats and needs. Here's what we look for:" },
@@ -81,7 +82,7 @@ const POSTS = [
       { p: "Iv San Bernard USA is owned by Dr. Cliff Faver, a veterinarian who has spent decades focused on pet skin and coat. In his experience, caring for the skin directly with the right products often resolved stubborn, chronic skin issues more effectively than the medicated approaches he was taught, without relying on antibiotics, steroids or medicated shampoos. We've seen the same in our salon, and many veterinarians have also brought his teachings into their own practices." },
 
       { h: "Did you know?" },
-      { p: "In Canada, pet shampoos are generally treated as everyday consumer products, not medicines. They're expected to be safe, but no one checks whether the promises on the label actually work, unless the product claims to treat a medical condition. That's why we're picky about what we use, and why we trust brands that back their products with real education and results." },
+      { p: "In Canada, pet shampoos are generally sold as everyday consumer products, not medicines. Of course, they're not meant to be medicines! But it does mean the claims on the label don't have to be tested, and the ingredients don't have to be effective, or even well suited to your pet's skin. That's why we're picky about what we use, and why we trust brands that back their products with real education and results." },
     ],
   },
 
@@ -123,6 +124,7 @@ const POSTS = [
         "Telling you anything we noticed along the way",
       ] },
       { p: "All the bells and whistles, every visit." },
+      { p: "What we don't do: anal gland expression (that's a job for your vet) or teeth brushing. Wondering about teeth? Read our post on cosmetic teeth cleaning.", linkText: "our post on cosmetic teeth cleaning", linkPost: "Cosmetic teeth cleaning for pets: is it safe?" },
       { img: "images/dognails.webp", alt: "Four close-ups of neatly trimmed dog nails" },
     ],
   },
@@ -180,25 +182,39 @@ const POSTS = [
     image: "images/tripleoilakaliquidgold.webp",
     imageAlt: "A small spray bottle of triple oil with a Crzy4k9s & Cats 2 label",
     body: [
-      { p: "Triple oil is a combination of equal parts" },
-      { list: ["Gingko biloba oil", "Ozonized olive oil", "Oligo elements (trace minerals)"] },
-      { h: "Properties" },
-      { p: "Triple oil mimics sebum, the oil produced in the skin and is;" },
-      { list: ["PH balanced", "anti-inflammatory", "anti-fungal", "anti-microbial", "fast absorbing", "deeply penetrating", "lick safe"] },
-      { h: "Restores Balance" },
-      { p: "Regular application of triple oil helps to restore balance in the skin by reducing inflammation and soothing skin, balancing PH, and balancing fungus and bacteria" },
-      { p: "Fungus and bacteria are always in competition, when one is wiped out the other will thrive!" },
-      { h: "PH Balance" },
-      { p: "We talk often of PH balance, but why is it important? Bacteria and fungus are only able to thrive under certain conditions, Maintaining healthy PH balances helps avoid imbalances from happening in the first place" },
-      { h: "IT'S SAFE!" },
-      { p: "We have yet to see or hear of a negative reaction to triple oil." },
-      { p: "It is safe if licked in small amounts, made with simple ingredients and is incredibly effective." },
-      { p: "Iv San Bernard describes its products as Safe Pet Cosmetic certified." },
-      { h: "THIS STUFF WORKS!" },
-      { p: "We are continually blown away by the results of triple oil." },
-      { p: "When used regularly this mixture is capable of restoring severely, chronically imbalanced skin with no known side effects or risks." },
-      { h: "Triple Oil" },
-      { list: ["Single application $10", "1oz Take home $29.99"] },
+      { p: "Triple oil is one of our favourite tools for small skin imbalances. We don't call it liquid gold for nothing!" },
+      { h: "What's in it" },
+      { p: "Equal parts of three Iv San Bernard ingredients:" },
+      { list: [
+        "Ozonized olive oil: nourishing, with antibacterial and antifungal properties",
+        "Ginkgo biloba oil: anti-inflammatory, and helps regulate the skin's oil (sebum) production",
+        "Oligo elements: trace minerals and vitamins the skin needs to regenerate itself",
+      ] },
+      { h: "What it does" },
+      { p: "Triple oil mimics sebum, the skin's natural oil. It's pH balanced, anti-inflammatory, anti-fungal, anti-microbial, fast absorbing and deeply penetrating." },
+      { p: "Used regularly, it helps restore the skin's balance by calming inflammation, balancing pH, and keeping yeast and bacteria in check. Yeast and bacteria are always competing: wipe one out, and the other takes over. That's why we aim for balance, not wiping anything out." },
+      { h: "Where to use it" },
+      { list: [
+        "Red spots and rashes",
+        "Clipper irritation",
+        "Inflamed areas",
+        "Red, irritated ears and facial folds (to clean them)",
+      ] },
+      { h: "How to use it" },
+      { list: [
+        "Shake well before using.",
+        "Apply by the drop, or with a cotton ball, right onto the area.",
+        "Use it regularly for the best results.",
+        "For external use only.",
+      ] },
+      { h: "Is it safe?" },
+      { p: "It's made with simple ingredients and is safe if licked in small amounts. We have yet to see or hear of a negative reaction. Iv San Bernard describes its products as Safe Pet Cosmetic certified." },
+      { p: "We're continually blown away by the results. In our experience, used regularly, it can help restore even severely, chronically imbalanced skin." },
+      { h: "Pricing" },
+      { list: [
+        "Single application $10",
+        "1oz Take home $29.99",
+      ] },
     ],
   },
 
@@ -212,15 +228,36 @@ const POSTS = [
     imagePosition: "center 40%",
     imageAlt: "A grey dog wearing a pink shower cap in the tub",
     body: [
-      { p: "Hydration spray is a great way to keep their skin hydrated, balanced and cared for, without the commitment of a full bath." },
-      { p: "Custom-made for your pet. We blend conditioners, oils and moisturizers, choosing from ingredients like natural silicone, silk protein, argan oil, vitamin F and anti-itch lotion, to keep skin and coat hydrated between grooms." },
+      { p: "Hydration spray is a great way to keep skin hydrated, balanced and cared for, without the commitment of a full bath. It's made with safe, simple ingredients, and it's highly effective at encouraging skin to heal and hair to regrow by giving them the ideal conditions." },
+      { p: "Custom-made for your pet. We blend conditioners, oils and moisturizers, choosing from ingredients like natural silicone, silk protein, argan oil, vitamin F and anti-itch lotion." },
+      { h: "The skin is a wall" },
+      { p: "Healthy skin does a great job of keeping what's out OUT, and what's in IN. But when the bricks (skin cells) start to crack, it gets sore, raw and inflamed. Think of our hands when we were all washing and sanitizing like crazy during COVID! Those cracks give irritants, bacteria and fungus VIP access to set up shop on the skin." },
+      { p: "Healthy skin and hair depend on three things: pH balance, hydration, and a balanced microbiome (the bacteria and yeast that naturally live on the skin)." },
+      { h: "The solution to pollution is dilution" },
+      { p: "That's one of the Iv San Bernard mantras we follow and share. Hydration spray dilutes any overgrowth or irritation on the skin, drowns it out, and replaces it with things the skin likes: clean, pH-balanced hydration, often with anti-itch, deep conditioning and anti-inflammatory ingredients to encourage healing and comfort." },
+      { h: "What we can't keep DRY, we keep GREASY" },
+      { p: "Some spots are always getting wet: neck folds from drinking water, paws and bellies from wet grass, and more. We can't dry them all day, every day, but skin that stays wet breeds bacteria, and sooner or later, infection is likely." },
+      { p: "Hydration spray builds a protective barrier that keeps irritants from interacting directly with the skin. It acts as a sebum replacement and a sebum encourager. The goal is to help your pet maintain their own natural balance and defence system." },
+      { p: "When the skin needs a deeper clean, that's where our hydro-ozone bath comes in." },
+      { h: "How to use it" },
+      { list: [
+        "Spray onto affected areas.",
+        "Apply liberally.",
+        "Use daily, up to 4 times a day. You can't overdo it!",
+        "It works as a detangler, too.",
+      ] },
+      { h: "Benefits" },
       { list: [
         "Helps keep skin comfortable and hydrated",
         "Reduces knots and tangles",
         "Helps control dander and dandruff",
         "pH balanced",
       ] },
-      { list: ["Starting at $19.99", "Discounted refills when you bring back your bottle"] },
+      { h: "Pricing" },
+      { list: [
+        "Starting at $19.99",
+        "Discounted refills when you bring back your bottle",
+      ] },
     ],
   },
 
@@ -231,7 +268,7 @@ const POSTS = [
     tags: ["Dog Grooming", "Informative"],
     body: [
       { p: "Ever wonder if dogs get hair in their eyes during grooming? Of course they do! Any time we trim around the eyes and face, some hair is almost definitely going to get in at some point." },
-      { p: "We have two Boston Terrier puppies now, and a Boston we had in the past had a lot of eye issues over the years. That's what led me to add eye lubricant to my grooming routine, and WHAT A GAME CHANGER! I couldn't believe how much hair I'd been leaving behind in dogs' eyes, and sending them home like that." },
+      { p: "We have two Boston Terrier puppies now, and our Boston Terrier Orka had a lot of eye issues over the years. That's what led me to add eye lubricant to my grooming routine, and WHAT A GAME CHANGER! I couldn't believe how much hair I'd been leaving behind in dogs' eyes, and sending them home like that." },
       { p: "It's one more way I can support the pets I see and make sure they're as comfortable as possible." },
       { p: "Breeds with bigger, more prominent eyes are often more prone to eye issues and can benefit from a little extra attention. So, not to brag, but we have two different kinds of eye lube, and we can double up for extra hydration and protection." },
       { p: "Eye lube is for comfort and protection during grooming. If you notice redness, squinting, cloudiness or discharge, please check with your vet." },
@@ -244,8 +281,8 @@ const POSTS = [
     date: "2026-11-28",
     tags: ["Dog Grooming", "Holistic Pet Grooming", "Informative"],
     body: [
-      { p: "I don't often do much before the bath, like combing or pre-clipping. Perle is an exception. She has a hand-strippable coat, which means new hair can only grow once the old hair is pulled out from the root." },
-      { p: "If I bathed her first and then pulled all that hair out, it would pull oil (sebum) out with it, and she wouldn't be clean. Not just her hair: her skin wouldn't be clean either, which raises her risk of skin imbalances over time." },
+      { p: "We usually bathe first, before combing or clipping. The bath and dry make the rest of the groom so much easier: clean hair is easier to work with and comb through, and the dryer straightens the hair and separates everything, opening up the coat so our tools can get in easily." },
+      { p: "Hand-strippable coats, like Perle's, are the exception. New hair can only grow once the old hair is pulled out from the root. If I bathed her first and then pulled all that hair out, it would pull oil (sebum) out with it, and she wouldn't be clean. Not just her hair: her skin wouldn't be clean either, which raises her risk of skin imbalances over time." },
       { p: "Now, I know she doesn't look like what most people picture when they hear \"hand stripping\": a harsh, rough, wiry coat. That's exactly why knowing your hair and skin science is so important!" },
       { p: "I can't pull the hair out from the root on a Poodle (not without causing great pain, which, obviously, no!). Their hair doesn't work that way, and they need a different grooming plan." },
       { p: "Hair function, structure and growth cycles are different from breed to breed, within breeds, and especially in mixed breeds. Perle is a Shih-poo. Neither the Poodle nor the Shih Tzu is a hand-strippable breed... yet here she is! Genetics are weird, and that's not my wheelhouse." },
@@ -272,13 +309,13 @@ const POSTS = [
       { p: "Often the imbalance is secondary to something else. For example, if a dog is allergic to grass and is in it every day, the skin becomes irritated and inflamed, and that makes it easier for yeast or bacteria to overgrow." },
       { h: "What keeps skin balanced" },
       { list: [
-        "Hydration: the main key, really. Hydrated skin is less prone to imbalance and injury, and healthy pH and oil production both rely on it.",
+        "Hydration: the main key, really. It lets skin cells move more easily, which helps the skin heal. We used to think drying out a cut was best, but now we know keeping it clean and moist (with something like Vaseline) heals it better. Same principle! Hydrated skin is less prone to imbalance and injury, and healthy pH and oil production both rely on it.",
         "Sebum: the skin's natural, greasy, waxy oil. It helps hold moisture in and acts like a slippery shield, making it harder for irritants (like that grass) to reach the skin.",
         "pH balance: how acidic or alkaline the skin is affects what can grow and thrive there. Balanced skin isn't an ideal home for overgrowth.",
         "No build-up: dryness, flakes and build-up lead to more imbalance the longer they're left.",
       ] },
       { h: "What we do" },
-      { p: "The build-up typically comes off in the bath with a good scrub, which brings the skin back to \"ground zero.\" Then the goal is to keep it there: keep the build-up OFF, keep the inflammation DOWN, keep the skin HAPPY. In our experience, settling it fully takes at least two skin cycles, about 6 weeks." },
+      { p: "The build-up typically comes off in the bath with a good wash, which brings the skin back to \"ground zero.\" Then the goal is to keep it there: keep the build-up OFF, keep the inflammation DOWN, keep the skin HAPPY. In our experience, settling it fully takes at least two skin cycles, about 6 weeks." },
       { p: "Yeast and bacteria work around the clock. Unless the skin gets care often enough to stay balanced, it can fall behind quickly. For smaller imbalances like this, our triple oil is a favourite." },
       { p: "Short-haired breeds are often more prone to skin imbalances, since they rely on extra oil, instead of a dense coat, for protection." },
       { p: "Excessive licking and chewing can also be caused by pain or other medical conditions. Always check with your vet if you're concerned." },
@@ -326,7 +363,7 @@ const POSTS = [
     body: [
       { p: "As a groomer, I follow a few rules: do no harm, humanity over vanity, prevention over correction, and the inside of the body is NOT my territory. That's why there are a few very common practices we won't do." },
       { h: "1. Shave down anything without absolute need" },
-      { p: "Severe matting or a medical need are the only times we'll do a short shave-down. Hair protects the skin and plays a crucial role in temperature regulation, hot OR cold." },
+      { p: "Severe matting or a medical need are the only times we'll do a short shave-down. Hair is protection. It shields the skin and plays a crucial role in temperature regulation: hot or cold, inside or out." },
       { h: "2. Premix products or use a bathing system" },
       { p: "Mixing products ahead of time and bathing systems are SUPER convenient, but it comes at a cost. Shampoo is made to be mixed with water right before it's used. Once it's diluted, its preservatives are diluted too, and the longer it sits, the more chance bacteria and fungus have to grow in it. A 2022 veterinary dermatology study found that diluted grooming products were contaminated with bacteria far more often than undiluted ones." },
       { p: "Bathing systems have tubes and nozzles that are near impossible to properly clean and disinfect, so whatever grows inside gets applied right to your pet. We mix a fresh batch for every pet, every bath." },
@@ -344,9 +381,8 @@ const POSTS = [
     body: [
       { p: "Have you heard the term \"cat highway\" before? It's another path your cat can travel, up off the floor." },
       { p: "Cat highways are often recommended for enrichment, for cats who live with other pets (especially if they don't exactly get along), and for building confidence, coordination and muscle!" },
-      { p: "So why do we have one? It's important to us that pets feel at home here. Your pets, our pets, same thing! It's quite a new addition to our cat room, and it's been so much fun introducing the cats to it and seeing their reactions." },
-      { p: "Some, like Miss Sinai, jumped right up there and made herself comfortable. \"You can go now,\" I swear I heard her say..." },
-      { p: "And others just aren't interested at all. They say some cats like to be up high, like tree climbers, and others prefer to lie low, like burrow dwellers. Maybe that's why!" },
+      { p: "So why do we have one? It's important to us that pets feel at home here. Your pets, our pets, same thing! It's been so much fun introducing the cats in our cat room to it and seeing their reactions." },
+      { p: "Some jump right up there and make themselves comfortable. Others just aren't interested at all. They say some cats like to be up high, like tree climbers, and others prefer to lie low, like burrow dwellers. Maybe that's why!" },
       { p: "Either way, it's been extremely cool to have more space for our cats to show off their personalities and preferences while they're here." },
     ],
   },
@@ -373,7 +409,7 @@ const POSTS = [
     date: "2026-11-28",
     tags: ["Dog Grooming", "Holistic Pet Grooming", "Informative"],
     body: [
-      { p: "Hydro-ozone therapy is like a specialized jacuzzi. A machine bubbles ozone into the water your pet sits in. (This is a bath on the outside of the body, not ozone given by needle or IV.)" },
+      { p: "Hydro-ozone therapy is like a specialized jacuzzi. A machine bubbles ozone into the water your pet sits in." },
       { h: "What it does" },
       { p: "Ozone is a strong oxidizer. When it comes into contact with bacteria, fungus and odour, it breaks them down, then turns back into oxygen. Research on ozonated water and ozone-bubble baths in dogs is still growing, but it's promising: studies have found ozonated water works as well as common antiseptics at reducing bacteria on dogs' skin, and that ozone-bubble bathing helped dogs with greasy, flaky skin (seborrhea)." },
       { h: "What we see" },
@@ -394,8 +430,8 @@ const POSTS = [
       { p: "Groomers and haircuts are basically synonymous... but if you already know us, you know I have opinions about that!" },
       { p: "Hair is your pet's ARMOUR. It protects them from ticks, injury, sun and weather, helps regulate their temperature, and keeps the skin balanced. So why remove it?" },
       { h: "Most hair stops growing on its own" },
-      { p: "More than 80% of pets have what's called a PREDETERMINED length of hair. It's genetically set to grow to a certain length, and then it STOPS. It won't get any longer, but it will get denser. Check the AKC or CKC breed standards for which breeds are actually supposed to get haircuts, and you'll find the list is SLIM." },
-      { p: "Pets that do need haircuts have an UNDETERMINED length of hair. It grows, and grows, and grows. That's a small group. Doodles, for example, really don't need haircuts. Ever." },
+      { p: "More than 80% of pets have what's called a PREDETERMINED length of hair. It's genetically set to grow to a certain length, and then it STOPS. It won't get any longer, but it will get denser." },
+      { p: "Pets that do need haircuts have an UNDETERMINED length of hair. It grows, and grows, and grows. That's a small group." },
       { h: "Why I dislike removing hair without cause" },
       { list: [
         "It's often unnecessary. Most pets need grooming, but they don't need or benefit from having their hair cut.",
@@ -416,11 +452,15 @@ const POSTS = [
     tags: ["Dog Grooming", "Cat Grooming", "Informative"],
     body: [
       { p: "MOST PEOPLE THINK the hair gets a little too long, starts to tangle, wraps around itself, and EVENTUALLY mats. And sometimes that's true." },
-      { p: "But MORE OFTEN, there's a lot more hair growing in than is being taken out or shed. It gets backed up, kind of like a traffic jam, and quickly gets compressed with nowhere to go, while even more hair is on its way in. That's why matting so often happens at the skin, not at the ends." },
+      { p: "But MORE OFTEN, there's a lot more hair growing in than is being shed or brushed out. It gets backed up, kind of like a traffic jam, and quickly gets compressed with less and less room to move, while even more hair is on its way in. That's why matting so often happens at the skin, not at the ends." },
       { p: "So it's not a length issue. It's a DENSITY issue. If your pet is matting in less than 3 to 4 months, it's probably not about length." },
       { h: "So how does a haircut \"prevent\" matting?" },
       { p: "It prevents shedding. It stops the skin and hair from working normally for a while. It takes time to recover from the big chop and start growing new hair again, and when it does... BAM, matted again, and usually tightly! A vicious circle." },
       { p: "Damaged hair is messy too. Like a Swiffer duster, it picks up everything, holds onto moisture, and mats very quickly." },
+      { p: "It's also why I don't like trimming coats that shed. Trimming doesn't stop new hair from coming in. The shed hair has even less room to move, so it mats even closer to the skin." },
+      { h: "Tangled undercoat vs. dreadlocks" },
+      { p: "What most people (and many groomers) call matting is usually tangled undercoat. It behaves like matting, in the sense that the comb hits it and stops dead. But this hair WANTS to shed. With the right hydration, products and technique, it comes apart without pulling or force." },
+      { p: "A true dreadlock is different. Its centre isn't undercoat like these tangles. It's solid, like an actual dreadlock, and it just about can't be combed out. Even severe undercoat matting is still different from a dreadlock." },
       { h: "What about keeping cool?" },
       { p: "Shaving your pet won't keep them cool. A pet who's packed with undercoat or matted is more likely to overheat, yes. But a well-maintained coat is insulation that helps them stay cool or warm." },
       { p: "To solve a problem, you've got to know the cause. A band-aid isn't gonna cut it around here. We get to the ROOT of the problem." },
@@ -437,11 +477,11 @@ const POSTS = [
       { p: "I hate seeing pets suffer. I hate watching skin issues start slowly, only to become full-blown, chronic discomfort." },
       { p: "I hate seeing loving pet parents frustrated with a messy pet, wanting all the hair gone just to get a break from the struggle. Or confused about how their pet got so tightly matted when they've been working so hard brushing and combing at home." },
       { p: "I hate the misinformation about hair." },
-      { p: "I LOVE seeing pets thrive. That's why I became a groomer." },
+      { p: "I LOVE seeing pets thrive. That's why I became a groomer, and why I've STAYED a groomer." },
       { p: "I LOVE combing and dematting over shaving, because it gets BETTER over time, not worse." },
       { p: "I LOVE knowing I'm working toward a better groom tomorrow: an easier groom, and a more comfortable, well-protected pet." },
       { h: "Isn't dematting cruel?" },
-      { p: "Only if it's done roughly, ripping through the coat and pulling on the pet and their skin. Take your time, use quality products, and use the RIGHT TOOLS for the job. Some matting, like a pelt or a true dreadlock, takes a long time to form and may not be possible to comb out. That's when shaving is the kinder choice." },
+      { p: "Only if it's done roughly, ripping through the coat and pulling on the pet and their skin. Take your time, use quality products, and use the RIGHT TOOLS for the job. A true dreadlock takes a long time to form, and it just about can't be combed out, so that's when shaving is the kinder choice. But most of what people call matting is really tangled undercoat that WANTS to shed, and with patience and the right tools, it comes out." },
       { p: "Shaving isn't always the gentler option, either. A pet has to stand and tolerate a vibrating tool all over their body, plus scissoring and more. Combing can often be done while the pet lies down, at a slower, gentler pace." },
       { p: "You love your pet like family, that much is clear. Let's make sure you have the knowledge to help them avoid grooming-related issues and THRIVE." },
     ],
@@ -449,7 +489,7 @@ const POSTS = [
 
   // NEW ─────────────────────────────────────────
   {
-    title: "How do you stop shedding? You don't",
+    title: "How do you stop shedding? You don't want to!",
     date: "2026-11-28",
     tags: ["Dog Grooming", "Cat Grooming", "Informative"],
     body: [
@@ -497,7 +537,7 @@ const POSTS = [
 
   // NEW ─────────────────────────────────────────
   {
-    title: "I'm a groomer",
+    title: "Health first, cute second",
     date: "2026-11-28",
     tags: ["Dog Grooming", "Cat Grooming", "Holistic Pet Grooming"],
     body: [
@@ -506,18 +546,18 @@ const POSTS = [
       { p: "We take the long way home, working to make tomorrow's groom better than yesterday's. That means we don't take the quick, easy way out by shaving out matting without need, which damages the coat and keeps the matting coming back." },
       { p: "Every coat type, every dog, every cat has their own needs. I assess every pet I see before I do anything. That lets me see what they need, and make a plan to meet those needs." },
       { p: "Yes, we help turn up the cute, but that's secondary to making sure your pet is well. Well!" },
-      { p: "Does your pet's groomer advocate for their needs? Tell you what happened at each visit? What changes they found or noticed? Whether your pet did well and was comfortable? I hope so!" },
+      { p: "Does your pet's groomer advocate for their needs? Tell you what happened at each visit? What changes they found or noticed? Whether your pet did well, and if anything was uncomfortable for them? I hope so!" },
     ],
   },
 
   // NEW ─────────────────────────────────────────
   {
-    title: "Why we don't recommend lion cuts",
+    title: "Why we don't do lion cuts",
     date: "2026-11-28",
     tags: ["Cat Grooming", "Holistic Pet Grooming", "Informative"],
     body: [
-      { p: "Removing hair isn't grooming, and groomers care for so much more than hair." },
-      { p: "A lion cut has no real benefit, except as a LAST RESORT to remove matting that's too tight and severe to comb out. It also creates the illusion that a cat doesn't need grooming for a long time, so nail and skin care get overlooked." },
+      { p: "We don't practice lion cuts. Removing hair isn't grooming, and groomers care for so much more than hair." },
+      { p: "A lion cut has no real benefit. The only time we'll remove a cat's coat is as a LAST RESORT, when matting is too tight and severe to comb out. Lion cuts also create the illusion that a cat doesn't need grooming for a long time, so nail and skin care get overlooked." },
       { p: "Cats are GREASY. It's normal for them, but it speeds up matting, dandruff and hairballs, and shaving the hair away doesn't help or address any of that." },
       { p: "It's really not about the hair. It's about the SKIN, the largest organ in the body, responsible for crucial protection and regulation. Cats are sensitive creatures with paper-thin skin. They need their coat's protection, and they need help maintaining it." },
       { p: "They need regular baths to remove and REPLACE their oil (we don't want to strip what relies on oil to function), combing and deshedding to prevent matting, shedding and hairballs, plus nail trims and eye and ear cleaning." },
@@ -535,8 +575,63 @@ const POSTS = [
       { p: "Cats have a TON of hair, a LOT of oil (sebum), and roughly the same skin cycle we have: about 3 weeks." },
       { p: "You likely shower daily, or at least weekly, to get clean and slough off dead skin cells before they build up. Especially if you have greasy hair! And you feel BETTER after getting clean, right? Our cats are the SAME." },
       { p: "With routine visits, the session becomes predictable. They know what to expect. No fear, no discomfort, and NOTHING FORCEFUL. Cats like to do their own thing, as I'm sure you know!" },
-      { p: "We're all about prevention: helping make sure matting, hairballs, skin issues, ear infections, hair loss, ingrown nails and parasites never become a problem in the first place." },
+      { p: "We're all about prevention: helping make sure matting, hairballs, skin issues, ear infections, hair loss and ingrown nails never become a problem in the first place." },
       { p: "Let's prevent the discomfort, fear and uncertainty by starting routine grooming right from the start." },
+    ],
+  },
+
+  // NEW ─────────────────────────────────────────
+  {
+    title: "Puppy coat to adult coat: why we wait",
+    date: "2026-11-28",
+    tags: ["Dog Grooming", "Informative"],
+    body: [
+      { p: "Between about 6 months and 1 year of age, puppies go through a coat change, and it causes a LOT of knots and tangles." },
+      { p: "Their puppy coat (a single coat) is being pushed out by the adult coat, which, more often than not, is a double coat. That means three different kinds of hair in one pet at the same time! There's a lot going on, plus they're going through so many other changes. Until they're fully grown, at about 2 years old, they're a work in progress." },
+      { p: "Trimming or cutting the coat during this time, because it's messy or doesn't look the way you want, can damage it before it ever has a chance to mature. That can mean a lifetime of more challenging grooming." },
+      { h: "Why I recommend waiting until 2" },
+      { p: "If your pet is seen every 4 to 6 weeks and doesn't become significantly matted or grow to the floor, they don't need a haircut. And once the adult coat is in and settled, it's often much easier to care for, stays cleaner, and offers better protection." },
+      { p: "That said, here's what I tell people now (I used to be so rigid, back on my learning curve): if the hair is making you want to pull your hair out, or your pet's, it's worth the risk to trim. The goal is to make grooming easier for everyone, not harder." },
+    ],
+  },
+
+  // NEW ─────────────────────────────────────────
+  {
+    title: "What a haircut does to the top coat",
+    date: "2026-11-28",
+    tags: ["Dog Grooming", "Holistic Pet Grooming", "Informative"],
+    body: [
+      { p: "The primary hair, or top hair, is the main hair. Each hair follicle opening has one, surrounded by a cluster of smaller undercoat (secondary) hairs. It's connected to a tiny muscle (the arrector pili) that lets it stand up." },
+      { p: "Primary hair does a lot of work:" },
+      { list: [
+        "It carries pigment, which helps protect against the sun. Dogs rely on their coat for much of their UV protection.",
+        "It's water repellent.",
+        "It doesn't mat or tangle as easily.",
+        "It doesn't grab onto dirt and debris.",
+        "It reflects light. That's what makes a healthy coat shine.",
+      ] },
+      { h: "Cut it anyway? Routinely?" },
+      { p: "The first time we cut a coat that doesn't need a haircut, we damage the primary hair, maybe a tiny bit, maybe a ton. Cut it super short or super often, and the effects grow more severe. Over time, the primary hair can become so damaged that I believe it dies off." },
+      { p: "I imagine it like grass being choked out by weeds. The weeds here are the undercoat. It's there for support and insulation, and there's more of it than primary hair (sometimes a little more, sometimes A LOT). But it has none of the primary hair's benefits. It's the opposite: soft and fuzzy, and it holds moisture, dirt and debris." },
+      { p: "All of that increases the risk of skin issues. In our experience, over time, a lack of healthy primary hair can lead to clogged pores, blackheads and pustules. In severe cases, the hair can stop growing back entirely, and the skin thickens. By then, the pet is beyond miserable and exhausted, and the toll on the body is high." },
+      { p: "Vets even have a name for hair that fails to grow back after clipping: post-clipping alopecia. If your pet's coat isn't growing back, please check with your vet." },
+      { h: "I can spot it a mile away" },
+      { p: "I can tell a dog who's getting haircuts they don't need from a mile away. Their ears and tail, where there's usually less undercoat and that are traditionally trimmed less, are vibrant in colour. They show the true quality of the coat, its potential. The body, clipped short? Pale, lacking colour, lacklustre, no shine." },
+      { p: "So when I say I spend a lot of time looking at hair... I really do STUDY it." },
+    ],
+  },
+
+  // NEW ─────────────────────────────────────────
+  {
+    title: "Hand stripping isn't just for show dogs",
+    date: "2026-11-28",
+    tags: ["Dog Grooming", "Holistic Pet Grooming", "Informative"],
+    body: [
+      { p: "I encourage hand-strippable coats to be hand stripped. I often hear, \"He's not a show dog!\" But it's not about looks." },
+      { p: "This hair needs to be pulled out right from the root to get the signal to grow a new one. Each time a new hair grows in, it's more wiry and harsh in texture, more vibrant in colour, and more water repellent." },
+      { p: "If I cut that hair instead of pulling it out, it doesn't fall out or shed on its own, so I imagine it kind of dies off. It softens, loses its structure, and eventually disappears. Meanwhile, the undercoat (there's more of it in every follicle, sometimes a lot more) keeps growing, trying to help protect the skin while the coat recovers." },
+      { p: "So even if we're not aiming for a super harsh show coat, it's still important to pull the hair rather than cut it. That keeps new hair growing and keeps the skin healthy and well protected." },
+      { p: "This is different from medium-coated or double-coated breeds. They CAN shed on their own, but they still don't tolerate haircuts well." },
     ],
   },
 
@@ -558,16 +653,47 @@ const POSTS = [
         "We never force your pet, and we'll always tell you about any changes, concerns or signs of stress we notice",
         "We keep a clean, comfortable space with well-maintained, up-to-date tools",
         "We're always learning and growing our knowledge. Ellice is certified in Iv San Bernard skin and coat science and continues her advanced training",
+        "Shauntra has been grooming cats for almost 20 years. She's our resident cat whisperer: calm, patient, and never forceful",
         "We have a combined 35 years of experience as animal professionals",
         "We're long-time Holland Landing locals. We worked at Holland Landing Animal Hospital from 2014 to 2019, and we still partner with them for sedated grooms",
         "We've been at our current location for over 7 years",
-        "We will NEVER give any sedatives or medications without your knowledge, permission and request",
+        "We will NEVER give any sedatives or medications. Period.",
         "We see ourselves as advocates and allies for the furry family members we care for",
       ] },
       { p: "We often hear \"It's just hair, it's not a big deal.\" We disagree. It is a big deal." },
       { img: "images/kittyoncarpet.webp", alt: "A silver tabby cat relaxing on a red patterned rug at home" },
       { p: "Your pet isn't \"just a pet.\" They're family." },
-      { p: "Shauntra Gohn and Ellice Gohn, Crzy4k9s & Cats 2" },
+    ],
+  },
+
+  // NEW ─────────────────────────────────────────
+  {
+    title: "Cosmetic teeth cleaning for pets: is it safe?",
+    date: "2024-02-03",
+    tags: ["Dog Grooming", "Cat Grooming", "Informative"],
+    body: [
+      { p: "Shauntra and I (Ellice) both began our grooming careers in a veterinary clinic, working out of Holland Landing Animal Hospital from 2014 to 2019 before moving to our current location." },
+      { p: "We asked around to our veterinarian friends, and the general consensus is, unfortunately, no. Cosmetic teeth cleaning for pets isn't necessarily safe, or effective." },
+      { h: "Why it's so appealing" },
+      { list: [
+        "You want to care for their teeth, freshen their breath and prevent pain",
+        "No general anesthetic or sedation",
+        "A much lower cost than a dental cleaning at the vet (there's a reason!)",
+        "No extractions",
+      ] },
+      { h: "What are the risks?" },
+      { list: [
+        "It goes in blind. Without dental x-rays to see below the gum line, there's no way to know the teeth are healthy enough to withstand cleaning.",
+        "Scaling and scraping around inflamed gums and broken or rotting teeth on a pet who isn't sedated can lead to injury if they move, causing more pain and discomfort.",
+        "Without intubation, pets are more likely to inhale plaque and tartar, increasing the risk of pneumonia.",
+        "Without sedation, or knowing what's happening at the roots, a thorough and safe cleaning is near impossible. Plaque and tartar left behind after an aggravating cleaning can increase the risk of infection and complications.",
+      ] },
+      { h: "Vet dentals aren't cheap... so what can I do?" },
+      { p: "The best prevention is daily brushing. Start your pets young if you can, and use a pet-safe, enzymatic toothpaste. There are lots of toothbrush styles to try, and many products to help keep your pet's teeth healthy." },
+      { p: "If your pet's breath is truly horrendous, chances are they have broken or rotting teeth and would benefit immensely from a dental cleaning. February is Dental Health Month, and many veterinary clinics offer a discount on dental cleanings. Ask your vet if theirs does!" },
+      { p: "Many pet parents worry about the risks of sedation or anesthetic, which is completely understandable. You love your pets like family, and so do we! Our Boston Terrier, Orka, had a small, crowded mouth, and by 9 years old she'd already had her first dental cleaning." },
+      { p: "Many pets seem more youthful, playful and happy after a dental cleaning. It's a routine, safe procedure that, when needed, brings immense relief and can add years to their life." },
+      { p: "Small breeds are especially prone to dental issues and often need more frequent, consistent care to prevent the need for dental cleanings. Broken and damaged teeth and inflamed gums can cause great pain and contribute to other health problems over time. Unfortunately, cosmetic teeth cleaning isn't a safe or effective solution." },
     ],
   },
 
@@ -586,8 +712,7 @@ const POSTS = [
       { h: "What do groomers do differently?" },
       { p: "No secrets here. Practice and experience make us thorough and efficient, and we use high quality products, tools and equipment for the best results." },
       { h: "Indoor cats too?" },
-      { p: "Yes! Indoor cats shed skin and hair all year. Regular grooming helps prevent hairballs, matting and heavy shedding. Learn more about our full service cat grooming here.",
-        linkText: "here", linkUrl: "https://crzy4k9s.ca" },
+      { p: "Yes! Indoor cats shed skin and hair all year. Regular grooming helps prevent hairballs, matting and heavy shedding." },
     ],
   },
 ];

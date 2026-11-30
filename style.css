@@ -1905,3 +1905,30 @@ body.has-tabs .feed-back {
   font-weight: 600;
   line-height: 1.45;
 }
+
+/* Skin and Coat School: search box + ALL / DOGS / CATS */
+.feed-tools {
+  margin-bottom: 1rem;
+}
+.feed-tools input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.75rem;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.feed-tools input[type="search"]:focus {
+  border-color: var(--red);
+  outline: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

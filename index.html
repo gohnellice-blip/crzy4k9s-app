@@ -51,6 +51,16 @@
          reach it from the bottom tab. Posts live in posts.js. Tap a title to open it. -->
     <section id="screen-feed" class="screen" hidden>
       <h2 tabindex="-1">Skin and Coat School</h2>
+      <div class="feed-tools">
+        <label for="feed-search" class="visually-hidden">Search posts</label>
+        <input id="feed-search" type="search" placeholder="Search: itchy, spray, matting, nails..." autocomplete="off">
+        <div class="chips feed-filter" role="radiogroup" aria-label="Show posts for">
+          <label class="chip"><input type="radio" name="feed-kind" value="all" checked><span>ALL</span></label>
+          <label class="chip"><input type="radio" name="feed-kind" value="dog"><span>DOGS</span></label>
+          <label class="chip"><input type="radio" name="feed-kind" value="cat"><span>CATS</span></label>
+        </div>
+        <p id="feed-none" class="status" hidden>No posts match that yet. Try another word!</p>
+      </div>
       <div id="feed-list" class="feed"></div>
       <button type="button" class="back feed-back" data-back>Back</button>
     </section>

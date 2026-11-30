@@ -1463,6 +1463,12 @@ function buildFeed() {
       const item = document.createElement("details");
       item.className = "post";
       item.dataset.title = post.title;
+      item.dataset.order = feed.children.length; // newest-first position, for when the search is cleared
+      item.dataset.dog = post.tags.indexOf("Dog Grooming") !== -1 ? "1" : "";
+      item.dataset.cat = post.tags.indexOf("Cat Grooming") !== -1 ? "1" : "";
+      item.dataset.head = searchWords(post.title + " " + (post.keywords || "")).join(" ");
+      item.dataset.text = searchWords(post.title + " " + post.tags.join(" ") + " " + (post.keywords || "") + " " +
+        post.body.map(function (b) { return b.p || b.h || (b.list || []).join(" ") || ""; }).join(" ")).join(" ");
       const summary = document.createElement("summary");
 
       // Photo if there is one; otherwise the spotted banner with the paw.
@@ -1565,6 +1571,107 @@ function buildFeed() {
       feed.appendChild(item);
     });
 }
+
+/* ---------------- Searching the posts ---------------- */
+
+// Words that mean the same thing to a pet parent. Searching any word in a group finds all of them.
+const SEARCH_GROUPS = [
+  ["itch", "scratch", "lick", "chew", "irritat", "rash", "red", "inflam", "sore", "raw"],
+  ["spray", "mist", "hydrat"],
+  ["mat", "mats", "matt", "tangl", "knot", "dreadlock", "pelt", "demat"],
+  ["shave", "shav", "haircut", "clip", "cut", "cuts", "trim", "lion"],
+  ["shed", "undercoat", "deshed", "fur", "hair", "coat"],
+  ["nail", "claw", "dremel", "paw", "feet", "foot"],
+  ["tick", "flea", "parasit", "bug", "bugs"],
+  ["bath", "bathe", "shampoo", "wash", "clean"],
+  ["teeth", "tooth", "dental", "breath", "brush"],
+  ["ozone", "jacuzzi", "bubble"],
+  ["oil", "oils", "sebum", "greas"],
+  ["smell", "odour", "odor", "stink"],
+  ["dandruff", "flak", "dry"],
+  ["scared", "afraid", "fear", "anxious", "nervous", "worri", "stress"],
+  ["puppy", "kitten", "young"],
+  ["price", "cost", "pay"],
+  ["eye", "eyes"],
+  ["ear", "ears"],
+];
+// Little words that would match every post.
+const SEARCH_SKIP = ["the", "a", "an", "my", "our", "your", "pet", "pets", "and", "or", "to", "of", "for", "is", "are",
+  "how", "what", "why", "do", "does", "i", "about", "with", "in", "on", "it", "can", "should", "they", "said",
+  "something", "that", "this", "me", "help", "get", "too", "much", "very", "so"];
+
+// "Itchy pets!" -> ["itch", "pet"]: lower case, no punctuation, simple word endings removed.
+function searchWords(text) {
+  return String(text).toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(String).map(stem);
+}
+function stem(word) {
+  if (word.length > 5) word = word.replace(/(ings|ing|ies|ied|ed|es)$/, "");
+  if (word.length > 4) word = word.replace(/(y|s)$/, "");
+  return word;
+}
+// Each searched word becomes a list of word starts that count as a match.
+function searchTerms(query) {
+  const raw = String(query).toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/)
+    .filter(function (w) { return w && SEARCH_SKIP.indexOf(w) === -1; });
+  return searchWords(raw.join(" ")).filter(function (w) { return w && SEARCH_SKIP.indexOf(w) === -1; })
+    .map(function (w) {
+      const terms = [w];
+      SEARCH_GROUPS.forEach(function (group) {
+        if (w.length >= 3 && group.some(function (g) { return wordMatches(w, g) || (w.length >= 4 && g.indexOf(w) === 0); })) {
+          group.forEach(function (g) { if (terms.indexOf(g) === -1) terms.push(g); });
+        }
+      });
+      return terms;
+    });
+}
+// A word counts if it's the same, or (for longer words) starts the same: "itch" finds "itching".
+function wordMatches(word, term) {
+  return word === term || (term.length >= 4 && word.indexOf(term) === 0);
+}
+function hits(words, terms) {
+  return terms.some(function (t) {
+    return words.some(function (w) { return wordMatches(w, t); });
+  });
+}
+
+// Shows only the posts that match the search box and ALL / DOGS / CATS, best matches first.
+function filterFeed() {
+  const feed = document.getElementById("feed-list");
+  const query = document.getElementById("feed-search").value;
+  const kind = (document.querySelector('input[name="feed-kind"]:checked') || {}).value || "all";
+  const terms = searchTerms(query);
+  const posts = Array.prototype.slice.call(feed.children);
+  const scored = posts.map(function (item) {
+    const head = item.dataset.head.split(" ");
+    const text = item.dataset.text.split(" ");
+    let matched = 0, score = 0;
+    terms.forEach(function (t) {
+      if (hits(text, t)) { matched++; score += 1; }
+      if (hits(head, t)) score += 3; // title matches count most
+      if (hits(text, [t[0]])) score += 1; // the exact word typed counts more than a similar word
+    });
+    const kindOk = kind === "all" || item.dataset[kind] === "1";
+    return { item: item, matched: matched, score: score, kindOk: kindOk };
+  });
+  // Posts matching every word if there are any; otherwise posts matching some of the words.
+  const best = scored.reduce(function (m, x) { return x.kindOk ? Math.max(m, x.matched) : m; }, 0);
+  const need = terms.length && scored.some(function (x) { return x.kindOk && x.matched === terms.length; }) ? terms.length : Math.min(1, best);
+  let shown = 0;
+  scored.forEach(function (x) {
+    const show = x.kindOk && (!terms.length || x.matched >= need && need > 0);
+    x.item.hidden = !show;
+    if (show) shown++;
+  });
+  scored.sort(function (a, b) {
+    return terms.length ? b.score - a.score || a.item.dataset.order - b.item.dataset.order
+      : a.item.dataset.order - b.item.dataset.order;
+  }).forEach(function (x) { feed.appendChild(x.item); });
+  document.getElementById("feed-none").hidden = shown > 0;
+}
+document.getElementById("feed-search").addEventListener("input", filterFeed);
+document.querySelectorAll('input[name="feed-kind"]').forEach(function (r) {
+  r.addEventListener("change", filterFeed);
+});
 
 /* ---------------- Opening the site ---------------- */
 

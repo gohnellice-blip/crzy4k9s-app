@@ -1482,7 +1482,7 @@ function blockShows(block, kind) {
 function bannerFor(post, kind) {
   if (kind === "cat" && post.imageCat) return post.imageCat;
   if (kind === "dog" && post.imageDog) return post.imageDog;
-  if (!post.image) return null;
+  if (!post.image) return kind === "all" ? (post.imageDog || post.imageCat || null) : null;
   const photoKind = post.imageKind || (postIsFor(post, "dog") ? "dog" : "cat");
   if (kind !== "all" && photoKind !== "any" && photoKind !== kind) return null;
   return { src: post.image, alt: post.imageAlt, position: post.imagePosition, full: post.imageFull, tall: post.imageTall };
@@ -1522,6 +1522,14 @@ function buildFeed() {
         img.alt = photo.alt || "";
         // position: which part of the photo shows in the strip, e.g. "center 75%" = lower part
         if (photo.position) img.style.objectPosition = photo.position;
+        // If a photo file is missing, show the paw banner instead of a broken picture and its text.
+        img.addEventListener("error", function () {
+          banner.className = "post-banner";
+          img.src = "images/icon-192.png";
+          img.alt = "";
+          img.className = "post-paw";
+          img.style.objectPosition = "";
+        }, { once: true });
         banner.appendChild(img);
       } else {
         const paw = document.createElement("img");
@@ -1559,11 +1567,22 @@ function buildFeed() {
       blocks.forEach(function (block, n) {
         // A photo inside the post: { img: "images/...", alt: "..." }
         if (block.img) {
-          const fig = document.createElement("img");
-          fig.src = block.img;
-          fig.alt = block.alt || "";
-          fig.loading = "lazy";
-          fig.className = "post-photo";
+          const pic = document.createElement("img");
+          pic.src = block.img;
+          pic.alt = block.alt || "";
+          pic.loading = "lazy";
+          pic.className = "post-photo";
+          // A missing photo inside a post is simply left out (and its caption with it).
+          pic.addEventListener("error", function () {
+            (pic.closest(".post-figure") || pic).remove();
+          }, { once: true });
+          if (!block.caption) { body.appendChild(pic); return; }
+          // With a caption: the photo and a short line under it saying what to look at.
+          const fig = document.createElement("figure");
+          fig.className = "post-figure";
+          const cap = document.createElement("figcaption");
+          cap.textContent = say(block.caption);
+          fig.append(pic, cap);
           body.appendChild(fig);
           return;
         }

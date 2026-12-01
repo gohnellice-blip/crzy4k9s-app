@@ -10,7 +10,7 @@
 //   { p: "..." }                      a paragraph (can have one link: linkText + linkUrl)
 //                                     or a link to another post: linkText + linkPost: "That post's exact title"
 //   { list: ["...", "..."] }          a bullet list
-//   { img: "images/...", alt: "..." } a photo inside the post
+//   { img: "images/...", alt: "...", caption: "..." } a photo inside the post (caption optional)
 //
 // DOGS / CATS / ALL: the same post can read differently on each side.
 //   {pet} {pets} {Pet} {Pets}         become dog/dogs, cat/cats, or pet/pets
@@ -95,7 +95,7 @@ const POSTS = [
         "p": "Even combing: I comb a cat and get nothing out. Shauntra combs the same cat and gets a whole other cat! That technique has been honed over many years, and it shows in every cat she sees."
       }
     ],
-    "image": "images/shauntrakittenfacetoface.webp",
+    "image": "images/b-shauntrakitten.webp",
     "imageKind": "cat",
     "imageAlt": "Shauntra resting her head on the grooming table, face to face with a fluffy kitten"
   },
@@ -108,10 +108,8 @@ const POSTS = [
       "Holistic Pet Grooming",
       "Informative"
     ],
-    "image": "images/perleinredbow.webp",
-    "imageTall": true,
-    "imagePosition": "center 55%",
-    "imageAlt": "A fluffy black dog with a red bow, lying on a patterned rug with her paws up",
+    "image": "images/b-selfie.webp",
+    "imageAlt": "Ellice and Shauntra smiling outside the Crzy4k9s & Cats 2 storefront",
     "body": [
       {
         "p": "We care deeply for the {pets} we see, and that care starts with their skin, the body's largest organ."
@@ -160,10 +158,15 @@ const POSTS = [
         "p": "In Canada, {pet} shampoos are generally sold as everyday consumer products, not medicines. Of course, they're not meant to be medicines! But it does mean the claims on the label don't have to be tested, and the ingredients don't have to be effective, or even well suited to your {pet}'s skin. That's why we're picky about what we use, and why we trust brands that back their products with real education and results."
       }
     ],
-    "imageKind": "dog",
+    "imageKind": "any",
     "imageCat": {
-      "src": "images/catwetinbathlicking.webp",
-      "alt": "A soaking wet black cat in the tub, sticking out its tongue"
+      "src": "images/c-beforeafter.webp",
+      "alt": "A long-haired tabby cat before and after a groom, with the pile of fur that came out",
+      "full": true
+    },
+    "imageDog": {
+      "src": "images/d-skindeep.webp",
+      "alt": "A happy doodle in a red Crzy4k9s bandana sitting on a rug"
     }
   },
   {
@@ -175,9 +178,8 @@ const POSTS = [
       "Holistic Pet Grooming",
       "Informative"
     ],
-    "image": "images/beforeandaftergroompic-cropped.webp",
-    "imageFull": true,
-    "imageAlt": "Before and after: a scruffy grey dog, then the same dog neatly groomed wearing a red Crzy4k9s & Cats 2 bandana",
+    "image": "images/b-hairmatters-dog.webp",
+    "imageAlt": "A small fluffy dog before and after a groom",
     "body": [
       {
         "p": "Hair is more than looks. It's your {pet}'s first line of defence: a whole system built to protect their skin, help control their temperature and shield them from the sun."
@@ -201,7 +203,11 @@ const POSTS = [
         "p": "Keeping skin healthy takes far less time, money and stress than fixing it later. Often it's as simple as clipping only when needed and using the right products for your {pet}'s coat. And if something looks concerning or has changed, we'll always let you know."
       }
     ],
-    "imageKind": "dog"
+    "imageKind": "dog",
+    "imageCat": {
+      "src": "images/c-hairmatters.webp",
+      "alt": "A fluffy long-haired cat lounging on a bench by the salon window"
+    }
   },
   {
     "title": "\"If you're not cutting the hair, what am I paying for?\"",
@@ -211,10 +217,8 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/daisyhair.webp",
-    "imageTall": true,
-    "imagePosition": "center 78%",
-    "imageAlt": "Daisy, a golden dog, smiling on the grooming table beside a big pile of brushed-out undercoat",
+    "image": "images/b-daisy.webp",
+    "imageAlt": "A happy golden dog on the grooming table beside a big pile of brushed-out undercoat",
     "body": [
       {
         "p": "Great question! Every full groom is nose-to-tail care:"
@@ -259,7 +263,11 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "dog"
+    "imageKind": "dog",
+    "imageCat": {
+      "src": "images/c-drying.webp",
+      "alt": "A fluffy cat being gently blow-dried"
+    }
   },
   {
     "title": "How often should my {pet} be groomed?",
@@ -269,8 +277,8 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/cathair2.webp",
-    "imageAlt": "A dark long-haired cat sitting beside a large pile of brushed-out fur",
+    "image": "images/b-cathair2.webp",
+    "imageAlt": "A fluffy grey cat sitting beside a large pile of brushed-out fur",
     "body": [
       {
         "p": "{Pets} are creatures of habit. Long gaps between grooms usually mean matting, long nails and more stress at the next visit. A steady schedule keeps grooming calm and familiar, so it's never something your {pet} dreads."
@@ -315,7 +323,11 @@ const POSTS = [
         "p": "Full service grooming needs a regular schedule. If that isn't doable, please talk to us, and we'll look for a solution together."
       }
     ],
-    "imageKind": "cat"
+    "imageKind": "cat",
+    "imageDog": {
+      "src": "images/d-pawout.webp",
+      "alt": "A freshly groomed fluffy dog reaching a paw out on the grooming table"
+    }
   },
   {
     "title": "Skin changes we watch for",
@@ -325,9 +337,8 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/hyperpigmentation.webp",
-    "imageFull": true,
-    "imageAlt": "Darkened skin in a dog's groin",
+    "image": "images/b-hyperpig.webp",
+    "imageAlt": "Close-up of darkened skin on a dog",
     "body": [
       {
         "h": "Always check with your vet"
@@ -416,7 +427,11 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "dog"
+    "imageKind": "dog",
+    "imageCat": {
+      "src": "images/c-ears.webp",
+      "alt": "Close-up inside a cat's ear with dark, waxy build-up"
+    }
   },
   {
     "title": "Triple oil, a.k.a. \"Liquid gold\"",
@@ -426,11 +441,15 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/tripleoilakaliquidgold.webp",
-    "imageAlt": "A small spray bottle of triple oil with a Crzy4k9s & Cats 2 label",
+    "image": "images/b-tripleoil.webp",
+    "imageAlt": "A bottle of our triple oil",
     "body": [
       {
         "p": "Triple oil is one of our favourite tools for small skin imbalances. We don't call it liquid gold for nothing!"
+      },
+      {
+        "img": "images/tripleoil-bottle.webp",
+        "alt": "A bottle of our triple oil"
       },
       {
         "h": "What's in it"
@@ -501,7 +520,15 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "any"
+    "imageKind": "any",
+    "imageDog": {
+      "src": "images/d-tripleoil.webp",
+      "alt": "A shiny-coated black and tan dog in a red bandana"
+    },
+    "imageCat": {
+      "src": "images/c-tripleoil.webp",
+      "alt": "A fluffy cat resting on a wicker chair"
+    }
   },
   {
     "title": "Hydration spray",
@@ -511,10 +538,8 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/doginshowercap.webp",
-    "imageTall": true,
-    "imagePosition": "center 40%",
-    "imageAlt": "A grey dog wearing a pink shower cap in the tub",
+    "image": "images/b-showercapdog.webp",
+    "imageAlt": "A grey and white dog wearing a pink shower cap",
     "body": [
       {
         "p": "Hydration spray is a great way to keep skin hydrated, balanced and cared for, without the commitment of a full bath. It's made with safe, simple ingredients, and it's highly effective at encouraging skin to heal and hair to regrow by giving them the ideal conditions."
@@ -599,7 +624,11 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "dog"
+    "imageKind": "dog",
+    "imageCat": {
+      "src": "images/c-hydration.webp",
+      "alt": "A wide-eyed tabby cat in a purple bandana"
+    }
   },
   {
     "title": "Hair in the eyes? Not on our watch",
@@ -612,6 +641,15 @@ const POSTS = [
     "body": [
       {
         "p": "Ever wonder if [[dogs|cats|pets]] get hair in their eyes during grooming? Of course they do! Any time we [[trim|comb or trim|trim]] around the eyes and face, some hair is almost definitely going to get in at some point."
+      },
+      {
+        "img": "images/eye-inflammation.webp",
+        "alt": "Hair in a dog's eye, with some redness in the corner",
+        "caption": "Hair in the eye. You can also see inflammation in the corner from build-up, since removed.",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
         "p": "We have two Boston Terrier puppies now, and our Boston Terrier Orka had a lot of eye issues over the years. That's what led me to add eye lubricant to my grooming routine, and WHAT A GAME CHANGER! I couldn't believe how much hair I'd been leaving behind in dogs' eyes, and sending them home like that."
@@ -643,8 +681,12 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/catvalentinesdaypic.webp",
+      "src": "images/c-eyes.webp",
       "alt": "A Himalayan cat posing with roses and red hearts"
+    },
+    "imageDog": {
+      "src": "images/d-hairineye.webp",
+      "alt": "Close-up of hair resting on a dog's eyeball"
     }
   },
   {
@@ -684,7 +726,10 @@ const POSTS = [
       {
         "p": "Small details make big differences in our {pets}' day-to-day lives."
       }
-    ]
+    ],
+    "image": "images/b-perle2.webp",
+    "imageKind": "dog",
+    "imageAlt": "Perle, a black Shih-poo with a red bow, showing off her paws"
   },
   {
     "title": "Itchy feet and orange-brown nail beds",
@@ -700,6 +745,19 @@ const POSTS = [
       },
       {
         "p": "It's super common, and SO itchy. No wonder some {pets} seem like they're trying to chew their feet off!"
+      },
+      {
+        "h": "What it looks like"
+      },
+      {
+        "img": "images/nail-rings.webp",
+        "alt": "A dog's nail with rings left behind",
+        "caption": "Rings left behind on the nail, like the rings in a tree."
+      },
+      {
+        "img": "images/nail-rings-white.webp",
+        "alt": "A white dog nail with rings",
+        "caption": "More rings on a white nail."
       },
       {
         "h": "Why does it happen?"
@@ -728,6 +786,16 @@ const POSTS = [
         "p": "The build-up typically comes off in the bath with a good wash, which brings the skin back to \"ground zero.\" Then the goal is to keep it there: keep the build-up OFF, keep the inflammation DOWN, keep the skin HAPPY. In our experience, settling it fully takes at least two skin cycles, about 6 weeks."
       },
       {
+        "img": "images/nail-cottonglove.webp",
+        "alt": "Wiping build-up from a dark dog nail with a cotton glove",
+        "caption": "Gently removing the build-up with a cotton glove."
+      },
+      {
+        "img": "images/nail-chunk.webp",
+        "alt": "A small chunk of build-up on a fingertip",
+        "caption": "A chunk of the plaque-like build-up that came off."
+      },
+      {
         "p": "Yeast and bacteria work around the clock. Unless the skin gets care often enough to stay balanced, it can fall behind quickly. For smaller imbalances like this, our triple oil is a favourite."
       },
       {
@@ -736,7 +804,10 @@ const POSTS = [
       {
         "p": "Excessive licking and chewing can also be caused by pain or other medical conditions. Always check with your vet if you're concerned."
       }
-    ]
+    ],
+    "image": "images/n-buildup.webp",
+    "imageKind": "dog",
+    "imageAlt": "Dark build-up at the base of a dog's nail, with an inflamed nail bed"
   },
   {
     "title": "Long nails hurt",
@@ -805,8 +876,11 @@ const POSTS = [
         ]
       }
     ],
+    "image": "images/b-dognails.webp",
+    "imageKind": "dog",
+    "imageAlt": "Close-ups of neatly trimmed dog nails",
     "imageCat": {
-      "src": "images/catnails.webp",
+      "src": "images/b-catnails.webp",
       "alt": "Close-ups of a cat's nails being trimmed"
     }
   },
@@ -838,7 +912,15 @@ const POSTS = [
           "all"
         ]
       }
-    ]
+    ],
+    "imageCat": {
+      "src": "images/c-grasscat.webp",
+      "alt": "A white cat resting on a grassy shelf in our cat room"
+    },
+    "imageDog": {
+      "src": "images/d-tick.webp",
+      "alt": "A tick found in a dog's armpit during drying"
+    }
   },
   {
     "title": "To do no harm, [[I|we|I]] refuse to...",
@@ -877,7 +959,15 @@ const POSTS = [
       {
         "p": "These things are so commonplace that they're accepted as okay, and [[I|we|I]] heckin' disagree. Our {pets} deserve better. The best, really."
       }
-    ]
+    ],
+    "imageCat": {
+      "src": "images/c-donoharm.webp",
+      "alt": "A fluffy cat in a bandana relaxing in a wicker chair"
+    },
+    "imageDog": {
+      "src": "images/d-donoharm.webp",
+      "alt": "A Shih Tzu lying on a mat on the floor beside Ellice, taking a calm break"
+    }
   },
   {
     "title": "Our cat highway",
@@ -900,11 +990,15 @@ const POSTS = [
       },
       {
         "p": "Either way, it's been extremely cool to have more space for our cats to show off their personalities and preferences while they're here."
+      },
+      {
+        "img": "images/cat-highway-2.webp",
+        "alt": "A fluffy cat relaxing on a shelf of our cat highway"
       }
     ],
-    "image": "images/kittyoncarpet.webp",
+    "image": "images/c-highway2.webp",
     "imageKind": "cat",
-    "imageAlt": "A silver tabby cat relaxing on a red patterned rug in our salon"
+    "imageAlt": "A fluffy grey cat on our cat highway, next to a basket"
   },
   {
     "title": "A day of skin science with our old crew",
@@ -1019,7 +1113,15 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "dog"
+    "imageKind": "dog",
+    "imageCat": {
+      "src": "images/c-sylviaozone.webp",
+      "alt": "Sylvia the cat in the bath, wearing a pink shower cap"
+    },
+    "imageDog": {
+      "src": "images/d-zazaozone.webp",
+      "alt": "Zaza relaxing in the hydro-ozone bath, sleepy and comfy"
+    }
   },
   {
     "title": "Most {pets} don't need haircuts",
@@ -1108,12 +1210,12 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/halloweencatpic.webp",
-      "alt": "A black cat posing with a pumpkin and skeleton decorations"
+      "src": "images/c-haircuts.webp",
+      "alt": "A fluffy black cat posing with a pumpkin and skeletons"
     },
     "imageDog": {
-      "src": "images/samedogdifferentstyles.webp",
-      "alt": "The same red poodle-type dog in two different trims"
+      "src": "images/d-redpoodle.webp",
+      "alt": "A red poodle in a Crzy4k9s bandana after a groom"
     }
   },
   {
@@ -1166,12 +1268,12 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/catwithhairaftergroom.webp",
-      "alt": "A golden Persian cat beside a pile of combed-out fur"
+      "src": "images/c-matting.webp",
+      "alt": "A fluffy cat beside a big pile of combed-out undercoat"
     },
     "imageDog": {
-      "src": "images/pileofundercoatcombedoutofdog.webp",
-      "alt": "A small dog in a red bandana beside a big pile of combed-out undercoat"
+      "src": "images/d-mattingpile.webp",
+      "alt": "A Yorkie on the grooming table with a pile of brushed-out matting at its feet"
     }
   },
   {
@@ -1222,7 +1324,15 @@ const POSTS = [
       {
         "p": "You love your {pet} like family, that much is clear. Let's make sure you have the knowledge to help them avoid grooming-related issues and THRIVE."
       }
-    ]
+    ],
+    "imageCat": {
+      "src": "images/c-dematting.webp",
+      "alt": "A white cat beside a huge pile of combed-out undercoat"
+    },
+    "imageDog": {
+      "src": "images/d-topknot.webp",
+      "alt": "A long-coated dog with a neat topknot, coat brushed out and kept long"
+    }
   },
   {
     "title": "How do you stop shedding? You don't want to!",
@@ -1253,8 +1363,12 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/cathair2.webp",
-      "alt": "A fluffy grey cat sitting beside a large pile of brushed-out fur"
+      "src": "images/c-shedding.webp",
+      "alt": "A tabby cat sniffing a pile of brushed-out fur"
+    },
+    "imageDog": {
+      "src": "images/d-shedding.webp",
+      "alt": "Two Border Terriers on the grooming table beside a big pile of shed coat"
     }
   },
   {
@@ -1281,7 +1395,10 @@ const POSTS = [
       {
         "p": "Preventing skin issues takes far less time and money than correcting them, which can be an expensive, difficult and lengthy process. That's why it's not JUST a bath to me. And it's why I use high quality products made to keep skin and hair healthy, not just any store-bought shampoo. It makes ALL THE DIFFERENCE."
       }
-    ]
+    ],
+    "image": "images/d-drying.webp",
+    "imageKind": "dog",
+    "imageAlt": "A dog lying down on a towel while being dried"
   },
   {
     "title": "Too many baths, or too few?",
@@ -1326,8 +1443,12 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/wetcatwearingahappyhoodie.webp",
-      "alt": "A wet cat wrapped in a towel hoodie"
+      "src": "images/c-wrapped.webp",
+      "alt": "A wet cat wrapped snugly in a towel after a bath"
+    },
+    "imageDog": {
+      "src": "images/d-bowafterbath.webp",
+      "alt": "A small dog with a pink bow resting on the table after a bath"
     }
   },
   {
@@ -1358,9 +1479,13 @@ const POSTS = [
         "p": "Does your {pet}'s groomer advocate for their needs? Tell you what happened at each visit? What changes they found or noticed? Whether your {pet} did well, and if anything was uncomfortable for them? [[I hope|We hope|I hope]] so!"
       }
     ],
+    "imageCat": {
+      "src": "images/c-healthfirst.webp",
+      "alt": "A fluffy orange Persian cat wearing round sunglasses"
+    },
     "imageDog": {
-      "src": "images/prettydogwithbows.webp",
-      "alt": "A small fluffy dog with purple bows after a groom"
+      "src": "images/d-wigdog.webp",
+      "alt": "A dog in a rainbow clown wig at our Halloween photo wall"
     }
   },
   {
@@ -1390,7 +1515,10 @@ const POSTS = [
       {
         "p": "Full service means FULL SERVICE. We take care of it all."
       }
-    ]
+    ],
+    "image": "images/c-lioncut.webp",
+    "imageKind": "cat",
+    "imageAlt": "A tabby cat beside a pile of combed-out fur instead of a shave"
   },
   {
     "title": "Cats don't hate grooming",
@@ -1402,6 +1530,22 @@ const POSTS = [
     "body": [
       {
         "p": "Really! The cats we see are STRUTTING after their grooming sessions."
+      },
+      {
+        "img": "images/cat-white-after.webp",
+        "alt": "A fluffy white cat lounging on a grassy cushion after a groom"
+      },
+      {
+        "img": "images/cat-crown.webp",
+        "alt": "A black cat wearing a little crown after a groom"
+      },
+      {
+        "img": "images/cats-xmas.webp",
+        "alt": "Three cats posing for a holiday photo"
+      },
+      {
+        "img": "images/cat-ipad.webp",
+        "alt": "A cat watching a bird video on an iPad on the grooming table"
       },
       {
         "p": "Cats have a TON of hair, a LOT of oil (sebum), and roughly the same skin cycle we have: about 3 weeks."
@@ -1419,10 +1563,9 @@ const POSTS = [
         "p": "Let's prevent the discomfort, fear and uncertainty by starting routine grooming right from the start."
       }
     ],
-    "image": "images/catbath1.webp",
+    "image": "images/b-catbath.webp",
     "imageKind": "cat",
-    "imageAlt": "A calm ragdoll cat being gently bathed",
-    "imagePosition": "center 30%"
+    "imageAlt": "A calm ragdoll cat being gently bathed"
   },
   {
     "title": "Puppy coat to adult coat: why we wait",
@@ -1450,7 +1593,10 @@ const POSTS = [
       {
         "p": "That said, here's what I tell people now (I used to be so rigid, back on my learning curve): if the hair is making you want to pull your hair out, or your {pet}'s, it's worth the risk to trim. The goal is to make grooming easier for everyone, not harder."
       }
-    ]
+    ],
+    "image": "images/d-puppyfirst.webp",
+    "imageKind": "dog",
+    "imageAlt": "A fluffy puppy on its first visit, gently held by the chin on the grooming table"
   },
   {
     "title": "What a haircut does to the top coat",
@@ -1541,7 +1687,15 @@ const POSTS = [
         ],
         "placeholder": true
       }
-    ]
+    ],
+    "imageCat": {
+      "src": "images/c-topcoat.webp",
+      "alt": "A long-haired tabby cat with a full coat, wearing red sunglasses"
+    },
+    "imageDog": {
+      "src": "images/d-topcoat.webp",
+      "alt": "A fluffy black and white dog sitting on the grooming table"
+    }
   },
   {
     "title": "Hand stripping isn't just for show dogs",
@@ -1568,9 +1722,9 @@ const POSTS = [
         "p": "This is different from medium-coated or double-coated breeds. They CAN shed on their own, but they still don't tolerate haircuts well."
       }
     ],
-    "image": "images/cairnterrierpostgroom.webp",
+    "image": "images/d-cairn2.webp",
     "imageKind": "dog",
-    "imageAlt": "A Cairn Terrier with a hand-stripped coat, licking its nose on the grooming table"
+    "imageAlt": "A Cairn Terrier with a hand-stripped coat on the grooming table"
   },
   {
     "title": "Worried about your {pet} at the groomer?",
@@ -1580,8 +1734,8 @@ const POSTS = [
       "Dog Grooming",
       "Informative"
     ],
-    "image": "images/crzyselfie.webp",
-    "imageAlt": "Ellice and Shauntra smiling outside the Crzy4k9s & Cats 2 storefront",
+    "image": "images/c-worried.webp",
+    "imageAlt": "A calm cat snuggled up beside our Boston Terrier puppies in a kennel",
     "body": [
       {
         "p": "That's completely understandable! You're trusting someone with a member of your family, to keep them safe while doing things they may not love, like nail trims or combing."
@@ -1632,8 +1786,12 @@ const POSTS = [
     ],
     "imageKind": "any",
     "imageCat": {
-      "src": "images/shauntrawithcat.webp",
-      "alt": "Shauntra smiling and holding a fluffy grey cat"
+      "src": "images/c-astronaut.webp",
+      "alt": "A fluffy cat looking out of a clear bubble carrier"
+    },
+    "imageDog": {
+      "src": "images/d-worried.webp",
+      "alt": "A Shih Tzu in a red bandana being cuddled by our groomer"
     }
   },
   {
@@ -1705,7 +1863,15 @@ const POSTS = [
           "cat"
         ]
       }
-    ]
+    ],
+    "imageCat": {
+      "src": "images/c-teeth.webp",
+      "alt": "A black cat peeking out of a carrier"
+    },
+    "imageDog": {
+      "src": "images/d-teeth.webp",
+      "alt": "A happy wet dog with its mouth open, beside Ellice"
+    }
   },
   {
     "title": "Is professional grooming worth it for cats?",
@@ -1715,8 +1881,8 @@ const POSTS = [
       "Holistic Pet Grooming",
       "Informative"
     ],
-    "image": "images/cathairrr.webp",
-    "imageAlt": "A cream long-haired cat sitting next to a big pile of brushed-out fur",
+    "image": "images/b-cathairrr.webp",
+    "imageAlt": "A fluffy cat beside a big pile of brushed-out fur",
     "body": [
       {
         "p": "Yes! Cats have a lot of hair and natural oil, and their skin renews about every 3 weeks. Licking doesn't remove that build-up, and swallowing it can lead to hairballs, constipation and, in some cases, blockages. Hairless cats need especially frequent baths."
@@ -1743,6 +1909,7 @@ const POSTS = [
       {
         "p": "Yes! Indoor cats shed skin and hair all year. Regular grooming helps prevent hairballs, matting and heavy shedding."
       }
-    ]
+    ],
+    "imageKind": "cat"
   }
 ];

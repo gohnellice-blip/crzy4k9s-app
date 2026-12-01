@@ -1932,3 +1932,30 @@ body.has-tabs .feed-back {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Blog photos: always show what the photo is of ----------
+   Banner photos are pre-cropped to 4:3 around the pet, so the whole crop shows (nothing cut off). */
+.post-banner.has-photo:not(.full) {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 460px;
+}
+.post-banner.has-photo:not(.full) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Photo with a caption inside a post */
+.post-figure {
+  margin: 1rem auto;
+  text-align: center;
+}
+.post-figure .post-photo {
+  margin: 0 auto 0.4rem;
+}
+.post-figure figcaption {
+  padding: 0 1.1rem;
+  color: #444444;
+  font-size: 0.92rem;
+  font-style: italic;
+}

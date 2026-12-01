@@ -1354,6 +1354,24 @@ body.is-staff .tab-client {
   background: var(--white);
 }
 
+/* Tap an appointment to mark it done, tap again to undo */
+.work-item[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.work-item.is-done {
+  background: var(--grey);
+  box-shadow: none;
+  opacity: 0.55;
+}
+.work-item.is-done .work-what b,
+.work-item.is-done .work-time {
+  text-decoration: line-through;
+}
+.work-item.is-done .work-time::after {
+  content: " \2713";
+}
+
 .work-time {
   flex: 0 0 5.2rem;
   font-family: "Fredoka", "Segoe UI", Roboto, Arial, sans-serif;

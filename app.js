@@ -417,6 +417,15 @@ function showEstimate() {
   show("est-cat-long", answers.coat !== "SHORT HAIR");
 
   document.getElementById("est-price").textContent = answers.weightPrice || "";
+
+  // When a consult is REQUIRED, say so (instead of "a free consultation is available").
+  const needsConsult = result.kind === "consult";
+  document.getElementById("est-consult-note").textContent = needsConsult
+    ? "A FREE consultation is required before booking full service. We'll give you an accurate price then."
+    : "Schedule a FREE consultation and receive a more accurate price estimate for your pet.";
+  document.getElementById("ack-price-text").textContent = needsConsult
+    ? "I understand a consultation is required before booking full service, and my pet's price may be higher than this estimate."
+    : "I understand my pet's price may be higher than this estimate, and that a FREE consultation is available for a more accurate estimate before booking.";
 }
 
 // One line for your sheet describing the recommendation.
@@ -1139,6 +1148,18 @@ document.getElementById("request-form").addEventListener("submit", async functio
 // who else is working and from when to when, and (Staff 2) open requests.
 let workDay = "";   // the day showing on WORK ("" = today)
 
+// Appointments marked done on the WORK page (this device only), e.g. { "2026-12-01|9:00 AM|Riot|...": true }.
+// Days before today are dropped so the list never grows.
+const DONE_KEY = "crzy4k9s-work-done";
+function doneWork() {
+  try { return JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch (e) { return {}; }
+}
+function saveDoneWork(all) {
+  const today = returning && returning.staff && returning.staff.work && returning.staff.work.date;
+  Object.keys(all).forEach(function (k) { if (today && k.slice(0, 10) < today) delete all[k]; });
+  try { localStorage.setItem(DONE_KEY, JSON.stringify(all)); } catch (e) { /* storage blocked: still works until the page closes */ }
+}
+
 // "2026-12-01" + 1 → "2026-12-02"
 function shiftDate(date, n) {
   const d = date.split("-").map(Number);
@@ -1171,6 +1192,25 @@ function showWork() {
   day.schedule.forEach(function (appt) {
     const li = document.createElement("li");
     li.className = "work-item";
+    // Tap to mark done (greyed out), tap again to undo. Saved on this device only.
+    const doneKey = workDay + "|" + appt.time + "|" + (appt.pet || "") + "|" + appt.service;
+    li.tabIndex = 0;
+    li.setAttribute("role", "button");
+    const paintDone = function () {
+      const isDone = !!doneWork()[doneKey];
+      li.classList.toggle("is-done", isDone);
+      li.setAttribute("aria-pressed", isDone ? "true" : "false");
+    };
+    const flipDone = function () {
+      const all = doneWork();
+      if (all[doneKey]) delete all[doneKey]; else all[doneKey] = true;
+      saveDoneWork(all);
+      paintDone();
+    };
+    li.addEventListener("click", flipDone);
+    li.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipDone(); }
+    });
     const time = document.createElement("span");
     time.className = "work-time";
     time.textContent = appt.time;
@@ -1179,9 +1219,11 @@ function showWork() {
     const pet = document.createElement("b");
     pet.textContent = appt.pet || "Pet not listed";
     const service = document.createElement("small");
-    service.textContent = appt.service;
+    service.textContent = appt.personal ? "Personal · " + appt.service : appt.service;
+    if (appt.personal) li.classList.add("is-personal");
     what.append(pet, service);
     li.append(time, what);
+    paintDone();
     list.appendChild(li);
   });
   document.getElementById("work-none").hidden = day.schedule.length > 0;
@@ -1192,7 +1234,11 @@ function showWork() {
     const li = document.createElement("li");
     const who = document.createElement("b");
     who.textContent = s.who;
-    li.append(who, " " + s.from + " – " + s.to);
+    // Working hours, or "not working" when they only have a personal appointment.
+    li.append(who, s.from ? " " + s.from + " – " + s.to : " · not working");
+    (s.personal || []).forEach(function (x) {
+      li.append(" · Personal " + x.time + (x.pet ? " (" + x.pet + ")" : ""));
+    });
     snap.appendChild(li);
   });
   document.getElementById("snap-none").hidden = day.snapshot.length > 0;

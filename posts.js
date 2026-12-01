@@ -21,6 +21,84 @@
 
 const POSTS = [
   {
+    "title": "Fleas: why a flea bath isn't enough",
+    "date": "2026-12-01",
+    "tags": [
+      "Dog Grooming",
+      "Cat Grooming",
+      "Informative"
+    ],
+    "keywords": "flea fleas flea bath eggs larvae flea dirt tapeworm",
+    "image": "",
+    "imageDog": {
+      "src": "images/d-bowafterbath.webp",
+      "alt": "A freshly bathed dog wearing a bow"
+    },
+    "imageCat": {
+      "src": "images/c-shauntrabath.webp",
+      "alt": "Shauntra smiling while bathing a kitten"
+    },
+    "body": [
+      {
+        "p": "Finding a flea on your {pet} can feel like an emergency, and a flea bath is often the first thing people reach for. Here's why that alone won't solve the problem."
+      },
+      {
+        "h": "What you see is only about 5%"
+      },
+      {
+        "p": "Adult fleas on your {pet} are only about 5% of the problem. The rest are eggs, larvae and pupae (cocoons) hiding in bedding, carpets, rugs and furniture around your home."
+      },
+      {
+        "list": [
+          "Eggs, about 50%: they fall off your {pet} wherever they go. One female flea can lay around 2,000 eggs in her lifetime.",
+          "Larvae, about 35%: hiding deep in carpets, cracks and bedding, away from the light.",
+          "Pupae, about 10%: protected in a cocoon, they can wait weeks or even months for a host to walk by.",
+          "Adults, about 5%: the ones you actually see."
+        ]
+      },
+      {
+        "p": "In a typical home, the whole cycle takes about 3 to 6 weeks, and it keeps going until it's broken."
+      },
+      {
+        "h": "Why a flea bath doesn't work"
+      },
+      {
+        "p": "A bath can wash away the adult fleas on your {pet} that day. It does nothing for the eggs, larvae and pupae in your home, and those keep hatching into new fleas that jump right back on. Breaking the cycle means treating your {pet} AND your home, and the best plan comes from your vet."
+      },
+      {
+        "h": "Signs to look for"
+      },
+      {
+        "list": [
+          "Scratching, biting or licking, especially around the lower back and the base of the tail",
+          "Tiny dark specks (flea dirt) in the coat. On a damp white paper towel, flea dirt turns reddish-brown",
+          "Red bumps, scabs or hair loss",
+          "Fleas moving through the coat",
+          "Small, rice-like segments near the tail (fleas can spread tapeworms)"
+        ]
+      },
+      {
+        "p": "For cats, fleas are a much bigger concern than ticks. Fleas can take over a home, and even indoor cats can get them, carried in on people or other pets. Never use dog flea products on cats: some contain ingredients that are toxic to cats.",
+        "only": [
+          "cat",
+          "all"
+        ]
+      },
+      {
+        "h": "Our flea policy"
+      },
+      {
+        "p": "We can't groom a {pet} with fleas. If we find fleas during a visit, we'll send your {pet} home and recommend calling your vet for treatment."
+      },
+      {
+        "p": "Flea eggs fall off wherever a {pet} goes, so please be respectful of the other pets who visit our salon. If you know your {pet} has fleas, contact your vet first, and rebook with us once they're cleared."
+      },
+      {
+        "p": "We can't diagnose or treat fleas. Please talk to your vet about the right treatment and prevention for your {pet}."
+      }
+    ]
+  },
+  {
     "title": "Seasonal allergies vs. food allergies",
     "date": "2026-11-30",
     "tags": [
@@ -84,12 +162,13 @@ const POSTS = [
       }
     ],
     "imageDog": {
-      "src": "images/d-topcoat.webp",
-      "alt": "A fluffy black and white dog sitting on the grooming table"
+      "src": "images/d-redpaw.webp",
+      "alt": "A red mark on a dog's paw, between the toes",
+      "full": true
     },
     "imageCat": {
-      "src": "images/c-skindeep.webp",
-      "alt": "A wet tabby cat resting on the grooming table during a bath"
+      "src": "images/c-kittytoy.webp",
+      "alt": "An orange kitten sniffing a colourful toy on the grooming table"
     }
   },
   {
@@ -146,16 +225,16 @@ const POSTS = [
     ],
     "body": [
       {
-        "p": "Almost 20 years ago, Shauntra wasn't looking to groom cats at all."
+        "p": "Shauntra wasn't looking to groom cats at all."
       },
       {
-        "p": "She was working at Holland Landing Animal Hospital, and the demand for a cat groomer was so great that they were desperate for one. Shauntra even said to the owner at the time, Dr. Watson, \"If you need someone who grooms cats, maybe I'm not the best fit...\""
+        "p": "She started out at Goldenvale Veterinary Hospital, grooming alongside her mentor, Jane, at the same time I was working with Dr. Teasdale, the former vet and owner, and in their kennels. (She started the week after me!) Jane was always close by. She's a wonderful groomer and a good friend to this day, but she just wasn't as comfortable with cats, and her words of caution stuck with Shauntra: cats' thin skin, their stress, their unpredictable reactions, their matting. It all sounded pretty scary!"
       },
       {
-        "p": "Her mentor at the time, a wonderful local groomer and a good friend to this day, just wasn't as comfortable with cats. Her words of caution stuck with Shauntra: cats' thin skin, their stress, their unpredictable reactions, their matting. It all sounded pretty scary!"
+        "p": "Later, at Holland Landing Animal Hospital, the demand for a cat groomer was so great that they were desperate for one. Shauntra even said to the owner at the time, Dr. Watson, \"If you need someone who grooms cats, maybe I'm not the best fit...\" This time, she'd be on her own."
       },
       {
-        "p": "Shauntra and I both remember that first cat groom like it was yesterday. She was TERRIFIED. I had experience handling cats from my work with Dr. Teasdale, the former vet and owner of Goldenvale Vet, and in their kennels. So I snuggled our very first kitty client close, kept them calm and feeling safe, and helped Shauntra stay calm too while she did the haircut."
+        "p": "Shauntra and I both remember that first cat groom on her own like it was yesterday. She was TERRIFIED. I had experience handling cats from my time at Goldenvale, so I snuggled our very first kitty client close, kept them calm and feeling safe, and helped Shauntra stay calm too while she did the haircut."
       },
       {
         "p": "Looking back today, the practices we used then are even scarier. Today, we would never! But it's true: you don't know what you don't know, and we were doing the best we could with the information we had."
@@ -166,7 +245,7 @@ const POSTS = [
         "caption": "Back at Holland Landing Animal Hospital, when Shauntra was proud of her lion cuts."
       },
       {
-        "p": "Fast forward almost 20 years, and Shauntra says cat grooming is her happy place. Her cat grooming skills are truly UNREAL. She's not fearful, and she's never forceful. She really is the cat whisperer."
+        "p": "Fast forward over 15 years, and Shauntra says cat grooming is her happy place. Her cat grooming skills are truly UNREAL. She's not fearful, and she's never forceful. She really is the cat whisperer."
       },
       {
         "p": "Even combing: I comb a cat and get nothing out. Shauntra combs the same cat and gets a whole other cat! That technique has been honed over many years, and it shows in every cat she sees."
@@ -327,7 +406,7 @@ const POSTS = [
         ]
       },
       {
-        "p": "Shauntra does our full cat grooms: the bath, combing and dematting, and any trimming or shaving if it's truly needed. Shauntra and Ellice both offer cat nail trims, and Ellice offers eye and ear cleaning. Ellice can comb, too, but for combing, Shauntra is who you want. Your money is better spent with her!",
+        "p": "Shauntra does our full cat grooms: the bath, combing and dematting, and any trimming or shaving if it's truly needed. Shauntra and Ellice both offer cat nail trims, and Ellice offers eye and ear cleaning. Ellice offers combing too, of course! But with Shauntra's expertise and technique, your money is better spent with her when it comes to cat combing.",
         "only": [
           "cat",
           "all"
@@ -424,6 +503,10 @@ const POSTS = [
         "p": "We can't diagnose or give medical advice. We'll always point out what we see, and we recommend checking with your vet."
       },
       {
+        "img": "images/sickskin2.webp",
+        "alt": "A red, crusty sore on the skin, partly hidden by long hair"
+      },
+      {
         "list": [
           "Ears: redness, smell, discharge or head shaking",
           "Red or irritated spots: crusts, bumps, hair loss or odour",
@@ -482,7 +565,22 @@ const POSTS = [
         ]
       },
       {
+        "img": "images/skinlesion.webp",
+        "alt": "A round red patch on pink skin, with dark hair around it",
+        "only": [
+          "cat"
+        ]
+      },
+      {
         "p": "Skin problems tend to spread and get worse with age if left alone. Our hydro-ozone bath can deeply cleanse skin folds and soothe the skin as part of their care, alongside your vet's treatment.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "img": "images/skinlesion.webp",
+        "alt": "A round red patch on pink skin, with dark hair around it",
         "only": [
           "dog",
           "all"
@@ -669,7 +767,7 @@ const POSTS = [
         ]
       },
       {
-        "p": "Not every {pet} likes the spray bottle. Cats especially (and many dogs) won't tolerate being sprayed, and the sound alone can send a cat running. [[If your dog is one of them, put|Avoid spraying near your cat. Instead, put|If yours is one of them, put]] some on clean hands and smooth it on, or use a dropper bottle for silent application right onto the skin."
+        "p": "[[Not every dog likes the spray bottle. Many dogs won't tolerate being sprayed. If yours is one of them, put|Not every cat likes the spray bottle. Most cats won't tolerate being sprayed, and the sound alone can send them running, so avoid spraying near your cat. Instead, put|Not every pet likes the spray bottle. Cats especially (and many dogs) won't tolerate being sprayed, and the sound alone can send a cat running. If yours is one of them, put]] some on clean hands and smooth it on, or use a dropper bottle for silent application right onto the skin."
       },
       {
         "h": "Benefits"
@@ -715,13 +813,13 @@ const POSTS = [
         ]
       },
       {
-        "p": "Ever wonder if cats get hair in their eyes during grooming? Of course they do! We don't trim around cats' faces, but hair can still find its way in with all the combing and deshedding that comes with a good groom.",
+        "p": "Ever wonder if cats get hair in their eyes during grooming? Of course they do! With all the combing and deshedding that comes with a good groom, hair can find its way in.",
         "only": [
           "cat"
         ]
       },
       {
-        "p": "This one started with Ellice. Our Boston Terrier, Orka, had a lot of eye issues over the years, and caring for her eyes is what led Ellice to start using eye lubricant in the salon. Now it's standard practice for us, cats included. A little eye lube flushes out any stray hair and keeps their eyes comfortable and protected.",
+        "p": "This one started with Ellice. Our Boston Terrier, Orka, had a lot of eye issues over the years, and caring for her eyes is what led Ellice to start using eye lubricant in the salon. Now it's standard practice for us. A little eye lube flushes out any stray hair and keeps their eyes comfortable and protected.",
         "only": [
           "cat"
         ]
@@ -766,7 +864,7 @@ const POSTS = [
         ]
       },
       {
-        "p": "We use it for cats, too. Flat-faced breeds like Persians and Himalayans have big, prominent eyes that need a little extra care. Not to brag, but we have two different kinds of eye lube, and we can double up for extra hydration and protection.",
+        "p": "Flat-faced breeds like Persians and Himalayans have big, prominent eyes that need a little extra care. Not to brag, but we have two different kinds of eye lube, and we can double up for extra hydration and protection.",
         "only": [
           "cat"
         ]
@@ -798,6 +896,12 @@ const POSTS = [
       },
       {
         "p": "Hand-strippable coats, like Perle's, are the exception. New hair can only grow once the old hair is pulled out from the root. If I bathed her first and then pulled all that hair out, it would pull oil (sebum) out with it, and she wouldn't be clean. Not just her hair: her skin wouldn't be clean either, which raises her risk of skin imbalances over time."
+      },
+      {
+        "p": "Cats get worked on before their bath too, for a similar reason. Their coats are dense and greasy, and combing pulls out so much sebum, dirt and debris. If we bathed first and combed after, all of that would come out after the bath, and they wouldn't really be clean.",
+        "only": [
+          "all"
+        ]
       },
       {
         "p": "Now, I know she doesn't look like what most people picture when they hear \"hand stripping\": a harsh, rough, wiry coat. That's exactly why knowing your hair and skin science is so important!"
@@ -840,6 +944,11 @@ const POSTS = [
       },
       {
         "p": "It's super common, and SO itchy. No wonder some {pets} seem like they're trying to chew their feet off!"
+      },
+      {
+        "img": "images/d-orangenailbed.webp",
+        "alt": "A white dog paw held open to show orange-brown staining around the nail beds",
+        "caption": "Orange-brown staining around the nail beds."
       },
       {
         "h": "What it looks like"
@@ -921,6 +1030,24 @@ const POSTS = [
         ]
       },
       {
+        "h": "Thick nails hurt too",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "Length isn't the only problem. When the old layers aren't being shed, cat nails can thicken. Thick nails can't retract properly, and that can be painful.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "If your cat isn't scratching or using their nails, no matter what you offer, check with your vet. Conditions like arthritis can play a part, especially in senior cats.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
         "p": "OUCH! Long nails are painful. They press back into the foot with every step, and many dogs start rocking back on their feet, adjusting their stance to relieve the pressure.",
         "only": [
           "dog",
@@ -936,6 +1063,15 @@ const POSTS = [
       },
       {
         "p": "Nails are always growing, and so is the quick, the part we can't cut without bleeding. Unless they're worn down by lots of walking on concrete or asphalt, running on interlock, or digging, they get long quickly. Nails should be trimmed at least once a month, and some pups benefit from weekly trims.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "img": "images/d-nailsbeforeafter.webp",
+        "alt": "Very long, curled dog nails before a trim (left) and neat nails after (right)",
+        "caption": "Before and after a nail trim.",
         "only": [
           "dog",
           "all"
@@ -985,6 +1121,12 @@ const POSTS = [
     "body": [
       {
         "p": "Ticks are just about everywhere, and they pose a serious threat to our {pets}. Their small size makes them easy to miss, and in Ontario they're on the rise. Blacklegged (deer) ticks, the ones that can carry Lyme disease, keep spreading into new areas."
+      },
+      {
+        "p": "Yes, even indoor cats can end up with a tick. It's less likely, but ticks can hitch a ride inside on people or other pets, or come in through open windows and doors.",
+        "only": [
+          "cat"
+        ]
       },
       {
         "img": "images/d-tinytick.webp",
@@ -1037,7 +1179,7 @@ const POSTS = [
         "h": "1. Shave without real need"
       },
       {
-        "p": "We aim to avoid shaving unless it's absolutely necessary, and we'll refuse to shave without real need. There are always exceptions, like severe matting or a medical need. It's very much based on what each {pet} needs, and what we think is safe and best for them and their family. Hair is protection. It shields the skin and plays a crucial role in temperature regulation: hot or cold, inside or out."
+        "p": "We aim to avoid shaving unless it's absolutely necessary, and we'll refuse to shave without real need. There are always exceptions, like severe matting or a medical need. It's always based on what each {pet} needs, and we'll talk it through with you to find what's safest for them. Hair is protection. It shields the skin and plays a crucial role in temperature regulation: hot or cold, inside or out."
       },
       {
         "h": "2. Premix products or use a bathing system"
@@ -1214,7 +1356,7 @@ const POSTS = [
     }
   },
   {
-    "title": "Most {pets} don't need haircuts",
+    "title": "[[Most dogs don't need haircuts|Cats don't need haircuts!|Most pets don't need haircuts]]",
     "date": "2026-11-28",
     "tags": [
       "Dog Grooming",
@@ -1269,6 +1411,18 @@ const POSTS = [
         ]
       },
       {
+        "h": "Unless... does my cat need a haircut?",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "Not unless there's a medical reason, or severe matting that can't otherwise be humanely resolved.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
         "h": "Why [[I dislike|we dislike|I dislike]] removing hair without cause"
       },
       {
@@ -1318,10 +1472,36 @@ const POSTS = [
     ],
     "body": [
       {
-        "p": "MOST PEOPLE THINK the hair gets a little too long, starts to tangle, wraps around itself, and EVENTUALLY mats. And sometimes that's true."
+        "p": "MOST PEOPLE THINK the hair gets a little too long, starts to tangle, wraps around itself, and EVENTUALLY mats. And sometimes that's true.",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
-        "p": "But MORE OFTEN, there's a lot more hair growing in than is being shed or brushed out. It gets backed up, kind of like a traffic jam, and quickly gets compressed with less and less room to move, while even more hair is on its way in. That's why matting so often happens at the skin, not at the ends."
+        "p": "But MORE OFTEN, there's a lot more hair growing in than is being shed or brushed out. It gets backed up, kind of like a traffic jam, and quickly gets compressed with less and less room to move, while even more hair is on its way in. That's why matting so often happens at the skin, not at the ends.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "p": "MOST PEOPLE THINK the hair gets a little too long, starts to tangle, wraps around itself, and EVENTUALLY mats. For cats, that's almost never the case.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "All cats, with a few exceptions, have a medium coat, and their hair is DENSE: so many follicles per square centimetre, and so many hairs per follicle, more than many dense dog breeds.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "Grease plays a HUGE role too. Cats are naturally greasy, and their own \"grooming\" adds saliva to the mix. All that oil glues shedding hair together right at the skin. That's why cat mats form so incredibly tight: the matting literally starts at the skin.",
+        "only": [
+          "cat"
+        ]
       },
       {
         "p": "So it's not a length issue. It's a DENSITY issue."
@@ -1346,13 +1526,49 @@ const POSTS = [
         "p": "It's also why [[I don't|we don't|I don't]] like trimming coats that shed. Trimming doesn't stop new hair from coming in. The shed hair has even less room to move, so it mats even closer to the skin."
       },
       {
-        "h": "Tangled undercoat vs. dreadlocks"
+        "h": "Tangled undercoat vs. dreadlocks",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
-        "p": "What most people (and many groomers) call matting is usually tangled undercoat. It behaves like matting, in the sense that the comb hits it and stops dead. But this hair WANTS to shed. With the right hydration, products and technique, it comes apart without pulling or force."
+        "p": "What most people (and many groomers) call matting is usually tangled undercoat. It behaves like matting, in the sense that the comb hits it and stops dead. But this hair WANTS to shed. With the right hydration, products and technique, it comes apart without pulling or force.",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
-        "p": "A true dreadlock is different. Its centre isn't undercoat like these tangles. It's solid, like an actual dreadlock, and it just about can't be combed out. Even severe undercoat matting is still different from a dreadlock."
+        "p": "A true dreadlock is different. Its centre isn't undercoat like these tangles. It's solid, like an actual dreadlock, and it just about can't be combed out. Even severe undercoat matting is still different from a dreadlock.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "h": "Dry skin? Or dandruff?",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "Black cats are the easiest place to see this. A cat gets bathed, and a few days later there are visible flakes, so it gets called dry skin. But a bath fixes dry skin easily, even without conditioner, since so many products today have conditioners built in. Flakes that come back and seem STICKY and hard to get rid of are often dandruff, a sign of yeast that keeps GROWING. It's not dry skin, it's dandruff, and it's just more visible on black cats. If it keeps coming back, let us know, and check with your vet.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "h": "Why we comb BEFORE the bath",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "This is also why we work on cats before their bath. Combing pulls out so much sebum, dirt and debris. If we bathed first and combed after, all of that would come out after the bath, and they wouldn't really be clean.",
+        "only": [
+          "cat"
+        ]
       },
       {
         "h": "What about keeping cool?"
@@ -1374,7 +1590,7 @@ const POSTS = [
     }
   },
   {
-    "title": "Dematting over shaving, all day",
+    "title": "Combing over shaving, all day",
     "date": "2026-11-28",
     "tags": [
       "Dog Grooming",
@@ -1404,7 +1620,7 @@ const POSTS = [
         "p": "[[I LOVE knowing I'm|We LOVE knowing we're|I LOVE knowing I'm]] working toward a better groom tomorrow: an easier groom, and a more comfortable, well-protected {pet}."
       },
       {
-        "p": "For cats, combing and dematting is Shauntra's specialty. She's been perfecting her technique for almost 20 years.",
+        "p": "For cats, combing and dematting is Shauntra's specialty. She's been perfecting her technique for over 15 years.",
         "only": [
           "cat"
         ]
@@ -1413,7 +1629,17 @@ const POSTS = [
         "h": "Isn't dematting cruel?"
       },
       {
-        "p": "Only if it's done roughly, ripping through the coat and pulling on the {pet} and their skin. Take your time, use quality products, and use the RIGHT TOOLS for the job. A true dreadlock takes a long time to form, and it just about can't be combed out, so that's when shaving is the kinder choice. But most of what people call matting is really tangled undercoat that WANTS to shed, and with patience and the right tools, it comes out."
+        "p": "Only if it's done roughly, ripping through the coat and pulling on the {pet} and their skin. Take your time, use quality products, and use the RIGHT TOOLS for the job. A true dreadlock takes a long time to form, and it just about can't be combed out, so that's when shaving is the kinder choice. But most of what people call matting is really tangled undercoat that WANTS to shed, and with patience and the right tools, it comes out.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "p": "Only if it's done roughly, ripping through the coat and pulling on the cat and their skin. Take your time, use quality products, and use the RIGHT TOOLS for the job. Most of what people call matting is really tangled undercoat that WANTS to shed, and with patience and the right tools, it comes out.",
+        "only": [
+          "cat"
+        ]
       },
       {
         "p": "Shaving isn't always the gentler option, either. A {pet} has to stand and tolerate a vibrating tool all over their body, plus scissoring and more. Combing can often be done while the {pet} lies down, at a slower, gentler pace."
@@ -1442,6 +1668,12 @@ const POSTS = [
     "body": [
       {
         "p": "Spoiler: THEY ALL SHED. Even the {pets} that \"don't.\""
+      },
+      {
+        "p": "Even hairless breeds shed: they shed skin cells instead of hair. And hairless cats need a TON of grease for protection. Ask any Sphynx owner about the oil spots their cat leaves around the house!",
+        "only": [
+          "cat"
+        ]
       },
       {
         "p": "Shedding plays a crucial role in healthy skin and coat. Hair is constantly being replaced and replenished, and the old stuff has to go somewhere, right?"
@@ -1521,6 +1753,12 @@ const POSTS = [
         "p": "Skin renews itself about every 3 weeks. In with the new, out with the old! But where does the old go? Some dead skin cells and hair end up in bedding and on floors. A lot of it stays on your {pet} and builds up over time."
       },
       {
+        "p": "We want to get to that build-up before they do! Cats don't really groom themselves clean, and we don't want them needing to: all that licking and swallowing leads to hairballs and more.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
         "p": "The more build-up, the harder it is for the skin to stay balanced: its pH, its oil production, and its bacteria and yeast. All of these make or break skin issues, and they play a HUGE role in environmental allergies."
       },
       {
@@ -1547,8 +1785,8 @@ const POSTS = [
       "alt": "A wet cat in a happy hoodie after a bath"
     },
     "imageDog": {
-      "src": "images/d-bowafterbath.webp",
-      "alt": "A small dog with a pink bow resting on the table after a bath"
+      "src": "images/d-lillybath.webp",
+      "alt": "A small wet dog covered in bubbles, licking her nose in the tub"
     }
   },
   {
@@ -1620,18 +1858,6 @@ const POSTS = [
       },
       {
         "p": "Cats are extremely sensitive, with very thin skin. Their coat is insulation, and insulation works both ways: it keeps them warm, and it helps keep them cool. Without it, heat can build up or escape quickly, and a cat has very little control over that beyond moving rooms or finding a warm spot."
-      },
-      {
-        "h": "What about \"shock\" after shaving?"
-      },
-      {
-        "p": "You may have read that cats can go into shock after being shaved. What's far more common is stress: hiding, acting aloof, walking oddly, licking, shivering from the cold, or housemates hissing at the \"new\" cat. It usually settles within 24 to 72 hours with a warm, quiet space, no forced handling and slow reintroductions."
-      },
-      {
-        "p": "True medical shock is possible, but uncommon. It's caused by stress on an underlying condition or injury, not by losing fur. Heart disease (hypertrophic cardiomyopathy, or HCM) is common in cats and often has no outward signs, and mats can hide wounds or tears in thin skin. That's why fearful or senior cats can benefit from a vet check, or vet-supervised sedation, before a big groom."
-      },
-      {
-        "p": "If your cat has pale gums, laboured or open-mouth breathing, cold limbs, collapses, or is very lethargic, see a vet immediately."
       },
       {
         "p": "They need regular baths to remove and REPLACE their oil (we don't want to strip what relies on oil to function), combing and deshedding to prevent matting, shedding and hairballs, plus nail trims and eye and ear cleaning."
@@ -1888,12 +2114,12 @@ const POSTS = [
       },
       {
         "list": [
-          "We're pet parents first. Riot and Bruiser (Boston Terrier littermates) are our babies <3",
+          "[[We're pet parents first. Riot and Bruiser (Boston Terrier littermates) are our babies <3|We're pet parents first, and we love our animals just like you love yours <3|We're pet parents first. Riot and Bruiser (Boston Terrier littermates) are our babies <3]]",
           "We're pet CPR certified",
           "We never force your {pet}, and we'll always tell you about any changes, concerns or signs of stress we notice",
           "We keep a clean, comfortable space with well-maintained, up-to-date tools",
           "We're always learning and growing our knowledge. Ellice is certified in Iv San Bernard skin and coat science and continues her advanced training",
-          "Shauntra has been grooming cats for almost 20 years. She's our resident cat whisperer: calm, patient, and never forceful. She does our full cat grooms. Shauntra and Ellice both offer cat nail trims, and Ellice also offers eye and ear cleaning",
+          "Shauntra has been grooming cats for over 15 years. She's our resident cat whisperer: calm, patient, and never forceful. She does our full cat grooms. Shauntra and Ellice both offer cat nail trims, and Ellice also offers eye and ear cleaning",
           "We have a combined 35 years of experience as animal professionals",
           "We're long-time Holland Landing locals. We worked at Holland Landing Animal Hospital from 2014 to 2019, and we still partner with them for sedated grooms",
           "We've been at our current location for over 7 years",
@@ -1937,7 +2163,7 @@ const POSTS = [
     ],
     "body": [
       {
-        "p": "Shauntra and I (Ellice) both began our grooming careers in a veterinary clinic, working out of Holland Landing Animal Hospital from 2014 to 2019 before moving to our current location."
+        "p": "Shauntra and I (Ellice) both began our careers in veterinary clinics: first at Goldenvale Veterinary Hospital, then at Holland Landing Animal Hospital from 2014 to 2019, before moving to our current location."
       },
       {
         "p": "We asked around to our veterinarian friends, and the general consensus is, unfortunately, no. Cosmetic teeth cleaning for {pets} isn't necessarily safe, or effective."
@@ -2059,6 +2285,14 @@ const POSTS = [
           {
             "src": "images/cutedogpostgroominbowtie.webp",
             "alt": "A fluffy white dog in a blue bow tie after a groom",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/stormyglasses.webp",
+            "alt": "A fluffy dog in sunglasses posing in front of flowers",
             "only": [
               "dog",
               "all"

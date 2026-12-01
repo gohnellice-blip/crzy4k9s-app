@@ -1508,7 +1508,11 @@ function buildFeed() {
       item.dataset.cat = post.tags.indexOf("Cat Grooming") !== -1 ? "1" : "";
       item.dataset.head = searchWords(say(post.title) + " " + (post.keywords || "")).join(" ");
       item.dataset.text = searchWords(say(post.title) + " " + shownTags.join(" ") + " " + (post.keywords || "") + " " +
-        blocks.map(function (b) { return say(b.p || b.h || (b.list || []).join(" ") || ""); }).join(" ")).join(" ");
+        blocks.map(function (b) {
+          // Gallery photos are found by their descriptions.
+          if (b.gallery) return b.gallery.map(function (g) { return say(g.alt || ""); }).join(" ");
+          return say(b.p || b.h || (b.list || []).join(" ") || "");
+        }).join(" ")).join(" ");
       const summary = document.createElement("summary");
 
       // Photo if there is one; otherwise the spotted banner with the paw.
@@ -1586,6 +1590,27 @@ function buildFeed() {
           body.appendChild(fig);
           return;
         }
+        // A photo gallery: { gallery: [{ src: "images/...", alt: "...", only: ["dog"] }, ...] }
+        // Tap a photo to see it bigger.
+        if (block.gallery) {
+          const grid = document.createElement("div");
+          grid.className = "post-gallery";
+          block.gallery.filter(function (g) { return blockShows(g, kind); }).forEach(function (g) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "gallery-item";
+            const pic = document.createElement("img");
+            pic.src = g.src;
+            pic.alt = say(g.alt || "");
+            pic.loading = "lazy";
+            pic.addEventListener("error", function () { btn.remove(); }, { once: true });
+            btn.appendChild(pic);
+            btn.addEventListener("click", function () { openPhoto(g.src, say(g.alt || "")); });
+            grid.appendChild(btn);
+          });
+          body.appendChild(grid);
+          return;
+        }
         // A bullet list: { list: ["...", "..."] }
         if (block.list) {
           const ul = document.createElement("ul");
@@ -1635,6 +1660,33 @@ function buildFeed() {
       item.appendChild(body);
       feed.appendChild(item);
     });
+}
+
+/* ---------------- Photo viewer (gallery) ---------------- */
+
+// Shows one photo big, over the page. Tap anywhere, or press Escape, to close it.
+function openPhoto(src, caption) {
+  const viewer = document.createElement("div");
+  viewer.className = "photo-viewer";
+  viewer.setAttribute("role", "dialog");
+  viewer.setAttribute("aria-label", caption || "Photo");
+  const pic = document.createElement("img");
+  pic.src = src;
+  pic.alt = caption || "";
+  const cap = document.createElement("p");
+  cap.textContent = caption || "";
+  const hint = document.createElement("p");
+  hint.className = "photo-viewer-hint";
+  hint.textContent = "Tap anywhere to close";
+  viewer.append(pic, cap, hint);
+  const close = function () {
+    viewer.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = function (e) { if (e.key === "Escape") close(); };
+  viewer.addEventListener("click", close);
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(viewer);
 }
 
 /* ---------------- Searching the posts ---------------- */

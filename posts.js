@@ -21,6 +21,70 @@
 
 const POSTS = [
   {
+    "title": "Seasonal allergies vs. food allergies",
+    "date": "2026-11-30",
+    "tags": [
+      "Dog Grooming",
+      "Cat Grooming",
+      "Informative"
+    ],
+    "image": "",
+    "body": [
+      {
+        "p": "Itchy skin, red ears, chewed feet... When a {pet} has skin trouble, food often gets the blame. Food allergies are real, but in our experience, and according to veterinary research, they're behind far fewer skin issues than most people think."
+      },
+      {
+        "h": "Environmental allergies are MUCH more common"
+      },
+      {
+        "p": "Environmental allergies (often called seasonal allergies), to things like pollen, grass, dust and mould, cause most allergy-related skin issues. Food allergies make up a minority: research puts them at roughly 10 to 25% of {pets} with allergic skin disease."
+      },
+      {
+        "h": "How they tend to look different"
+      },
+      {
+        "list": [
+          "Environmental allergies come and go. The skin gets a little better, then a little worse, day to day and week to week, often flaring with the seasons or after time outdoors.",
+          "Food allergies don't take breaks. As long as the {pet} keeps eating the food, the itch stays steady, all year long.",
+          "When food allergies do affect the skin, they can be severe. The face, ears, feet and rear end can become raw and lose hair."
+        ]
+      },
+      {
+        "h": "Age plays a role"
+      },
+      {
+        "p": "In our experience, skin issues often become more noticeable and persistent around 6 to 7 years of age. As {pets} get older, their skin's ability to heal slows down, and stress can add to it. That's one more reason we focus on prevention early."
+      },
+      {
+        "h": "Think it's food? Do it properly"
+      },
+      {
+        "p": "The only reliable way to know is a strict elimination diet trial, guided by your vet. That means a novel protein (one your {pet} has never eaten) or a special hydrolyzed diet, and NOTHING else. No treats, no table scraps, no flavoured chews or medications."
+      },
+      {
+        "list": [
+          "Plan for at least 8 weeks. Most food-allergic {pets} improve within 5 to 8 weeks, and some take longer.",
+          "If the skin improves, the old food is brought back. If the itch returns, then settles again on the trial diet, that's how a food allergy is confirmed.",
+          "Blood, saliva and hair tests for food allergies aren't reliable."
+        ]
+      },
+      {
+        "p": "A food trial is a big commitment, and switching foods back and forth without a plan can make answers harder to find. If your {pet}'s skin issues come and go, it's worth asking your vet whether environmental allergies could be the cause."
+      },
+      {
+        "h": "Where we come in"
+      },
+      {
+        "p": "Whatever the cause, healthy skin is better able to defend itself. Regular bathing, hydration and keeping build-up off the skin all help support the skin barrier, especially during allergy season. Learn more in Itchy feet and orange-brown nail beds.",
+        "linkText": "Itchy feet and orange-brown nail beds",
+        "linkPost": "Itchy feet and orange-brown nail beds"
+      },
+      {
+        "p": "We can't diagnose allergies or recommend diets. Please talk to your veterinarian about any concerns."
+      }
+    ]
+  },
+  {
     "title": "How it all started for Ellice: Scruffy's story",
     "date": "2026-11-28",
     "tags": [
@@ -89,15 +153,20 @@ const POSTS = [
         "p": "Looking back today, the practices we used then are even scarier. Today, we would never! But it's true: you don't know what you don't know, and we were doing the best we could with the information we had."
       },
       {
+        "img": "images/c-shauntralioncut.webp",
+        "alt": "Shauntra smiling and holding a cat with a lion cut",
+        "caption": "Back at Holland Landing Animal Hospital, when Shauntra was proud of her lion cuts."
+      },
+      {
         "p": "Fast forward almost 20 years, and Shauntra says cat grooming is her happy place. Her cat grooming skills are truly UNREAL. She's not fearful, and she's never forceful. She really is the cat whisperer."
       },
       {
         "p": "Even combing: I comb a cat and get nothing out. Shauntra combs the same cat and gets a whole other cat! That technique has been honed over many years, and it shows in every cat she sees."
       }
     ],
-    "image": "images/b-shauntrakitten.webp",
+    "image": "images/c-shauntradesk.webp",
     "imageKind": "cat",
-    "imageAlt": "Shauntra resting her head on the grooming table, face to face with a fluffy kitten"
+    "imageAlt": "Shauntra at the reception desk with Sylvia the cat lying on the keyboard"
   },
   {
     "title": "Our love for grooming is skin deep",
@@ -108,8 +177,8 @@ const POSTS = [
       "Holistic Pet Grooming",
       "Informative"
     ],
-    "image": "images/b-selfie.webp",
-    "imageAlt": "Ellice and Shauntra smiling outside the Crzy4k9s & Cats 2 storefront",
+    "image": "images/d-elliceholding.webp",
+    "imageAlt": "Ellice smiling and holding a fluffy white dog in a red bandana",
     "body": [
       {
         "p": "We care deeply for the {pets} we see, and that care starts with their skin, the body's largest organ."
@@ -178,7 +247,7 @@ const POSTS = [
       "Holistic Pet Grooming",
       "Informative"
     ],
-    "image": "images/b-hairmatters-dog.webp",
+    "image": "images/d-hairmatters43.webp",
     "imageAlt": "A small fluffy dog before and after a groom",
     "body": [
       {
@@ -217,8 +286,7 @@ const POSTS = [
       "Cat Grooming",
       "Informative"
     ],
-    "image": "images/b-daisy.webp",
-    "imageAlt": "A happy golden dog on the grooming table beside a big pile of brushed-out undercoat",
+    "image": "images/notcuttingwhatpayfordog.webp",
     "body": [
       {
         "p": "Great question! Every full groom is nose-to-tail care:"
@@ -236,6 +304,14 @@ const POSTS = [
         "p": "All the bells and whistles, every visit."
       },
       {
+        "img": "images/d-pombeforeafter.webp",
+        "alt": "A black Pomeranian before (top) and after (bottom) a groom",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
         "h": "Who grooms your cat?",
         "only": [
           "cat",
@@ -243,7 +319,7 @@ const POSTS = [
         ]
       },
       {
-        "p": "Shauntra does our full cat grooms: the bath, combing and dematting, and any trimming or shaving if it's truly needed. Ellice offers cat nail trims, plus eye and ear cleaning. Ellice can comb, too, but for combing, Shauntra is who you want. Your money is better spent with her!",
+        "p": "Shauntra does our full cat grooms: the bath, combing and dematting, and any trimming or shaving if it's truly needed. Shauntra and Ellice both offer cat nail trims, and Ellice offers eye and ear cleaning. Ellice can comb, too, but for combing, Shauntra is who you want. Your money is better spent with her!",
         "only": [
           "cat",
           "all"
@@ -253,21 +329,14 @@ const POSTS = [
         "p": "What we don't do: anal gland expression (that's a job for your vet) or teeth brushing. Wondering about teeth? Read our post on cosmetic teeth cleaning.",
         "linkText": "our post on cosmetic teeth cleaning",
         "linkPost": "Cosmetic teeth cleaning for {pets}: is it safe?"
-      },
-      {
-        "img": "images/dognails.webp",
-        "alt": "Four close-ups of neatly trimmed dog nails",
-        "only": [
-          "dog",
-          "all"
-        ]
       }
     ],
     "imageKind": "dog",
     "imageCat": {
       "src": "images/c-drying.webp",
       "alt": "A fluffy cat being gently blow-dried"
-    }
+    },
+    "imageAlt": "A small dog in a red bandana beside a big pile of combed-out undercoat"
   },
   {
     "title": "How often should my {pet} be groomed?",
@@ -296,7 +365,7 @@ const POSTS = [
         "list": [
           "Every 3 weeks: perfect. That's one full skin cycle.",
           "Every 4 weeks: easier to remember, once a month.",
-          "Every 6 weeks: okay."
+          "Every 6 weeks: good."
         ]
       },
       {
@@ -585,11 +654,14 @@ const POSTS = [
       },
       {
         "list": [
-          "Spray onto affected areas.",
+          "Spray onto affected areas, or apply it by hand (see below).",
           "Apply liberally.",
           "Use daily, up to 4 times a day. You can't overdo it!",
           "It works as a detangler, too."
         ]
+      },
+      {
+        "p": "Not every {pet} likes the spray bottle. Cats especially (and many dogs) won't tolerate being sprayed, and the sound alone can send a cat running. [[If your dog is one of them, put|Avoid spraying near your cat. Instead, put|If yours is one of them, put]] some on clean hands and smooth it on, or use a dropper bottle for silent application right onto the skin."
       },
       {
         "h": "Benefits"
@@ -628,7 +700,30 @@ const POSTS = [
     ],
     "body": [
       {
-        "p": "Ever wonder if [[dogs|cats|pets]] get hair in their eyes during grooming? Of course they do! Any time we [[trim|comb or trim|trim]] around the eyes and face, some hair is almost definitely going to get in at some point."
+        "p": "Ever wonder if [[dogs|cats|pets]] get hair in their eyes during grooming? Of course they do! Any time we [[trim|comb or trim|trim]] around the eyes and face, some hair is almost definitely going to get in at some point.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
+        "p": "Ever wonder if cats get hair in their eyes during grooming? Of course they do! We don't trim around cats' faces, but hair can still find its way in with all the combing and deshedding that comes with a good groom.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "p": "This one started with Ellice. Our Boston Terrier, Orka, had a lot of eye issues over the years, and caring for her eyes is what led Ellice to start using eye lubricant in the salon. Now it's standard practice for us, cats included. A little eye lube flushes out any stray hair and keeps their eyes comfortable and protected.",
+        "only": [
+          "cat"
+        ]
+      },
+      {
+        "img": "images/c-shauntraeyes.webp",
+        "alt": "Shauntra gently wiping a fluffy cat's eyes",
+        "only": [
+          "cat"
+        ]
       },
       {
         "img": "images/eye-inflammation.webp",
@@ -640,7 +735,11 @@ const POSTS = [
         ]
       },
       {
-        "p": "We have two Boston Terrier puppies now, and our Boston Terrier Orka had a lot of eye issues over the years. That's what led me to add eye lubricant to my grooming routine, and WHAT A GAME CHANGER! I couldn't believe how much hair I'd been leaving behind in dogs' eyes, and sending them home like that."
+        "p": "We have two Boston Terrier puppies now, and our Boston Terrier Orka had a lot of eye issues over the years. That's what led me to add eye lubricant to my grooming routine, and WHAT A GAME CHANGER! I couldn't believe how much hair I'd been leaving behind in dogs' eyes, and sending them home like that.",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
         "p": "It's one more way I can support the {pets} I see and make sure they're as comfortable as possible."
@@ -738,14 +837,9 @@ const POSTS = [
         "h": "What it looks like"
       },
       {
-        "img": "images/nail-rings.webp",
-        "alt": "A dog's nail with rings left behind",
-        "caption": "Rings left behind on the nail, like the rings in a tree."
-      },
-      {
-        "img": "images/nail-rings-white.webp",
-        "alt": "A white dog nail with rings",
-        "caption": "More rings on a white nail."
+        "img": "images/n-buildup.webp",
+        "alt": "Dark build-up at the base of a dog's nail, with an inflamed nail bed",
+        "caption": "Dark build-up at the base of the nail, with an inflamed nail bed. The photo at the top shows the rings it can leave behind, like the rings in a tree."
       },
       {
         "h": "Why does it happen?"
@@ -793,9 +887,9 @@ const POSTS = [
         "p": "Excessive licking and chewing can also be caused by pain or other medical conditions. Always check with your vet if you're concerned."
       }
     ],
-    "image": "images/n-buildup.webp",
+    "image": "images/nail-rings.webp",
     "imageKind": "dog",
-    "imageAlt": "Dark build-up at the base of a dog's nail, with an inflamed nail bed"
+    "imageAlt": "A dog's nail with rings left behind, like the rings in a tree"
   },
   {
     "title": "Long nails hurt",
@@ -844,7 +938,7 @@ const POSTS = [
       },
       {
         "list": [
-          "Professional nail trims: our monthly nail trim program is $25 plus tax. A single nail trim, or your first visit, is $44 plus tax. Curbside service is available on request.",
+          "Professional nail trims: Ellice does our dog nail trims. Our monthly nail trim program is $25 plus tax. A single nail trim, or your first visit, is $44 plus tax. Curbside service is available on request.",
           "Scratch boards: buy one or make your own. A sliding door with a compartment to hide a treat, topped with sandpaper, then teach your {pet} to dig for it.",
           "Filing, or even a Dremel: safer at home than clipping. Remember, friction makes things hot. Don't hold the Dremel against the nail, or it can burn. Light taps are ideal.",
           "Walks: routine walks on concrete and asphalt can help."
@@ -856,7 +950,7 @@ const POSTS = [
       },
       {
         "list": [
-          "Professional nail trims: Ellice offers cat nail trims. Our monthly nail trim program is $25 plus tax. A single nail trim, or your first visit, is $44 plus tax. Curbside service is available on request.",
+          "Professional nail trims: Shauntra and Ellice both offer cat nail trims. Our monthly nail trim program is $25 plus tax. A single nail trim, or your first visit, is $44 plus tax. Curbside service is available on request.",
           "Scratching posts, or anything that gets them using their claws, helps keep a healthy length."
         ],
         "only": [
@@ -1099,14 +1193,6 @@ const POSTS = [
           "cat",
           "all"
         ]
-      },
-      {
-        "img": "images/beforeandafterozone.webp",
-        "alt": "Before and after of a white dog's belly and groin: thick, red, stained skin on the left, calm pink skin on the right",
-        "only": [
-          "dog",
-          "all"
-        ]
       }
     ],
     "imageKind": "dog",
@@ -1169,7 +1255,7 @@ const POSTS = [
         ]
       },
       {
-        "p": "Iv San Bernard teaches that almost every cat has a medium coat, with lots of soft undercoat. The coat does real work: it helps regulate temperature, protects against the sun, and holds in the skin's natural oils. That's why we groom the coat instead of cutting it.",
+        "p": "Iv San Bernard teaches that almost every cat has a medium coat, with lots of soft undercoat. The exceptions are breeds like the Sphynx and the Rex. The coat does real work: it helps regulate temperature, protects against the sun, and holds in the skin's natural oils. That's why no cat needs a haircut. We groom the coat instead of cutting it.",
         "only": [
           "cat"
         ]
@@ -1210,8 +1296,8 @@ const POSTS = [
       "alt": "A fluffy black cat posing with a pumpkin and skeletons"
     },
     "imageDog": {
-      "src": "images/d-redpoodle.webp",
-      "alt": "A red poodle in a Crzy4k9s bandana after a groom"
+      "src": "images/d-twolooks.webp",
+      "alt": "The same red poodle-type dog in two different trims"
     }
   },
   {
@@ -1230,7 +1316,14 @@ const POSTS = [
         "p": "But MORE OFTEN, there's a lot more hair growing in than is being shed or brushed out. It gets backed up, kind of like a traffic jam, and quickly gets compressed with less and less room to move, while even more hair is on its way in. That's why matting so often happens at the skin, not at the ends."
       },
       {
-        "p": "So it's not a length issue. It's a DENSITY issue. If your {pet} is matting in less than 3 to 4 months, it's probably not about length."
+        "p": "So it's not a length issue. It's a DENSITY issue."
+      },
+      {
+        "p": "If your {pet} is matting in less than 3 to 4 months, it's probably not about length.",
+        "only": [
+          "dog",
+          "all"
+        ]
       },
       {
         "h": "So how does a haircut \"prevent\" matting?"
@@ -1257,7 +1350,7 @@ const POSTS = [
         "h": "What about keeping cool?"
       },
       {
-        "p": "Shaving your {pet} won't keep them cool. A {pet} who's packed with undercoat or matted is more likely to overheat, yes. But a well-maintained coat is insulation that helps them stay cool or warm."
+        "p": "Shaving your {pet} won't keep them cool. A {pet} who's packed with undercoat or matted is more likely to overheat, yes. But a well-maintained coat is insulation, and insulation works both ways: it keeps heat out as well as in. Without it, heat can build up or escape quickly, and your {pet} has very little control over that beyond their immediate surroundings, like moving to another room or finding a warm spot."
       },
       {
         "p": "To solve a problem, you've got to know the cause. A band-aid isn't gonna cut it around here. We get to the ROOT of the problem."
@@ -1268,8 +1361,8 @@ const POSTS = [
       "alt": "A fluffy cat beside a big pile of combed-out undercoat"
     },
     "imageDog": {
-      "src": "images/d-undercoatpile.webp",
-      "alt": "A small dog in a red bandana beside a big pile of combed-out undercoat"
+      "src": "images/d-shedding.webp",
+      "alt": "Two Border Terriers in red bandanas beside a big pile of combed-out undercoat"
     }
   },
   {
@@ -1282,7 +1375,7 @@ const POSTS = [
     ],
     "body": [
       {
-        "p": "[[I hate|We hate|I hate]] shave-downs. We aim to avoid shaving unless it's absolutely necessary, and we'll refuse to shave without real need. There are exceptions, but it always comes down to what's safe and best for your {pet}."
+        "p": "We aim to avoid shaving unless it's absolutely necessary, and we'll refuse to shave without real need. There are exceptions, but it always comes down to what's safe and best for your {pet}."
       },
       {
         "p": "[[I hate|We hate|I hate]] seeing {pets} suffer. [[I hate|We hate|I hate]] watching skin issues start slowly, only to become full-blown, chronic discomfort."
@@ -1346,6 +1439,13 @@ const POSTS = [
         "p": "Shedding plays a crucial role in healthy skin and coat. Hair is constantly being replaced and replenished, and the old stuff has to go somewhere, right?"
       },
       {
+        "p": "The exception: hand-strippable breeds. Their primary hair doesn't fall out on its own when it's done. It has to be pulled (hand stripped) so a new hair can grow in its place.",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
         "p": "Some breeds are GREAT shedders, releasing their hair like champs when they're done with it. Others need a lot more help to keep things moving, because not every coat type can release hair on its own."
       },
       {
@@ -1361,6 +1461,10 @@ const POSTS = [
     "imageCat": {
       "src": "images/c-shedding.webp",
       "alt": "A tabby cat sniffing a pile of brushed-out fur"
+    },
+    "imageDog": {
+      "src": "images/b-daisy.webp",
+      "alt": "Daisy, a golden dog, lying on the grooming table beside a big pile of brushed-out undercoat"
     }
   },
   {
@@ -1388,9 +1492,9 @@ const POSTS = [
         "p": "Preventing skin issues takes far less time and money than correcting them, which can be an expensive, difficult and lengthy process. That's why it's not JUST a bath to me. And it's why I use high quality products made to keep skin and hair healthy, not just any store-bought shampoo. It makes ALL THE DIFFERENCE."
       }
     ],
-    "image": "images/d-drying.webp",
+    "image": "images/d-shorthairbath.webp",
     "imageKind": "dog",
-    "imageAlt": "A dog lying down on a towel while being dried"
+    "imageAlt": "A wet short-haired dog standing in the tub mid-bath"
   },
   {
     "title": "Too many baths, or too few?",
@@ -1417,15 +1521,11 @@ const POSTS = [
       {
         "list": [
           "Over-bathe with harsh products, and you strip the sebum out. It may look great at first, but over time that crack in the skin's defence system grows, and skin issues get more frequent and more severe.",
-          "Don't bathe at all, and dead skin cells and sebum build up and throw the skin off balance, creating a crack in the defence system again."
+          "Don't bathe at all, and you get a different problem: layer after layer of dead skin cells and old oil builds up on the skin, throwing it off balance and weakening its defences from the other direction."
         ]
       },
       {
-        "p": "Ever notice your cat smells again a day or two after a bath? Iv San Bernard teaches that's usually because their natural oils were washed away and not replaced, so the skin overproduces oil to make up for it. That's why we always condition after shampooing.",
-        "only": [
-          "cat",
-          "all"
-        ]
+        "p": "Flaky after a bath? That usually isn't dry skin. Those flakes are dandruff, often a sign the skin is out of balance, like an overgrowth of yeast. Let us know if you notice it, so we can adjust their care."
       },
       {
         "p": "We use high quality products designed to keep skin and coat healthy by supporting balanced oil production and pH. They're gentle enough to use often, and packed with vitamins, minerals and botanicals that feed the skin and coat."
@@ -1435,8 +1535,8 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/c-wrapped.webp",
-      "alt": "A wet cat wrapped snugly in a towel after a bath"
+      "src": "images/c-hoodiecat.webp",
+      "alt": "A wet cat in a happy hoodie after a bath"
     },
     "imageDog": {
       "src": "images/d-bowafterbath.webp",
@@ -1476,12 +1576,12 @@ const POSTS = [
       "alt": "A fluffy orange Persian cat wearing round sunglasses"
     },
     "imageDog": {
-      "src": "images/d-wigdog.webp",
-      "alt": "A dog in a rainbow clown wig at our Halloween photo wall"
+      "src": "images/d-bowsgroom.webp",
+      "alt": "A small fluffy dog with purple bows after a groom"
     }
   },
   {
-    "title": "Why we don't do lion cuts",
+    "title": "Why we don't practice lion cuts",
     "date": "2026-11-28",
     "tags": [
       "Cat Grooming",
@@ -1502,6 +1602,30 @@ const POSTS = [
         "p": "It's really not about the hair. It's about the SKIN, the largest organ in the body, responsible for crucial protection and regulation. Cats are sensitive creatures with paper-thin skin. They need their coat's protection, and they need help maintaining it."
       },
       {
+        "h": "\"But my cat LOVES being shaved!\""
+      },
+      {
+        "p": "Some cat parents swear up and down that their cat loves being shaved. We believe them! What we'd bet they love is being free of matting and tangles. Lion cuts are popular because the change is dramatic, easy to see, and \"lasts for months.\" But a bath, or sometimes even one thorough combing session, is enough to keep a cat comfortable without removing their defences."
+      },
+      {
+        "h": "It's about comfort and temperature"
+      },
+      {
+        "p": "Cats are extremely sensitive, with very thin skin. Their coat is insulation, and insulation works both ways: it keeps them warm, and it helps keep them cool. Without it, heat can build up or escape quickly, and a cat has very little control over that beyond moving rooms or finding a warm spot."
+      },
+      {
+        "h": "What about \"shock\" after shaving?"
+      },
+      {
+        "p": "You may have read that cats can go into shock after being shaved. What's far more common is stress: hiding, acting aloof, walking oddly, licking, shivering from the cold, or housemates hissing at the \"new\" cat. It usually settles within 24 to 72 hours with a warm, quiet space, no forced handling and slow reintroductions."
+      },
+      {
+        "p": "True medical shock is possible, but uncommon. It's caused by stress on an underlying condition or injury, not by losing fur. Heart disease (hypertrophic cardiomyopathy, or HCM) is common in cats and often has no outward signs, and mats can hide wounds or tears in thin skin. That's why fearful or senior cats can benefit from a vet check, or vet-supervised sedation, before a big groom."
+      },
+      {
+        "p": "If your cat has pale gums, laboured or open-mouth breathing, cold limbs, collapses, or is very lethargic, see a vet immediately."
+      },
+      {
         "p": "They need regular baths to remove and REPLACE their oil (we don't want to strip what relies on oil to function), combing and deshedding to prevent matting, shedding and hairballs, plus nail trims and eye and ear cleaning."
       },
       {
@@ -1513,7 +1637,7 @@ const POSTS = [
     "imageAlt": "A tabby cat beside a pile of combed-out fur instead of a shave"
   },
   {
-    "title": "Cats don't hate grooming",
+    "title": "Cats don't hate grooming!",
     "date": "2026-11-28",
     "tags": [
       "Cat Grooming",
@@ -1524,20 +1648,8 @@ const POSTS = [
         "p": "Really! The cats we see are STRUTTING after their grooming sessions."
       },
       {
-        "img": "images/cat-white-after.webp",
-        "alt": "A fluffy white cat lounging on a grassy cushion after a groom"
-      },
-      {
         "img": "images/cat-crown.webp",
         "alt": "A black cat wearing a little crown after a groom"
-      },
-      {
-        "img": "images/cats-xmas.webp",
-        "alt": "Three cats posing for a holiday photo"
-      },
-      {
-        "img": "images/cat-ipad.webp",
-        "alt": "A cat watching a bird video on an iPad on the grooming table"
       },
       {
         "p": "Cats have a TON of hair, a LOT of oil (sebum), and roughly the same skin cycle we have: about 3 weeks."
@@ -1546,7 +1658,15 @@ const POSTS = [
         "p": "You likely shower daily, or at least weekly, to get clean and slough off dead skin cells before they build up. Especially if you have greasy hair! And you feel BETTER after getting clean, right? Our cats are the SAME."
       },
       {
+        "img": "images/cats-xmas.webp",
+        "alt": "Three cats posing for a holiday photo"
+      },
+      {
         "p": "With routine visits, the session becomes predictable. They know what to expect. No fear, no discomfort, and NOTHING FORCEFUL. Cats like to do their own thing, as I'm sure you know!"
+      },
+      {
+        "img": "images/cat-ipad.webp",
+        "alt": "A cat watching a bird video on an iPad on the grooming table"
       },
       {
         "p": "We're all about prevention: helping make sure matting, hairballs, skin issues, ear infections, hair loss and ingrown nails never become a problem in the first place."
@@ -1622,6 +1742,14 @@ const POSTS = [
         ]
       },
       {
+        "img": "images/d-shinycoat.webp",
+        "alt": "Looking down on a dog's shiny, healthy coat",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
         "h": "Cut it anyway? Routinely?"
       },
       {
@@ -1642,6 +1770,12 @@ const POSTS = [
         "only": [
           "dog",
           "all"
+        ]
+      },
+      {
+        "p": "Cutting can damage cat hair too, but we don't see it nearly as often as we do in dogs. For cats, the bigger concern is their comfort and their ability to regulate their temperature.",
+        "only": [
+          "cat"
         ]
       },
       {
@@ -1672,12 +1806,12 @@ const POSTS = [
         ]
       },
       {
-        "p": "[Rosie's photo goes here, showing the colour difference]",
+        "img": "images/whatahircutdoestotopcoatwhencuttingnotneeded.webp",
+        "alt": "Rosie on the grooming table from behind, her clipped body paler than her long, untrimmed tail",
         "only": [
           "dog",
           "all"
-        ],
-        "placeholder": true
+        ]
       }
     ],
     "imageCat": {
@@ -1706,6 +1840,11 @@ const POSTS = [
         "p": "This hair needs to be pulled out right from the root to get the signal to grow a new one. Each time a new hair grows in, it's more wiry and harsh in texture, more vibrant in colour, and more water repellent."
       },
       {
+        "img": "images/d-handstripbeforeafter.webp",
+        "alt": "The same dog before hand stripping (bottom) and after (top)",
+        "caption": "Before (bottom) and after (top): coat changes from hand stripping."
+      },
+      {
         "p": "If I cut that hair instead of pulling it out, it doesn't fall out or shed on its own, so I imagine it kind of dies off. It softens, loses its structure, and eventually disappears. Meanwhile, the undercoat (there's more of it in every follicle, sometimes a lot more) keeps growing, trying to help protect the skin while the coat recovers."
       },
       {
@@ -1727,22 +1866,14 @@ const POSTS = [
       "Dog Grooming",
       "Informative"
     ],
-    "image": "images/c-worried.webp",
-    "imageAlt": "A calm cat snuggled up beside our Boston Terrier puppies in a kennel",
+    "image": "images/worriedaboutpetatgroomercatpost.webp",
+    "imageAlt": "Shauntra face to face with a kitten",
     "body": [
       {
         "p": "That's completely understandable! You're trusting someone with a member of your family, to keep them safe while doing things they may not love, like nail trims or combing."
       },
       {
         "p": "We firmly believe grooming doesn't have to be scary. Sadly, some {pets} have had poor experiences before. If that's happened to yours, we're sorry, and we promise we'll do everything we can to make sure they're in good hands with us."
-      },
-      {
-        "img": "images/catbath1.webp",
-        "alt": "A calm ragdoll cat being gently bathed",
-        "only": [
-          "cat",
-          "all"
-        ]
       },
       {
         "p": "We want you to know:"
@@ -1754,7 +1885,7 @@ const POSTS = [
           "We never force your {pet}, and we'll always tell you about any changes, concerns or signs of stress we notice",
           "We keep a clean, comfortable space with well-maintained, up-to-date tools",
           "We're always learning and growing our knowledge. Ellice is certified in Iv San Bernard skin and coat science and continues her advanced training",
-          "Shauntra has been grooming cats for almost 20 years. She's our resident cat whisperer: calm, patient, and never forceful. She does our full cat grooms, and Ellice offers cat nail trims and eye and ear cleaning",
+          "Shauntra has been grooming cats for almost 20 years. She's our resident cat whisperer: calm, patient, and never forceful. She does our full cat grooms. Shauntra and Ellice both offer cat nail trims, and Ellice also offers eye and ear cleaning",
           "We have a combined 35 years of experience as animal professionals",
           "We're long-time Holland Landing locals. We worked at Holland Landing Animal Hospital from 2014 to 2019, and we still partner with them for sedated grooms",
           "We've been at our current location for over 7 years",
@@ -1766,20 +1897,20 @@ const POSTS = [
         "p": "We often hear \"It's just hair, it's not a big deal.\" We disagree. It is a big deal."
       },
       {
+        "p": "Your {pet} isn't \"just a {pet}.\" They're family."
+      },
+      {
         "img": "images/kittyoncarpet.webp",
         "alt": "A silver tabby cat relaxing on a red patterned rug at home",
         "only": [
           "cat",
           "all"
         ]
-      },
-      {
-        "p": "Your {pet} isn't \"just a {pet}.\" They're family."
       }
     ],
     "imageKind": "any",
     "imageCat": {
-      "src": "images/b-shauntrakitten.webp",
+      "src": "images/worriedaboutpetatgroomercatpost.webp",
       "alt": "Shauntra face to face with a kitten"
     },
     "imageDog": {
@@ -1861,6 +1992,10 @@ const POSTS = [
     "imageCat": {
       "src": "images/c-teeth.webp",
       "alt": "A black cat peeking out of a carrier"
+    },
+    "imageDog": {
+      "src": "images/d-toybucket.webp",
+      "alt": "A fluffy puppy chomping on a white toy bone in the toy bucket"
     }
   },
   {
@@ -1876,10 +2011,6 @@ const POSTS = [
     "body": [
       {
         "p": "Yes! Cats have a lot of hair and natural oil, and their skin renews about every 3 weeks. Licking doesn't remove that build-up, and swallowing it can lead to hairballs, constipation and, in some cases, blockages. Hairless cats need especially frequent baths."
-      },
-      {
-        "img": "images/catnails.webp",
-        "alt": "Close-ups of a cat's nails being trimmed"
       },
       {
         "h": "Can I do it at home?"
@@ -1901,5 +2032,116 @@ const POSTS = [
       }
     ],
     "imageKind": "cat"
+  },
+  {
+    "title": "Photo gallery",
+    "date": "2024-01-01",
+    "tags": [
+      "Dog Grooming",
+      "Cat Grooming"
+    ],
+    "keywords": "photos pictures gallery",
+    "image": "",
+    "body": [
+      {
+        "p": "Some of our favourite moments from the salon. Tap a photo to see it bigger."
+      },
+      {
+        "gallery": [
+          {
+            "src": "images/cutedogpostgroominbowtie.webp",
+            "alt": "A fluffy white dog in a blue bow tie after a groom",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/shauntrawithdogrestingontablepostgroom.webp",
+            "alt": "Shauntra with a black dog resting on the grooming table after a groom",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/cutepuppostgroom.webp",
+            "alt": "A red poodle in a Crzy4k9s & Cats 2 bandana after a groom",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/doglayingdownbeingdried.webp",
+            "alt": "A senior dog resting on a towel while being dried",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/dogsleepingongroomingtable.webp",
+            "alt": "A golden retriever resting its head on the grooming table",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/sideviewofpuppycutehairineye.webp",
+            "alt": "A puppy with hair in its eye, side view",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/tickonarmpitofdogfoundduringdrying.webp",
+            "alt": "A tick found in a dog's armpit during drying",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/moreringsonwhitenailfromfungus.webp",
+            "alt": "Rings left behind on a white dog nail",
+            "only": [
+              "dog",
+              "all"
+            ]
+          },
+          {
+            "src": "images/catintheircarrierlookslikeastronaut.webp",
+            "alt": "A fluffy cat in a bubble carrier, looking like an astronaut",
+            "only": [
+              "cat",
+              "all"
+            ]
+          },
+          {
+            "src": "images/wecatwrappedup.webp",
+            "alt": "A wet cat wrapped snugly in a towel after a bath",
+            "only": [
+              "cat",
+              "all"
+            ]
+          },
+          {
+            "src": "images/catonpurpledresser.webp",
+            "alt": "A long-haired cat relaxing in the salon",
+            "only": [
+              "cat",
+              "all"
+            ]
+          },
+          {
+            "src": "images/tripleoilbottle.webp",
+            "alt": "A bottle of our triple oil"
+          }
+        ]
+      }
+    ]
   }
 ];

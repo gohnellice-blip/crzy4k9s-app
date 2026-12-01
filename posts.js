@@ -82,7 +82,15 @@ const POSTS = [
       {
         "p": "We can't diagnose allergies or recommend diets. Please talk to your veterinarian about any concerns."
       }
-    ]
+    ],
+    "imageDog": {
+      "src": "images/d-topcoat.webp",
+      "alt": "A fluffy black and white dog sitting on the grooming table"
+    },
+    "imageCat": {
+      "src": "images/c-skindeep.webp",
+      "alt": "A wet tabby cat resting on the grooming table during a bath"
+    }
   },
   {
     "title": "How it all started for Ellice: Scruffy's story",
@@ -1806,8 +1814,8 @@ const POSTS = [
         ]
       },
       {
-        "img": "images/whatahircutdoestotopcoatwhencuttingnotneeded.webp",
-        "alt": "Rosie on the grooming table from behind, her clipped body paler than her long, untrimmed tail",
+        "img": "images/d-topvsunder.webp",
+        "alt": "Two piles of dog hair: coarse top coat above, soft white undercoat below",
         "only": [
           "dog",
           "all"
@@ -1819,8 +1827,8 @@ const POSTS = [
       "alt": "A long-haired tabby cat with a full coat, wearing red sunglasses"
     },
     "imageDog": {
-      "src": "images/d-topvsunder.webp",
-      "alt": "Two piles of dog hair: coarse top coat above, soft white undercoat below",
+      "src": "images/whatahircutdoestotopcoatwhencuttingnotneeded.webp",
+      "alt": "Rosie on the grooming table from behind, her clipped body paler than her long, untrimmed tail",
       "full": true
     }
   },
@@ -2041,7 +2049,7 @@ const POSTS = [
       "Cat Grooming"
     ],
     "keywords": "photos pictures gallery",
-    "image": "",
+    "image": "images/c-worried.webp",
     "body": [
       {
         "p": "Some of our favourite moments from the salon. Tap a photo to see it bigger."
@@ -2142,6 +2150,8 @@ const POSTS = [
           }
         ]
       }
-    ]
+    ],
+    "imageAlt": "A fluffy cat relaxing above a Boston Terrier napping among toys",
+    "imageKind": "any"
   }
 ];

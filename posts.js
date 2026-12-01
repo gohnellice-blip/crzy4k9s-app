@@ -165,8 +165,8 @@ const POSTS = [
       "full": true
     },
     "imageDog": {
-      "src": "images/d-skindeep.webp",
-      "alt": "A happy doodle in a red Crzy4k9s bandana sitting on a rug"
+      "src": "images/d-elliceholding.webp",
+      "alt": "Ellice smiling and holding a fluffy white dog in a red bandana"
     }
   },
   {
@@ -448,10 +448,6 @@ const POSTS = [
         "p": "Triple oil is one of our favourite tools for small skin imbalances. We don't call it liquid gold for nothing!"
       },
       {
-        "img": "images/tripleoil-bottle.webp",
-        "alt": "A bottle of our triple oil"
-      },
-      {
         "h": "What's in it"
       },
       {
@@ -520,15 +516,7 @@ const POSTS = [
         ]
       }
     ],
-    "imageKind": "any",
-    "imageDog": {
-      "src": "images/d-tripleoil.webp",
-      "alt": "A shiny-coated black and tan dog in a red bandana"
-    },
-    "imageCat": {
-      "src": "images/c-tripleoil.webp",
-      "alt": "A fluffy cat resting on a wicker chair"
-    }
+    "imageKind": "any"
   },
   {
     "title": "Hydration spray",
@@ -897,6 +885,14 @@ const POSTS = [
         "p": "Ticks are just about everywhere, and they pose a serious threat to our {pets}. Their small size makes them easy to miss, and in Ontario they're on the rise. Blacklegged (deer) ticks, the ones that can carry Lyme disease, keep spreading into new areas."
       },
       {
+        "img": "images/d-tinytick.webp",
+        "alt": "A tiny tick attached to the skin of a black dog, found during a groom",
+        "only": [
+          "dog",
+          "all"
+        ]
+      },
+      {
         "p": "It's getting colder, but don't count them out. Studies show blacklegged ticks can be active whenever it's above about 4°C, and local vet techs have removed live, feeding ticks from {pets} in -4°C weather in past years. Ticks are getting BAD."
       },
       {
@@ -914,8 +910,8 @@ const POSTS = [
       }
     ],
     "imageCat": {
-      "src": "images/c-grasscat.webp",
-      "alt": "A white cat resting on a grassy shelf in our cat room"
+      "src": "images/c-tickcat.webp",
+      "alt": "A Himalayan cat sitting on the grooming table, looking up"
     },
     "imageDog": {
       "src": "images/d-tick.webp",
@@ -965,8 +961,8 @@ const POSTS = [
       "alt": "A fluffy cat in a bandana relaxing in a wicker chair"
     },
     "imageDog": {
-      "src": "images/d-donoharm.webp",
-      "alt": "A Shih Tzu lying on a mat on the floor beside Ellice, taking a calm break"
+      "src": "images/d-floor.webp",
+      "alt": "Ellice lying on the floor trimming the nails of a senior Golden Retriever, so he can stay comfortable"
     }
   },
   {
@@ -1272,8 +1268,8 @@ const POSTS = [
       "alt": "A fluffy cat beside a big pile of combed-out undercoat"
     },
     "imageDog": {
-      "src": "images/d-mattingpile.webp",
-      "alt": "A Yorkie on the grooming table with a pile of brushed-out matting at its feet"
+      "src": "images/d-undercoatpile.webp",
+      "alt": "A small dog in a red bandana beside a big pile of combed-out undercoat"
     }
   },
   {
@@ -1365,10 +1361,6 @@ const POSTS = [
     "imageCat": {
       "src": "images/c-shedding.webp",
       "alt": "A tabby cat sniffing a pile of brushed-out fur"
-    },
-    "imageDog": {
-      "src": "images/d-shedding.webp",
-      "alt": "Two Border Terriers on the grooming table beside a big pile of shed coat"
     }
   },
   {
@@ -1693,8 +1685,9 @@ const POSTS = [
       "alt": "A long-haired tabby cat with a full coat, wearing red sunglasses"
     },
     "imageDog": {
-      "src": "images/d-topcoat.webp",
-      "alt": "A fluffy black and white dog sitting on the grooming table"
+      "src": "images/d-topvsunder.webp",
+      "alt": "Two piles of dog hair: coarse top coat above, soft white undercoat below",
+      "full": true
     }
   },
   {
@@ -1786,12 +1779,13 @@ const POSTS = [
     ],
     "imageKind": "any",
     "imageCat": {
-      "src": "images/c-astronaut.webp",
-      "alt": "A fluffy cat looking out of a clear bubble carrier"
+      "src": "images/b-shauntrakitten.webp",
+      "alt": "Shauntra face to face with a kitten"
     },
     "imageDog": {
-      "src": "images/d-worried.webp",
-      "alt": "A Shih Tzu in a red bandana being cuddled by our groomer"
+      "src": "images/d-lap.webp",
+      "alt": "A grey dog sitting in Ellice's lap while she trims the hair on his paw pads",
+      "full": true
     }
   },
   {
@@ -1867,10 +1861,6 @@ const POSTS = [
     "imageCat": {
       "src": "images/c-teeth.webp",
       "alt": "A black cat peeking out of a carrier"
-    },
-    "imageDog": {
-      "src": "images/d-teeth.webp",
-      "alt": "A happy wet dog with its mouth open, beside Ellice"
     }
   },
   {
